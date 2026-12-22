@@ -7,6 +7,7 @@ import * as THREE from "three";
 import { acceleratedRaycast, computeBoundsTree } from "three-mesh-bvh";
 import modelAsset from "@/assets/models/porsche-gt3rs-final.glb.asset.json";
 import { coatingTiming } from "@/lib/coating-timing";
+import { RAIN_FALL_SECONDS, waterCycle } from "@/lib/coating-water";
 
 type Props = { playing: boolean; onReady: () => void; onStage: (stage: number) => void };
 
@@ -70,21 +71,25 @@ function Porsche({ playing, onReady, onStage }: Props) {
       if (!hit?.face || hit.point.y < 0.5) continue;
       const points = [hit.point.clone()];
       const normals = [hit.face.normal.clone().transformDirection(hit.object.matrixWorld)];
-      for (let j = 1; j < 20; j++) {
+      let detached = false;
+      const direction = new THREE.Vector3(x < 0 ? -0.5 : 0.5, 0, z < 0 ? -1 : 1).normalize();
+      let fallSpeed = 0.02;
+      for (let j = 1; j < 65; j++) {
         const previous = points[j - 1]!;
         const normal = normals[j - 1]!;
         // Gravity projected onto the paint; a gentle bias drains nearly flat panels.
-        const direction = new THREE.Vector3(normal.x, 0, normal.z);
-        if (direction.lengthSq() < 0.015) direction.set(x < 0 ? -0.5 : 0.5, 0, z < 0 ? -1 : 1);
-        direction.normalize();
-        const next = previous.clone().addScaledVector(direction, 0.035 + j * 0.008);
-        const contact = hitAt(next.x, next.z);
-        if (contact?.face && contact.point.y <= previous.y + 0.035 && contact.point.y > 0.35) {
+        const slope = new THREE.Vector3(normal.x, 0, normal.z);
+        if (!detached && slope.lengthSq() > 0.008) direction.lerp(slope.normalize(), 0.18).normalize();
+        const next = previous.clone().addScaledVector(direction, 0.025);
+        const contact = detached ? undefined : hitAt(next.x, next.z);
+        if (contact?.face && contact.point.y <= previous.y + 0.006 && contact.point.y > 0.2 && previous.y - contact.point.y < 0.09) {
           points.push(contact.point.clone());
           normals.push(contact.face.normal.clone().transformDirection(contact.object.matrixWorld));
         } else {
           // Once a bead leaves an edge it falls, rather than travelling through the body.
-          next.y = Math.max(0.02, previous.y - 0.035 - j * 0.018);
+          detached = true;
+          fallSpeed += 0.008;
+          next.y = Math.max(0.02, previous.y - fallSpeed);
           points.push(next);
           normals.push(normal.clone());
         }
@@ -160,6 +165,10 @@ function Porsche({ playing, onReady, onStage }: Props) {
   const waterNormal = useMemo(() => new THREE.Vector3(), []);
   const rainTarget = useMemo(() => new THREE.Vector3(), []);
   const up = useMemo(() => new THREE.Vector3(0, 1, 0), []);
+  const rainDirection = useMemo(() => new THREE.Vector3(0.08, 2.8, 0).normalize(), []);
+  const billboardRight = useMemo(() => new THREE.Vector3(), []);
+  const billboardNormal = useMemo(() => new THREE.Vector3(), []);
+  const billboardMatrix = useMemo(() => new THREE.Matrix4(), []);
 
   useLayoutEffect(() => {
     const targets: THREE.MeshPhysicalMaterial[] = [];
@@ -254,18 +263,17 @@ function Porsche({ playing, onReady, onStage }: Props) {
     const wet = stage === 2 ? THREE.MathUtils.smoothstep(waterTime, 0, 0.35) * (1 - THREE.MathUtils.smoothstep(waterTime, 4.6, 4.9)) : 0;
     if (droplets.current) {
       waterPaths.forEach(({ points, normals, radius, phase }, i) => {
-        const age = (waterTime + phase * 1.9) % 1.9;
-        const progress = THREE.MathUtils.clamp((age - 0.28) / 1.62, 0, 1);
-        const index = progress * progress * (points.length - 1);
+        const { age, runoff: progress } = waterCycle(waterTime, phase);
+        const index = (0.3 * progress + 0.7 * progress * progress) * (points.length - 1);
         const a = Math.floor(index), b = Math.min(a + 1, points.length - 1);
         dummy.position.lerpVectors(points[a]!, points[b]!, index - a);
         const normal = waterNormal.lerpVectors(normals[a]!, normals[b]!, index - a).normalize();
         dummy.position.addScaledVector(normal, radius * 0.46);
         dummy.quaternion.setFromUnitVectors(up, normal);
         const floorFade = THREE.MathUtils.smoothstep(dummy.position.y, 0.03, 0.2);
-        const birth = THREE.MathUtils.smoothstep(age, 0.28, 0.38);
+        const birth = THREE.MathUtils.smoothstep(age, RAIN_FALL_SECONDS, RAIN_FALL_SECONDS + 0.12);
         const size = Math.max(0.00001, radius * wet * birth * floorFade * (1 - THREE.MathUtils.smoothstep(progress, 0.88, 1)));
-        dummy.scale.set(size, size * 0.78, size * (1 + progress * 0.25));
+        dummy.scale.set(size, size * 0.85, size);
         dummy.updateMatrix();
         droplets.current?.setMatrixAt(i, dummy.matrix);
       });
@@ -276,14 +284,19 @@ function Porsche({ playing, onReady, onStage }: Props) {
         const path = waterPaths[i % waterPaths.length];
         const isCar = i < waterPaths.length && path;
         const phase = isCar ? path.phase : (i * 0.6180339) % 1;
-        const age = (waterTime + phase * 1.9) % 1.9;
+        const cycle = waterCycle(waterTime, phase);
         const target = isCar ? path.points[0]! : rainTarget.set((i % 2 ? -1 : 1) * (1.4 + ((i * 0.754877) % 1) * 1.4), 0, ((i * 0.56984) % 1 - 0.5) * 6);
-        const falling = isCar ? age < 0.28 : true;
-        const fall = isCar ? age / 0.28 : ((waterTime * 2.5 + phase) % 1);
+        const falling = isCar ? cycle.falling : true;
+        const fall = isCar ? cycle.fall : ((waterTime / RAIN_FALL_SECONDS + phase) % 1);
         dummy.position.copy(target);
         dummy.position.y += (1 - fall) * 2.8;
         dummy.position.x += (1 - fall) * 0.08;
-        dummy.quaternion.copy(camera.quaternion);
+        // Face the viewer without rotating the rain away from world gravity.
+        billboardNormal.copy(camera.position).sub(dummy.position).normalize();
+        billboardRight.crossVectors(rainDirection, billboardNormal).normalize();
+        billboardNormal.crossVectors(billboardRight, rainDirection).normalize();
+        billboardMatrix.makeBasis(billboardRight, rainDirection, billboardNormal);
+        dummy.quaternion.setFromRotationMatrix(billboardMatrix);
         const fade = THREE.MathUtils.smoothstep(fall, 0, 0.08) * (1 - THREE.MathUtils.smoothstep(fall, 0.92, 1));
         const scale = falling ? Math.max(0.00001, wet * fade) : 0.00001;
         dummy.scale.set(0.007 * scale, (0.07 + (i % 5) * 0.01) * scale, 1);
