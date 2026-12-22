@@ -1,7 +1,12 @@
 import { describe, expect, it } from "vitest";
-import { COATING_DURATIONS, coatingTiming } from "@/lib/coating-timing";
+import { COATING_DURATIONS, coatingStageStart, coatingTiming } from "@/lib/coating-timing";
 
 describe("coating stage durations", () => {
+  it("lets visitors jump to any stage, including returning to the first", () => {
+    for (const stage of [2, 1, 0, 2, 0]) {
+      expect(coatingTiming(coatingStageStart(stage)).stage).toBe(stage);
+    }
+  });
   it("extends application from 4.5 to 6.5 seconds", () => {
     expect(COATING_DURATIONS[0]).toBe(4.5 + 2);
     expect(coatingTiming(6.49).stage).toBe(0);

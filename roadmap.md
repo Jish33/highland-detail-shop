@@ -1,5 +1,8 @@
 # Current tasks
 
+- [x] Polish blue downpour with denser car impacts and natural splashes.
+- [x] Let visitors select and revisit any coating stage.
+
 - [x] Extend each coating stage by two seconds and refine rainfall.
 
 - [x] Eliminate visible pad contact gaps and jitter with a conforming soft underside and continuous motion.

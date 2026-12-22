@@ -1,6 +1,12 @@
 export const COATING_DURATIONS = [6.5, 4.6, 4.9] as const;
 export const COATING_LOOP_SECONDS = 16;
 
+export function coatingStageStart(stage: number) {
+  if (stage === 1) return COATING_DURATIONS[0];
+  if (stage === 2) return COATING_DURATIONS[0] + COATING_DURATIONS[1];
+  return 0;
+}
+
 export function coatingTiming(seconds: number) {
   const time = ((seconds % COATING_LOOP_SECONDS) + COATING_LOOP_SECONDS) % COATING_LOOP_SECONDS;
   if (time < 6.5) return { stage: 0, visualTime: time / 6.5 * 4.5, waterTime: 0 };

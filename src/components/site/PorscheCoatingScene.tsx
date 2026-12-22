@@ -9,9 +9,13 @@ import modelAsset from "@/assets/models/porsche-gt3rs-final.glb.asset.json";
 import { coatingTiming } from "@/lib/coating-timing";
 import { RAIN_FALL_SECONDS, waterCycle } from "@/lib/coating-water";
 
-type Props = { playing: boolean; onReady: () => void; onStage: (stage: number) => void };
+type Props = { playing: boolean; seek: { seconds: number; revision: number }; onReady: () => void; onStage: (stage: number) => void };
 
-function Porsche({ playing, onReady, onStage }: Props) {
+const RAIN_LAYERS = 4;
+const SURROUNDING_RAIN = 360;
+const IMPACT_SECONDS = 0.16;
+
+function Porsche({ playing, seek, onReady, onStage }: Props) {
   const { scene: source } = useGLTF(modelAsset.url, false, true);
   const { gl, scene, camera } = useThree();
   const car = useMemo(() => {
@@ -47,8 +51,10 @@ function Porsche({ playing, onReady, onStage }: Props) {
   const applicator = useRef<THREE.Group>(null);
   const droplets = useRef<THREE.InstancedMesh>(null);
   const rain = useRef<THREE.InstancedMesh>(null);
+  const impacts = useRef<THREE.InstancedMesh>(null);
   const shine = useRef<THREE.PointLight>(null);
   const elapsed = useRef(0);
+  useLayoutEffect(() => { elapsed.current = seek.seconds; }, [seek]);
   const previousStage = useRef(-1);
   const readyFrames = useRef(0);
   const waterPaths = useMemo(() => {
@@ -64,7 +70,7 @@ function Porsche({ playing, onReady, onStage }: Props) {
       return ray.intersectObjects(meshes, false)[0];
     };
     const paths: { points: THREE.Vector3[]; normals: THREE.Vector3[]; radius: number; phase: number }[] = [];
-    for (let i = 0; i < 144; i++) {
+    for (let i = 0; i < 280; i++) {
       const x = ((i * 0.6180339) % 1 - 0.5) * 2.05;
       const z = ((i * 0.4142136) % 1 - 0.5) * 4.35;
       const hit = hitAt(x, z);
@@ -98,6 +104,8 @@ function Porsche({ playing, onReady, onStage }: Props) {
     }
     return paths;
   }, [car]);
+  const carRainCount = waterPaths.length * RAIN_LAYERS;
+  const rainCount = carRainCount + SURROUNDING_RAIN;
   const padGeometry = useMemo(() => {
     const geometry = new THREE.BoxGeometry(0.265, 0.025, 0.175, 4, 1, 3);
     geometry.translate(0, -0.028, 0);
@@ -196,7 +204,7 @@ function Porsche({ playing, onReady, onStage }: Props) {
     if (import.meta.env.DEV) Object.assign(window, { __coating: {
       setTime: (seconds: number) => { elapsed.current = seconds; },
       getApplicator: () => ({ position: applicator.current?.position.toArray(), rotation: applicator.current?.quaternion.toArray(), visible: applicator.current?.visible, samples: padPath.length, scale: applicator.current?.scale.x, contactVertices: padGeometry.getAttribute("position").count }),
-      getWater: () => ({ paths: waterPaths.length, rainCount: rain.current?.count, beads: droplets.current?.count }),
+      getWater: () => ({ paths: waterPaths.length, rainCount: rain.current?.count, beads: droplets.current?.count, carRainCount, impacts: impacts.current?.count }),
       getContact: () => {
         if (!applicator.current) return null;
         applicator.current.updateMatrixWorld(true);
@@ -223,7 +231,7 @@ function Porsche({ playing, onReady, onStage }: Props) {
         Reflect.deleteProperty(window, "__coating");
       }
     };
-  }, [gl, scene, camera, padPath, padGeometry, waterPaths]);
+  }, [gl, scene, camera, padPath, padGeometry, waterPaths, carRainCount]);
 
   useFrame((_, delta) => {
     if (scene.environment && readyFrames.current < 3) {
@@ -280,11 +288,13 @@ function Porsche({ playing, onReady, onStage }: Props) {
       droplets.current.instanceMatrix.needsUpdate = true;
     }
     if (rain.current) {
-      for (let i = 0; i < 288; i++) {
+      for (let i = 0; i < rainCount; i++) {
         const path = waterPaths[i % waterPaths.length];
-        const isCar = i < waterPaths.length && path;
+        const isCar = i < carRainCount && path;
+        // Stagger multiple incoming drops at every sampled panel, not just around the car.
         const phase = isCar ? path.phase : (i * 0.6180339) % 1;
-        const cycle = waterCycle(waterTime, phase);
+        const layerOffset = isCar ? Math.floor(i / waterPaths.length) * (2.2 + phase * 0.6) / RAIN_LAYERS : 0;
+        const cycle = waterCycle(waterTime + layerOffset, phase);
         const target = isCar ? path.points[0]! : rainTarget.set((i % 2 ? -1 : 1) * (1.4 + ((i * 0.754877) % 1) * 1.4), 0, ((i * 0.56984) % 1 - 0.5) * 6);
         const falling = isCar ? cycle.falling : true;
         const fall = isCar ? cycle.fall : ((waterTime / RAIN_FALL_SECONDS + phase) % 1);
@@ -297,13 +307,27 @@ function Porsche({ playing, onReady, onStage }: Props) {
         billboardNormal.crossVectors(billboardRight, rainDirection).normalize();
         billboardMatrix.makeBasis(billboardRight, rainDirection, billboardNormal);
         dummy.quaternion.setFromRotationMatrix(billboardMatrix);
-        const fade = THREE.MathUtils.smoothstep(fall, 0, 0.08) * (1 - THREE.MathUtils.smoothstep(fall, 0.92, 1));
+        const fade = THREE.MathUtils.smoothstep(fall, 0, 0.06) * (1 - THREE.MathUtils.smoothstep(fall, 0.98, 1));
         const scale = falling ? Math.max(0.00001, wet * fade) : 0.00001;
-        dummy.scale.set(0.007 * scale, (0.07 + (i % 5) * 0.01) * scale, 1);
+        dummy.scale.set((0.006 + (i % 3) * 0.001) * scale, (0.09 + (i % 7) * 0.012) * scale, 1);
         dummy.updateMatrix();
         rain.current.setMatrixAt(i, dummy.matrix);
+        if (isCar && impacts.current) {
+          const impactAge = cycle.age - RAIN_FALL_SECONDS;
+          const progress = Math.max(0, Math.min(impactAge / IMPACT_SECONDS, 1));
+          const strength = impactAge >= 0 && impactAge < IMPACT_SECONDS ? wet * Math.sin(progress * Math.PI) : 0;
+          const normal = path.normals[0]!;
+          dummy.position.copy(target).addScaledVector(normal, 0.004);
+          // Brief, tiny expanding crowns sit directly on the struck panel.
+          dummy.quaternion.setFromUnitVectors(up, normal);
+          const radius = (0.012 + progress * 0.035) * Math.max(strength, 0.00001);
+          dummy.scale.set(radius, radius, radius);
+          dummy.updateMatrix();
+          impacts.current.setMatrixAt(i, dummy.matrix);
+        }
       }
       rain.current.instanceMatrix.needsUpdate = true;
+      if (impacts.current) impacts.current.instanceMatrix.needsUpdate = true;
     }
   });
 
@@ -323,13 +347,17 @@ function Porsche({ playing, onReady, onStage }: Props) {
     <pointLight ref={shine} distance={5} decay={2} color="#d3eaff" />
     <instancedMesh ref={droplets} args={[undefined, undefined, waterPaths.length]} frustumCulled={false}>
       <sphereGeometry args={[1, 12, 8]} />
-      <meshPhysicalMaterial color="#e0edf2" metalness={0} roughness={0.045} clearcoat={1} clearcoatRoughness={0} transparent opacity={0.62} depthWrite={false} envMapIntensity={1.4} />
+      <meshPhysicalMaterial color="#8fc9ef" metalness={0} roughness={0.065} clearcoat={1} clearcoatRoughness={0.03} transparent opacity={0.56} depthWrite={false} envMapIntensity={1.1} />
     </instancedMesh>
-    <instancedMesh ref={rain} args={[undefined, undefined, 288]} frustumCulled={false}>
+    <instancedMesh ref={impacts} args={[undefined, undefined, carRainCount]} frustumCulled={false} renderOrder={1}>
+      <sphereGeometry args={[1, 10, 6, 0, Math.PI * 2, Math.PI * 0.32, Math.PI * 0.18]} />
+      <meshBasicMaterial color="#79bbee" transparent opacity={0.3} depthWrite={false} side={THREE.DoubleSide} />
+    </instancedMesh>
+    <instancedMesh ref={rain} args={[undefined, undefined, rainCount]} frustumCulled={false} renderOrder={2}>
       <planeGeometry args={[1, 1]} />
       <shaderMaterial transparent depthWrite={false} side={THREE.DoubleSide}
         vertexShader={`varying vec2 vUv; void main() { vUv = uv; gl_Position = projectionMatrix * modelViewMatrix * instanceMatrix * vec4(position, 1.0); }`}
-        fragmentShader={`varying vec2 vUv; void main() { float width = 0.28 * (0.25 + vUv.y); float edge = 1.0 - smoothstep(0.0, width, abs(vUv.x - 0.5)); float tail = smoothstep(0.0, 0.8, vUv.y); float tip = 1.0 - smoothstep(0.85, 1.0, vUv.y); gl_FragColor = vec4(0.78, 0.87, 0.92, edge * tail * tip * 0.32); }`}
+        fragmentShader={`varying vec2 vUv; void main() { float width = mix(0.25, 0.08, vUv.y); float edge = 1.0 - smoothstep(0.0, width, abs(vUv.x - 0.5)); float head = smoothstep(0.0, 0.12, vUv.y); float tail = 1.0 - smoothstep(0.18, 1.0, vUv.y); gl_FragColor = vec4(0.28, 0.57, 0.82, edge * head * tail * 0.48); }`}
       />
     </instancedMesh>
   </>;
