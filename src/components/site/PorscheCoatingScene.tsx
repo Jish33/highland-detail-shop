@@ -6,6 +6,7 @@ import { ToneMappingMode } from "postprocessing";
 import * as THREE from "three";
 import { acceleratedRaycast, computeBoundsTree } from "three-mesh-bvh";
 import modelAsset from "@/assets/models/porsche-gt3rs-final.glb.asset.json";
+import { coatingTiming } from "@/lib/coating-timing";
 
 type Props = { playing: boolean; onReady: () => void; onStage: (stage: number) => void };
 
@@ -88,7 +89,7 @@ function Porsche({ playing, onReady, onStage }: Props) {
           normals.push(normal.clone());
         }
       }
-      paths.push({ points, normals, radius: 0.009 + (i % 9) * 0.0018, phase: (i * 0.6180339) % 1 });
+      paths.push({ points, normals, radius: 0.007 + (i % 9) * 0.0012, phase: (i * 0.6180339) % 1 });
     }
     return paths;
   }, [car]);
@@ -221,8 +222,7 @@ function Porsche({ playing, onReady, onStage }: Props) {
       if (readyFrames.current === 3) onReady();
     }
     if (playing) elapsed.current += Math.min(delta, 0.05);
-    const t = elapsed.current % 10;
-    const stage = t < 4.5 ? 0 : t < 7.1 ? 1 : 2;
+    const { visualTime: t, stage, waterTime } = coatingTiming(elapsed.current);
     if (stage !== previousStage.current) { previousStage.current = stage; onStage(stage); }
     const gloss = THREE.MathUtils.smoothstep(t, 0.5, 5.8);
     for (const material of materials.current) {
@@ -251,8 +251,7 @@ function Porsche({ playing, onReady, onStage }: Props) {
       shine.current.position.set(-2.5 + (t - 4.5) * 2, 2, 0.7);
       shine.current.intensity = t > 4.5 && t < 7.1 ? 6 : 0;
     }
-    const waterTime = Math.max(0, t - 7.1);
-    const wet = THREE.MathUtils.smoothstep(t, 7.1, 7.35);
+    const wet = stage === 2 ? THREE.MathUtils.smoothstep(waterTime, 0, 0.35) * (1 - THREE.MathUtils.smoothstep(waterTime, 4.6, 4.9)) : 0;
     if (droplets.current) {
       waterPaths.forEach(({ points, normals, radius, phase }, i) => {
         const age = (waterTime + phase * 1.9) % 1.9;
@@ -263,7 +262,9 @@ function Porsche({ playing, onReady, onStage }: Props) {
         const normal = waterNormal.lerpVectors(normals[a]!, normals[b]!, index - a).normalize();
         dummy.position.addScaledVector(normal, radius * 0.46);
         dummy.quaternion.setFromUnitVectors(up, normal);
-        const size = age < 0.28 ? 0.00001 : radius * wet * (0.7 + 0.3 * progress);
+        const floorFade = THREE.MathUtils.smoothstep(dummy.position.y, 0.03, 0.2);
+        const birth = THREE.MathUtils.smoothstep(age, 0.28, 0.38);
+        const size = Math.max(0.00001, radius * wet * birth * floorFade * (1 - THREE.MathUtils.smoothstep(progress, 0.88, 1)));
         dummy.scale.set(size, size * 0.78, size * (1 + progress * 0.25));
         dummy.updateMatrix();
         droplets.current?.setMatrixAt(i, dummy.matrix);
@@ -282,9 +283,10 @@ function Porsche({ playing, onReady, onStage }: Props) {
         dummy.position.copy(target);
         dummy.position.y += (1 - fall) * 2.8;
         dummy.position.x += (1 - fall) * 0.08;
-        dummy.rotation.set(0, 0, 0.028);
-        const scale = falling ? wet : 0.00001;
-        dummy.scale.set(0.0025 * scale, (0.055 + (i % 5) * 0.013) * scale, 0.0025 * scale);
+        dummy.quaternion.copy(camera.quaternion);
+        const fade = THREE.MathUtils.smoothstep(fall, 0, 0.08) * (1 - THREE.MathUtils.smoothstep(fall, 0.92, 1));
+        const scale = falling ? Math.max(0.00001, wet * fade) : 0.00001;
+        dummy.scale.set(0.007 * scale, (0.07 + (i % 5) * 0.01) * scale, 1);
         dummy.updateMatrix();
         rain.current.setMatrixAt(i, dummy.matrix);
       }
@@ -308,11 +310,14 @@ function Porsche({ playing, onReady, onStage }: Props) {
     <pointLight ref={shine} distance={5} decay={2} color="#d3eaff" />
     <instancedMesh ref={droplets} args={[undefined, undefined, waterPaths.length]} frustumCulled={false}>
       <sphereGeometry args={[1, 12, 8]} />
-      <meshPhysicalMaterial color="#d5e9ed" metalness={0.15} roughness={0.025} clearcoat={1} clearcoatRoughness={0} transparent opacity={0.78} depthWrite={false} envMapIntensity={2} />
+      <meshPhysicalMaterial color="#e0edf2" metalness={0} roughness={0.045} clearcoat={1} clearcoatRoughness={0} transparent opacity={0.62} depthWrite={false} envMapIntensity={1.4} />
     </instancedMesh>
     <instancedMesh ref={rain} args={[undefined, undefined, 288]} frustumCulled={false}>
-      <sphereGeometry args={[1, 6, 4]} />
-      <meshBasicMaterial color="#c2deed" transparent opacity={0.38} depthWrite={false} />
+      <planeGeometry args={[1, 1]} />
+      <shaderMaterial transparent depthWrite={false} side={THREE.DoubleSide}
+        vertexShader={`varying vec2 vUv; void main() { vUv = uv; gl_Position = projectionMatrix * modelViewMatrix * instanceMatrix * vec4(position, 1.0); }`}
+        fragmentShader={`varying vec2 vUv; void main() { float width = 0.28 * (0.25 + vUv.y); float edge = 1.0 - smoothstep(0.0, width, abs(vUv.x - 0.5)); float tail = smoothstep(0.0, 0.8, vUv.y); float tip = 1.0 - smoothstep(0.85, 1.0, vUv.y); gl_FragColor = vec4(0.78, 0.87, 0.92, edge * tail * tip * 0.32); }`}
+      />
     </instancedMesh>
   </>;
 }

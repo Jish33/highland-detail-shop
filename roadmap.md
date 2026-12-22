@@ -1,5 +1,7 @@
 # Current tasks
 
+- [x] Extend each coating stage by two seconds and refine rainfall.
+
 - [x] Eliminate visible pad contact gaps and jitter with a conforming soft underside and continuous motion.
 - [x] Add whole-car rainfall and surface-following bead runoff.
 
