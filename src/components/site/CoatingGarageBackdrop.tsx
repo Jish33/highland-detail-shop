@@ -63,40 +63,40 @@ export function CoatingGarageBackdrop() {
     return texture;
   }, [sourceTexture]);
   useEffect(() => () => brickTexture.dispose(), [brickTexture]);
-  return <group name="Fully enclosed box-shaped garage" position={[0, 0, -4.8]}>
+  return <group name="Fully enclosed box-shaped garage" position={[0, 0, -3.6]}>
     <mesh name="Garage back wall" position={[0, 1.9, 0]} receiveShadow>
-      <boxGeometry args={[8.4, 3.8, 0.2]} />
+      <boxGeometry args={[7.6, 3.8, 0.2]} />
       <meshStandardMaterial map={brickTexture} bumpMap={brickTexture} bumpScale={0.085} roughness={0.95} />
     </mesh>
-    <mesh name="Garage front wall" position={[0, 1.9, 10.8]} rotation-y={Math.PI} receiveShadow>
-      <planeGeometry args={[8.4, 3.8]} />
+    <mesh name="Garage front wall" position={[0, 1.9, 9.0]} rotation-y={Math.PI} receiveShadow>
+      <boxGeometry args={[7.6, 3.8, 0.2]} />
       <meshStandardMaterial map={brickTexture} bumpMap={brickTexture} bumpScale={0.085} roughness={0.95} />
     </mesh>
-    <mesh name="Garage left wall" position={[-4.2, 1.9, 5.4]} rotation-y={Math.PI / 2} receiveShadow>
-      <planeGeometry args={[10.8, 3.8]} />
+    <mesh name="Garage left wall" position={[-3.8, 1.9, 4.5]} rotation-y={Math.PI / 2} receiveShadow>
+      <boxGeometry args={[9.2, 3.8, 0.2]} />
       <meshStandardMaterial map={brickTexture} bumpMap={brickTexture} bumpScale={0.085} roughness={0.95} />
     </mesh>
-    <mesh name="Garage right wall" position={[4.2, 1.9, 5.4]} rotation-y={-Math.PI / 2} receiveShadow>
-      <planeGeometry args={[10.8, 3.8]} />
+    <mesh name="Garage right wall" position={[3.8, 1.9, 4.5]} rotation-y={-Math.PI / 2} receiveShadow>
+      <boxGeometry args={[9.2, 3.8, 0.2]} />
       <meshStandardMaterial map={brickTexture} bumpMap={brickTexture} bumpScale={0.085} roughness={0.95} />
     </mesh>
-    <mesh name="Garage ceiling" position={[0, 3.8, 5.4]} rotation-x={Math.PI / 2} receiveShadow>
-      <planeGeometry args={[8.4, 10.8]} />
+    <mesh name="Garage ceiling" position={[0, 3.8, 4.5]} rotation-x={Math.PI / 2} receiveShadow>
+      <boxGeometry args={[7.6, 9.2, 0.2]} />
       <meshStandardMaterial color="#222c38" metalness={0.35} roughness={0.7} />
     </mesh>
     {[0.5, 2.6, 4.7, 6.8].map(z => <mesh key={z} position={[0, 3.75, z]}>
-      <boxGeometry args={[8.4, 0.16, 0.12]} />
+      <boxGeometry args={[7.6, 0.16, 0.12]} />
       <meshStandardMaterial color="#121c29" metalness={0.5} roughness={0.55} />
     </mesh>)}
-    {[-4.2, 4.2].map(x => <group key={x}>
-      <mesh position={[x, 1.9, 10.8]} rotation-y={x < 0 ? Math.PI / 2 : -Math.PI / 2}>
+    {[-3.8, 3.8].map(x => <group key={x}>
+      <mesh position={[x, 1.9, 9.0]} rotation-y={x < 0 ? Math.PI / 2 : -Math.PI / 2}>
         <planeGeometry args={[0.18, 3.8]} />
         <meshStandardMaterial color="#273649" metalness={0.6} roughness={0.4} polygonOffset polygonOffsetFactor={-1} polygonOffsetUnits={-1} />
       </mesh>
     </group>)}
-    <group position={[0, 0, 4.8]}><CoatingGarageLights /></group>
-    <mesh name="Garage front lintel" position={[0, 3.8, 10.8]}>
-      <boxGeometry args={[8.54, 0.2, 0.18]} />
+    <group position={[0, 0, 3.6]}><CoatingGarageLights /></group>
+    <mesh name="Garage front lintel" position={[0, 3.8, 9.0]}>
+      <boxGeometry args={[7.74, 0.2, 0.18]} />
       <meshStandardMaterial color="#273649" metalness={0.6} roughness={0.4} />
     </mesh>
     <mesh position={[0, 2.35, 0.16]}>

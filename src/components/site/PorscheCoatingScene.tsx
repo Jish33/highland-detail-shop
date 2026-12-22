@@ -476,12 +476,12 @@ export default function PorscheCoatingScene(props: Props) {
       <Lightformer intensity={2} position={[4, 3, -2]} rotation-y={-Math.PI / 2} scale={[7, 2, 1]} />
     </Environment>
     <directionalLight position={[3, 7, 5]} intensity={2.5} castShadow shadow-mapSize={[1024, 1024]} shadow-normalBias={0.025} shadow-camera-left={-5} shadow-camera-right={5} shadow-camera-top={5} shadow-camera-bottom={-5} shadow-camera-near={0.5} shadow-camera-far={18} />
-    <mesh rotation-x={-Math.PI / 2} position={[0, -0.015, 0]} receiveShadow>
-      <planeGeometry args={[100, 100]} /><meshStandardMaterial color="#202c3c" map={floorTexture} metalness={0.3} roughness={0.5} />
+    <mesh rotation-x={-Math.PI / 2} name="Enclosed garage floor" position={[0, -0.015, 0.9]} receiveShadow>
+      <planeGeometry args={[7.6, 9.2]} /><meshStandardMaterial color="#202c3c" map={floorTexture} metalness={0.3} roughness={0.5} />
     </mesh>
     <Suspense fallback={null}><CoatingGarageBackdrop /></Suspense>
     <Suspense fallback={null}><Porsche {...props} /></Suspense>
-    <OrbitControls makeDefault target={[0, 0.7, 0.35]} enablePan={false} enableZoom={false} minPolarAngle={0.9} maxPolarAngle={Math.PI / 2 - 0.04} />
+    <OrbitControls makeDefault target={[0, 0.95, 0.35]} enablePan={false} enableZoom={false} minPolarAngle={1.12} maxPolarAngle={1.48} minAzimuthAngle={-0.65} maxAzimuthAngle={0.65} />
     <EffectComposer multisampling={0}>
       <Vignette darkness={0.3} offset={0.3} />
       <ToneMapping mode={ToneMappingMode.ACES_FILMIC} />
