@@ -1,5 +1,8 @@
 # Current tasks
 
+- [x] Eliminate visible pad contact gaps and jitter with a conforming soft underside and continuous motion.
+- [x] Add whole-car rainfall and surface-following bead runoff.
+
 - [x] Keep the applicator flush and steady against the hood throughout every pass, and make it slightly smaller.
 - [x] Find a downloadable CC0 Porsche 911 GT3 RS and use it in the ceramic-coating animation instead of a Camaro.
 - [x] Explain how to replace individual gallery photos through preview selection and chat uploads.

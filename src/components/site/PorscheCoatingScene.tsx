@@ -4,6 +4,7 @@ import { Environment, Lightformer, OrbitControls, RoundedBox, useGLTF } from "@r
 import { EffectComposer, ToneMapping, Vignette } from "@react-three/postprocessing";
 import { ToneMappingMode } from "postprocessing";
 import * as THREE from "three";
+import { acceleratedRaycast, computeBoundsTree } from "three-mesh-bvh";
 import modelAsset from "@/assets/models/porsche-gt3rs-final.glb.asset.json";
 
 type Props = { playing: boolean; onReady: () => void; onStage: (stage: number) => void };
@@ -21,6 +22,9 @@ function Porsche({ playing, onReady, onStage }: Props) {
     clone.position.set(-center.x, -box.min.y, -center.z);
     clone.traverse((object) => {
       if (!(object instanceof THREE.Mesh)) return;
+      object.geometry = object.geometry.clone();
+      computeBoundsTree.call(object.geometry);
+      object.raycast = acceleratedRaycast;
       const copyMaterial = (material: THREE.Material) => {
         if (material instanceof THREE.MeshStandardMaterial && /carPaint|carbon_roof/i.test(material.name)) {
           const physical = new THREE.MeshPhysicalMaterial();
@@ -40,31 +44,60 @@ function Porsche({ playing, onReady, onStage }: Props) {
   const materials = useRef<THREE.MeshPhysicalMaterial[]>([]);
   const applicator = useRef<THREE.Group>(null);
   const droplets = useRef<THREE.InstancedMesh>(null);
+  const rain = useRef<THREE.InstancedMesh>(null);
   const shine = useRef<THREE.PointLight>(null);
   const elapsed = useRef(0);
   const previousStage = useRef(-1);
   const readyFrames = useRef(0);
-  const points = useMemo(() => {
+  const waterPaths = useMemo(() => {
     car.updateMatrixWorld(true);
     const ray = new THREE.Raycaster();
     const down = new THREE.Vector3(0, -1, 0);
-    const result: { point: THREE.Vector3; normal: THREE.Vector3; radius: number; drift: number }[] = [];
     const meshes: THREE.Mesh[] = [];
     car.traverse((o) => {
-      if (o instanceof THREE.Mesh && !/glass|wheel|tire|LED|artwork/i.test(o.name)) meshes.push(o);
+      if (o instanceof THREE.Mesh && !/wheel|tire|LED/i.test(o.name)) meshes.push(o);
     });
-    for (let i = 0; i < 64; i++) {
-      const x = ((i * 0.6180339) % 1 - 0.5) * 1.7;
-      const z = ((i * 0.381966) % 1 - 0.5) * 3.5;
+    const hitAt = (x: number, z: number) => {
       ray.set(new THREE.Vector3(x, 4, z), down);
-      const hit = ray.intersectObjects(meshes, false)[0];
-      if (!hit || !hit.face || hit.point.y < 0.65) continue;
-      const normal = hit.face.normal.clone().transformDirection(hit.object.matrixWorld);
-      if (normal.y < 0.35) continue;
-      result.push({ point: hit.point.clone().addScaledVector(normal, 0.009), normal, radius: 0.014 + (i % 7) * 0.0027, drift: i % 2 ? 1 : -1 });
+      return ray.intersectObjects(meshes, false)[0];
+    };
+    const paths: { points: THREE.Vector3[]; normals: THREE.Vector3[]; radius: number; phase: number }[] = [];
+    for (let i = 0; i < 144; i++) {
+      const x = ((i * 0.6180339) % 1 - 0.5) * 2.05;
+      const z = ((i * 0.4142136) % 1 - 0.5) * 4.35;
+      const hit = hitAt(x, z);
+      if (!hit?.face || hit.point.y < 0.5) continue;
+      const points = [hit.point.clone()];
+      const normals = [hit.face.normal.clone().transformDirection(hit.object.matrixWorld)];
+      for (let j = 1; j < 20; j++) {
+        const previous = points[j - 1]!;
+        const normal = normals[j - 1]!;
+        // Gravity projected onto the paint; a gentle bias drains nearly flat panels.
+        const direction = new THREE.Vector3(normal.x, 0, normal.z);
+        if (direction.lengthSq() < 0.015) direction.set(x < 0 ? -0.5 : 0.5, 0, z < 0 ? -1 : 1);
+        direction.normalize();
+        const next = previous.clone().addScaledVector(direction, 0.035 + j * 0.008);
+        const contact = hitAt(next.x, next.z);
+        if (contact?.face && contact.point.y <= previous.y + 0.035 && contact.point.y > 0.35) {
+          points.push(contact.point.clone());
+          normals.push(contact.face.normal.clone().transformDirection(contact.object.matrixWorld));
+        } else {
+          // Once a bead leaves an edge it falls, rather than travelling through the body.
+          next.y = Math.max(0.02, previous.y - 0.035 - j * 0.018);
+          points.push(next);
+          normals.push(normal.clone());
+        }
+      }
+      paths.push({ points, normals, radius: 0.009 + (i % 9) * 0.0018, phase: (i * 0.6180339) % 1 });
     }
-    return result;
+    return paths;
   }, [car]);
+  const padGeometry = useMemo(() => {
+    const geometry = new THREE.BoxGeometry(0.265, 0.025, 0.175, 4, 1, 3);
+    geometry.translate(0, -0.028, 0);
+    return geometry;
+  }, []);
+  useEffect(() => () => padGeometry.dispose(), [padGeometry]);
   const padPath = useMemo(() => {
     car.updateMatrixWorld(true);
     const ray = new THREE.Raycaster();
@@ -74,8 +107,8 @@ function Porsche({ playing, onReady, onStage }: Props) {
       const list = Array.isArray(o.material) ? o.material : [o.material];
       if (list.some((m) => /carPaint|carbon_roof/i.test(m.name))) surfaces.push(o);
     });
-    const samples = Array.from({ length: 81 }, (_, i) => {
-      const progress = i / 80;
+    const samples = Array.from({ length: 161 }, (_, i) => {
+      const progress = i / 160;
       // Three overlapping passes, slowing gently at each change of direction.
       const x = -0.28 * Math.cos(progress * Math.PI * 3);
       const z = 1.05 + progress * 0.27;
@@ -95,22 +128,37 @@ function Porsche({ playing, onReady, onStage }: Props) {
       }
       normal.normalize();
       const rotation = new THREE.Quaternion().setFromUnitVectors(new THREE.Vector3(0, 1, 0), normal);
-      let edgeGap = 0;
-      // Fit the entire foam footprint, not just its center, to the hood.
-      for (const x of [-0.1, 0.1]) {
-        for (const z of [-0.065, 0.065]) {
-          const underside = new THREE.Vector3(x, -0.0034, z).applyQuaternion(rotation).add(sample.point);
-          ray.set(new THREE.Vector3(underside.x, 4, underside.z), new THREE.Vector3(0, -1, 0));
-          const hit = ray.intersectObjects(surfaces, false)[0];
-          if (hit) edgeGap = Math.max(edgeGap, underside.y - hit.point.y);
+      const point = sample.point.clone().addScaledVector(normal, 0.0324 - 0.0015);
+      const inverse = rotation.clone().invert();
+      const original = padGeometry.getAttribute("position");
+      const contactVertices = new Float32Array(original.count * 3);
+      const heights = new Map<string, number>();
+      // The soft grey face conforms to the actual hood, not a tangent plane.
+      for (let i = 0; i < original.count; i++) {
+        const vertex = new THREE.Vector3().fromBufferAttribute(original, i);
+        if (vertex.y < -0.028) {
+          const world = vertex.clone().multiplyScalar(0.8).applyQuaternion(rotation).add(point);
+          const key = `${vertex.x}:${vertex.z}`;
+          let height = heights.get(key);
+          if (height === undefined) {
+            ray.set(new THREE.Vector3(world.x, 4, world.z), new THREE.Vector3(0, -1, 0));
+            const hit = ray.intersectObjects(surfaces, false)[0];
+            if (hit) { height = hit.point.y; heights.set(key, height); }
+          }
+          if (height !== undefined) {
+            world.y = height - 0.002;
+            vertex.copy(world.sub(point).applyQuaternion(inverse).multiplyScalar(1 / 0.8));
+          }
         }
+        vertex.toArray(contactVertices, i * 3);
       }
-      const point = sample.point.clone();
-      point.y -= edgeGap + 0.001;
-      return { point, normal, rotation };
+      return { point, normal, rotation, contactVertices };
     });
-  }, [car]);
+  }, [car, padGeometry]);
   const dummy = useMemo(() => new THREE.Object3D(), []);
+  const waterNormal = useMemo(() => new THREE.Vector3(), []);
+  const rainTarget = useMemo(() => new THREE.Vector3(), []);
+  const up = useMemo(() => new THREE.Vector3(0, 1, 0), []);
 
   useLayoutEffect(() => {
     const targets: THREE.MeshPhysicalMaterial[] = [];
@@ -127,6 +175,7 @@ function Porsche({ playing, onReady, onStage }: Props) {
         if (object instanceof THREE.Mesh) {
           const list = Array.isArray(object.material) ? object.material : [object.material];
           list.forEach((m) => m.dispose());
+          object.geometry.dispose();
         }
       });
     };
@@ -136,7 +185,27 @@ function Porsche({ playing, onReady, onStage }: Props) {
     if (import.meta.env.DEV) Object.assign(window, { __three: { gl, scene, camera } });
     if (import.meta.env.DEV) Object.assign(window, { __coating: {
       setTime: (seconds: number) => { elapsed.current = seconds; },
-      getApplicator: () => ({ position: applicator.current?.position.toArray(), rotation: applicator.current?.quaternion.toArray(), visible: applicator.current?.visible, samples: padPath.length, scale: applicator.current?.scale.x }),
+      getApplicator: () => ({ position: applicator.current?.position.toArray(), rotation: applicator.current?.quaternion.toArray(), visible: applicator.current?.visible, samples: padPath.length, scale: applicator.current?.scale.x, contactVertices: padGeometry.getAttribute("position").count }),
+      getWater: () => ({ paths: waterPaths.length, rainCount: rain.current?.count, beads: droplets.current?.count }),
+      getContact: () => {
+        if (!applicator.current) return null;
+        applicator.current.updateMatrixWorld(true);
+        const surfaces: THREE.Mesh[] = [];
+        car.traverse((o) => {
+          if (o instanceof THREE.Mesh && (Array.isArray(o.material) ? o.material : [o.material]).some((m) => /carPaint|carbon_roof/i.test(m.name))) surfaces.push(o);
+        });
+        const ray = new THREE.Raycaster();
+        const position = padGeometry.getAttribute("position");
+        const gaps: number[] = [];
+        for (let i = 0; i < position.count; i++) {
+          if (position.getY(i) >= -0.028) continue;
+          const vertex = new THREE.Vector3().fromBufferAttribute(position, i).applyMatrix4(applicator.current.matrixWorld);
+          ray.set(new THREE.Vector3(vertex.x, 4, vertex.z), new THREE.Vector3(0, -1, 0));
+          const hit = ray.intersectObjects(surfaces, false)[0];
+          if (hit) gaps.push(vertex.y - hit.point.y);
+        }
+        return { maxGap: Math.max(...gaps), minGap: Math.min(...gaps), count: gaps.length };
+      },
     } });
     return () => {
       if (import.meta.env.DEV) {
@@ -144,7 +213,7 @@ function Porsche({ playing, onReady, onStage }: Props) {
         Reflect.deleteProperty(window, "__coating");
       }
     };
-  }, [gl, scene, camera, padPath]);
+  }, [gl, scene, camera, padPath, padGeometry, waterPaths]);
 
   useFrame((_, delta) => {
     if (scene.environment && readyFrames.current < 3) {
@@ -170,32 +239,56 @@ function Porsche({ playing, onReady, onStage }: Props) {
         const blend = index - Math.floor(index);
         applicator.current.position.lerpVectors(a.point, b.point, blend);
         applicator.current.quaternion.slerpQuaternions(a.rotation, b.rotation, blend);
-        dummy.position.lerpVectors(a.normal, b.normal, blend).normalize();
-        // Slightly compress the smaller foam underside into the curved paint,
-        // keeping contact at reversals as well as the start and end of the pass.
-        applicator.current.position.addScaledVector(dummy.position, 0.029);
+        const position = padGeometry.getAttribute("position") as THREE.BufferAttribute;
+        for (let i = 0; i < position.array.length; i++) {
+          position.array[i] = THREE.MathUtils.lerp(a.contactVertices[i]!, b.contactVertices[i]!, blend);
+        }
+        position.needsUpdate = true;
+        padGeometry.computeVertexNormals();
       }
     }
     if (shine.current) {
       shine.current.position.set(-2.5 + (t - 4.5) * 2, 2, 0.7);
       shine.current.intensity = t > 4.5 && t < 7.1 ? 6 : 0;
     }
+    const waterTime = Math.max(0, t - 7.1);
+    const wet = THREE.MathUtils.smoothstep(t, 7.1, 7.35);
     if (droplets.current) {
-      // Keep the material compiled from the first frame; near-zero scale hides the drops until the water stage.
-      const appear = THREE.MathUtils.smoothstep(t, 7.1, 7.7);
-      const roll = THREE.MathUtils.smoothstep(t, 8.4, 9.8);
-      points.forEach(({ point, normal, radius, drift }, i) => {
-        dummy.position.copy(point);
-        dummy.position.x += drift * roll * (0.08 + (i % 4) * 0.02);
-        dummy.position.y -= roll * roll * (0.12 + (i % 5) * 0.025);
-        dummy.position.z += roll * (0.1 + (i % 3) * 0.05);
-        dummy.quaternion.setFromUnitVectors(new THREE.Vector3(0, 1, 0), normal);
-        const scale = Math.max(0.00001, radius * appear * (1 - THREE.MathUtils.smoothstep(t, 9.5, 10)));
-        dummy.scale.set(scale, scale * 0.7, scale);
+      waterPaths.forEach(({ points, normals, radius, phase }, i) => {
+        const age = (waterTime + phase * 1.9) % 1.9;
+        const progress = THREE.MathUtils.clamp((age - 0.28) / 1.62, 0, 1);
+        const index = progress * progress * (points.length - 1);
+        const a = Math.floor(index), b = Math.min(a + 1, points.length - 1);
+        dummy.position.lerpVectors(points[a]!, points[b]!, index - a);
+        const normal = waterNormal.lerpVectors(normals[a]!, normals[b]!, index - a).normalize();
+        dummy.position.addScaledVector(normal, radius * 0.46);
+        dummy.quaternion.setFromUnitVectors(up, normal);
+        const size = age < 0.28 ? 0.00001 : radius * wet * (0.7 + 0.3 * progress);
+        dummy.scale.set(size, size * 0.78, size * (1 + progress * 0.25));
         dummy.updateMatrix();
         droplets.current?.setMatrixAt(i, dummy.matrix);
       });
       droplets.current.instanceMatrix.needsUpdate = true;
+    }
+    if (rain.current) {
+      for (let i = 0; i < 288; i++) {
+        const path = waterPaths[i % waterPaths.length];
+        const isCar = i < waterPaths.length && path;
+        const phase = isCar ? path.phase : (i * 0.6180339) % 1;
+        const age = (waterTime + phase * 1.9) % 1.9;
+        const target = isCar ? path.points[0]! : rainTarget.set((i % 2 ? -1 : 1) * (1.4 + ((i * 0.754877) % 1) * 1.4), 0, ((i * 0.56984) % 1 - 0.5) * 6);
+        const falling = isCar ? age < 0.28 : true;
+        const fall = isCar ? age / 0.28 : ((waterTime * 2.5 + phase) % 1);
+        dummy.position.copy(target);
+        dummy.position.y += (1 - fall) * 2.8;
+        dummy.position.x += (1 - fall) * 0.08;
+        dummy.rotation.set(0, 0, 0.028);
+        const scale = falling ? wet : 0.00001;
+        dummy.scale.set(0.0025 * scale, (0.055 + (i % 5) * 0.013) * scale, 0.0025 * scale);
+        dummy.updateMatrix();
+        rain.current.setMatrixAt(i, dummy.matrix);
+      }
+      rain.current.instanceMatrix.needsUpdate = true;
     }
   });
 
@@ -205,17 +298,21 @@ function Porsche({ playing, onReady, onStage }: Props) {
       <RoundedBox args={[0.27, 0.06, 0.18]} radius={0.015} smoothness={3} position={[0, 0.013, 0]}>
         <meshStandardMaterial color="#65b4e6" roughness={0.95} />
       </RoundedBox>
-      <RoundedBox args={[0.265, 0.025, 0.175]} radius={0.009} smoothness={3} position={[0, -0.028, 0]}>
+      <mesh geometry={padGeometry}>
         <meshStandardMaterial color="#858e96" roughness={0.98} />
-      </RoundedBox>
+      </mesh>
       <RoundedBox args={[0.272, 0.009, 0.182]} radius={0.004} smoothness={2} position={[0, -0.011, 0]}>
         <meshStandardMaterial color="#378dc8" roughness={1} />
       </RoundedBox>
     </group>
     <pointLight ref={shine} distance={5} decay={2} color="#d3eaff" />
-    <instancedMesh ref={droplets} args={[undefined, undefined, points.length]} frustumCulled={false}>
-      <sphereGeometry args={[1, 16, 10]} />
-      <meshPhysicalMaterial color="#d5e9ed" metalness={0.15} roughness={0.025} clearcoat={1} clearcoatRoughness={0} transparent opacity={0.8} envMapIntensity={2} />
+    <instancedMesh ref={droplets} args={[undefined, undefined, waterPaths.length]} frustumCulled={false}>
+      <sphereGeometry args={[1, 12, 8]} />
+      <meshPhysicalMaterial color="#d5e9ed" metalness={0.15} roughness={0.025} clearcoat={1} clearcoatRoughness={0} transparent opacity={0.78} depthWrite={false} envMapIntensity={2} />
+    </instancedMesh>
+    <instancedMesh ref={rain} args={[undefined, undefined, 288]} frustumCulled={false}>
+      <sphereGeometry args={[1, 6, 4]} />
+      <meshBasicMaterial color="#c2deed" transparent opacity={0.38} depthWrite={false} />
     </instancedMesh>
   </>;
 }
