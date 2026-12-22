@@ -4,7 +4,7 @@ import { Environment, Lightformer, OrbitControls, useGLTF } from "@react-three/d
 import { EffectComposer, ToneMapping, Vignette } from "@react-three/postprocessing";
 import { ToneMappingMode } from "postprocessing";
 import * as THREE from "three";
-import modelAsset from "@/assets/models/porsche-gt3-rs-uploaded.glb.asset.json";
+import modelAsset from "@/assets/models/porsche-gt3rs-final.glb.asset.json";
 
 type Props = { playing: boolean; onReady: () => void; onStage: (stage: number) => void };
 
@@ -13,7 +13,7 @@ function Porsche({ playing, onReady, onStage }: Props) {
   const { gl, scene, camera } = useThree();
   const car = useMemo(() => {
     const clone = source.clone(true);
-    clone.rotation.y = Math.PI / 2;
+    clone.rotation.y = 0;
     const originalSize = new THREE.Box3().setFromObject(clone).getSize(new THREE.Vector3());
     clone.scale.setScalar(4.6 / Math.max(originalSize.x, originalSize.z));
     const box = new THREE.Box3().setFromObject(clone);
@@ -22,17 +22,17 @@ function Porsche({ playing, onReady, onStage }: Props) {
     clone.traverse((object) => {
       if (!(object instanceof THREE.Mesh)) return;
       const copyMaterial = (material: THREE.Material) => {
-        if (material instanceof THREE.MeshStandardMaterial && /Guards Red|Carbon Fiber/i.test(material.name)) {
-          return new THREE.MeshPhysicalMaterial({
-            name: material.name, color: material.color, metalness: material.metalness,
-            roughness: material.roughness, map: material.map, side: material.side,
-            clearcoat: 0.2, clearcoatRoughness: 0.25,
-          });
+        if (material instanceof THREE.MeshStandardMaterial && /carPaint|carbon_roof/i.test(material.name)) {
+          const physical = new THREE.MeshPhysicalMaterial();
+          THREE.MeshStandardMaterial.prototype.copy.call(physical, material);
+          physical.clearcoat = 0.2;
+          physical.clearcoatRoughness = 0.25;
+          return physical;
         }
         return material.clone();
       };
       object.material = Array.isArray(object.material) ? object.material.map(copyMaterial) : copyMaterial(object.material);
-      object.castShadow = true;
+      object.castShadow = /carPaint|carbon_roof/i.test(Array.isArray(object.material) ? object.material.map((m) => m.name).join(" ") : object.material.name);
       object.receiveShadow = true;
     });
     return clone;
@@ -82,7 +82,7 @@ function Porsche({ playing, onReady, onStage }: Props) {
       if (!(object instanceof THREE.Mesh)) return;
       const list = Array.isArray(object.material) ? object.material : [object.material];
       for (const material of list) {
-        if (material instanceof THREE.MeshPhysicalMaterial && /Guards Red|Carbon Fiber/i.test(material.name)) targets.push(material);
+        if (material instanceof THREE.MeshPhysicalMaterial && /carPaint|carbon_roof/i.test(material.name)) targets.push(material);
       }
     });
     materials.current = targets;

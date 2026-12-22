@@ -19,7 +19,7 @@ function WaterCloseup({ active }: { active: boolean }) {
   return <div className={`pointer-events-none absolute right-4 bottom-4 w-40 rounded-sm border bg-background/90 p-2 transition-opacity sm:right-6 sm:bottom-6 sm:w-56 ${active ? "opacity-100" : "opacity-0"}`} aria-hidden="true">
     <svg viewBox="0 0 220 130" className="w-full">
       <defs>
-        <linearGradient id={`${id}-paint`} x2="1" y2="1"><stop stopColor="#ca1632" /><stop offset="1" stopColor="#410812" /></linearGradient>
+        <linearGradient id={`${id}-paint`} x2="1" y2="1"><stop stopColor="#81929e" /><stop offset="1" stopColor="#25323d" /></linearGradient>
         <radialGradient id={`${id}-water`} cx="28%" cy="22%" r="78%"><stop stopColor="#ffffff" stopOpacity="0.9" /><stop offset="0.23" stopColor="#ffd0d6" stopOpacity="0.12" /><stop offset="0.6" stopColor="#21090e" stopOpacity="0.65" /><stop offset="0.86" stopColor="#ffb4c0" stopOpacity="0.6" /><stop offset="1" stopColor="#ffffff" stopOpacity="0.65" /></radialGradient>
       </defs>
       <rect width="220" height="130" rx="3" fill={`url(#${id}-paint)`} />
@@ -73,7 +73,7 @@ export function CeramicCoatingAnimation() {
         </div>
         <div className="flex flex-wrap justify-between gap-2 border-t px-4 py-3 text-xs text-muted-foreground sm:px-6">
           <p>Illustrative 3D demonstration. Coating is transparent; the gloss change is exaggerated for clarity.</p>
-          <p>GT3 RS-inspired model from your supplied Blender script.</p>
+          <p>Porsche GT3 RS model supplied by the site owner.</p>
         </div>
       </div>
     </Container>
