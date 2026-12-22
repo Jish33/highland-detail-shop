@@ -1,6 +1,6 @@
 import { Suspense, useEffect, useLayoutEffect, useMemo, useRef } from "react";
 import { Canvas, useFrame, useThree } from "@react-three/fiber";
-import { Environment, Lightformer, OrbitControls, useGLTF } from "@react-three/drei";
+import { Environment, Lightformer, OrbitControls, RoundedBox, useGLTF } from "@react-three/drei";
 import { EffectComposer, ToneMapping, Vignette } from "@react-three/postprocessing";
 import { ToneMappingMode } from "postprocessing";
 import * as THREE from "three";
@@ -153,9 +153,15 @@ function Porsche({ playing, onReady, onStage }: Props) {
   return <>
     <primitive object={car} />
     <group ref={applicator}>
-      <mesh><boxGeometry args={[0.26, 0.065, 0.17]} /><meshStandardMaterial color="#d5e0ea" roughness={0.55} /></mesh>
-      <mesh position={[0, -0.038, 0]}><boxGeometry args={[0.27, 0.018, 0.18]} /><meshStandardMaterial color="#2e77b5" roughness={0.8} /></mesh>
-      <mesh position={[0, 0.065, 0]}><boxGeometry args={[0.13, 0.07, 0.08]} /><meshStandardMaterial color="#172430" /></mesh>
+      <RoundedBox args={[0.27, 0.06, 0.18]} radius={0.015} smoothness={3} position={[0, 0.013, 0]}>
+        <meshStandardMaterial color="#65b4e6" roughness={0.95} />
+      </RoundedBox>
+      <RoundedBox args={[0.265, 0.025, 0.175]} radius={0.009} smoothness={3} position={[0, -0.028, 0]}>
+        <meshStandardMaterial color="#858e96" roughness={0.98} />
+      </RoundedBox>
+      <RoundedBox args={[0.272, 0.009, 0.182]} radius={0.004} smoothness={2} position={[0, -0.011, 0]}>
+        <meshStandardMaterial color="#378dc8" roughness={1} />
+      </RoundedBox>
     </group>
     <pointLight ref={shine} distance={5} decay={2} color="#d3eaff" />
     <instancedMesh ref={droplets} args={[undefined, undefined, points.length]} frustumCulled={false}>
