@@ -1,7 +1,7 @@
 import { Suspense, useEffect, useLayoutEffect, useMemo, useRef } from "react";
 import { Canvas, useFrame, useThree } from "@react-three/fiber";
 import { Environment, Lightformer, OrbitControls, RoundedBox, useGLTF } from "@react-three/drei";
-import { EffectComposer, ToneMapping, Vignette } from "@react-three/postprocessing";
+import { Bloom, EffectComposer, ToneMapping, Vignette } from "@react-three/postprocessing";
 import { ToneMappingMode } from "postprocessing";
 import * as THREE from "three";
 import { acceleratedRaycast, computeBoundsTree } from "three-mesh-bvh";
@@ -465,7 +465,7 @@ export default function PorscheCoatingScene(props: Props) {
     return texture;
   }, []);
   useEffect(() => () => floorTexture.dispose(), [floorTexture]);
-  return <Canvas key="sealed-interior-camera" shadows dpr={[1, 1.5]} camera={{ position: [0, 1.65, 3.2], fov: 60, near: 0.1, far: 45 }} gl={{ antialias: true, alpha: false }}>
+  return <Canvas key="full-car-interior-camera" shadows dpr={[1, 1.5]} camera={{ position: [0, 1.65, 4.7], fov: 60, near: 0.1, far: 45 }} gl={{ antialias: true, alpha: false }}>
     <CameraFraming />
     <color attach="background" args={["#0b111a"]} />
     <fog attach="fog" args={["#0b111a", 12, 40]} />
@@ -476,13 +476,14 @@ export default function PorscheCoatingScene(props: Props) {
       <Lightformer intensity={2} position={[4, 3, -2]} rotation-y={-Math.PI / 2} scale={[7, 2, 1]} />
     </Environment>
     <directionalLight position={[3, 7, 5]} intensity={2.5} castShadow shadow-mapSize={[1024, 1024]} shadow-normalBias={0.025} shadow-camera-left={-5} shadow-camera-right={5} shadow-camera-top={5} shadow-camera-bottom={-5} shadow-camera-near={0.5} shadow-camera-far={18} />
-    <mesh rotation-x={-Math.PI / 2} name="Enclosed garage floor" position={[0, -0.015, 0.9]} receiveShadow>
-      <planeGeometry args={[7.6, 9.2]} /><meshStandardMaterial color="#202c3c" map={floorTexture} metalness={0.3} roughness={0.5} />
+    <mesh rotation-x={-Math.PI / 2} name="Enclosed garage floor" position={[0, -0.015, 0.7]} receiveShadow>
+      <planeGeometry args={[10.4, 11.6]} /><meshStandardMaterial color="#202c3c" map={floorTexture} metalness={0.3} roughness={0.5} />
     </mesh>
     <Suspense fallback={null}><CoatingGarageBackdrop /></Suspense>
     <Suspense fallback={null}><Porsche {...props} /></Suspense>
-    <OrbitControls key="unrestricted-full-orbit" makeDefault target={[0, 1.05, 0.35]} enablePan={false} enableZoom={false} minAzimuthAngle={-Infinity} maxAzimuthAngle={Infinity} minPolarAngle={1.12} maxPolarAngle={1.48} />
+    <OrbitControls key="unrestricted-full-orbit" makeDefault target={[0, 0.8, 0.35]} enablePan={false} enableZoom={false} minAzimuthAngle={-Infinity} maxAzimuthAngle={Infinity} minPolarAngle={1.12} maxPolarAngle={1.48} />
     <EffectComposer multisampling={0}>
+      <Bloom luminanceThreshold={2} luminanceSmoothing={0.2} intensity={0.45} mipmapBlur />
       <Vignette darkness={0.3} offset={0.3} />
       <ToneMapping mode={ToneMappingMode.ACES_FILMIC} />
     </EffectComposer>
