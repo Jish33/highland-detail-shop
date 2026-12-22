@@ -28,3 +28,10 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Project rules
+
+- Shop facts (phone, address, booking link, socials) live in `src/lib/site.ts` and opening hours in `src/lib/hours.ts`; pages read them from there. Why: one edit updates every page.
+- Photos are CDN assets: pointer files in `src/assets/photos/*.asset.json`, sizes in `src/lib/photo-sizes.ts`, rendered with `<Photo name=... />`. Why: keeps media out of the repo and reserves layout space.
+- Shared site pieces (header, footer, page hero, buttons) live in `src/components/site/`; the header and footer wrap `<Outlet />` in `__root.tsx`.
+- Route paths match the old site's (`/about-us`, `/contact-us`, `/ceramic-coating/aftercare-instructions`). Why: existing links and search results keep working.

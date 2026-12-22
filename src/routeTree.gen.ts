@@ -10,33 +10,129 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as AboutUsRouteImport } from './routes/about-us'
+import { Route as CeramicCoatingRouteImport } from './routes/ceramic-coating'
+import { Route as ContactUsRouteImport } from './routes/contact-us'
+import { Route as DetailingRouteImport } from './routes/detailing'
+import { Route as GalleryRouteImport } from './routes/gallery'
+import { Route as PaintCorrectionRouteImport } from './routes/paint-correction'
+import { Route as CeramicCoatingAftercareInstructionsRouteImport } from './routes/ceramic-coating_.aftercare-instructions'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const AboutUsRoute = AboutUsRouteImport.update({
+  id: '/about-us',
+  path: '/about-us',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const CeramicCoatingRoute = CeramicCoatingRouteImport.update({
+  id: '/ceramic-coating',
+  path: '/ceramic-coating',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ContactUsRoute = ContactUsRouteImport.update({
+  id: '/contact-us',
+  path: '/contact-us',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const DetailingRoute = DetailingRouteImport.update({
+  id: '/detailing',
+  path: '/detailing',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const GalleryRoute = GalleryRouteImport.update({
+  id: '/gallery',
+  path: '/gallery',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const PaintCorrectionRoute = PaintCorrectionRouteImport.update({
+  id: '/paint-correction',
+  path: '/paint-correction',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const CeramicCoatingAftercareInstructionsRoute =
+  CeramicCoatingAftercareInstructionsRouteImport.update({
+    id: '/ceramic-coating_/aftercare-instructions',
+    path: '/ceramic-coating/aftercare-instructions',
+    getParentRoute: () => rootRouteImport,
+  } as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/about-us': typeof AboutUsRoute
+  '/ceramic-coating': typeof CeramicCoatingRoute
+  '/contact-us': typeof ContactUsRoute
+  '/detailing': typeof DetailingRoute
+  '/gallery': typeof GalleryRoute
+  '/paint-correction': typeof PaintCorrectionRoute
+  '/ceramic-coating/aftercare-instructions': typeof CeramicCoatingAftercareInstructionsRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/about-us': typeof AboutUsRoute
+  '/ceramic-coating': typeof CeramicCoatingRoute
+  '/contact-us': typeof ContactUsRoute
+  '/detailing': typeof DetailingRoute
+  '/gallery': typeof GalleryRoute
+  '/paint-correction': typeof PaintCorrectionRoute
+  '/ceramic-coating/aftercare-instructions': typeof CeramicCoatingAftercareInstructionsRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/about-us': typeof AboutUsRoute
+  '/ceramic-coating': typeof CeramicCoatingRoute
+  '/contact-us': typeof ContactUsRoute
+  '/detailing': typeof DetailingRoute
+  '/gallery': typeof GalleryRoute
+  '/paint-correction': typeof PaintCorrectionRoute
+  '/ceramic-coating_/aftercare-instructions': typeof CeramicCoatingAftercareInstructionsRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/'
+  fullPaths:
+    | '/'
+    | '/about-us'
+    | '/ceramic-coating'
+    | '/contact-us'
+    | '/detailing'
+    | '/gallery'
+    | '/paint-correction'
+    | '/ceramic-coating/aftercare-instructions'
   fileRoutesByTo: FileRoutesByTo
-  to: '/'
-  id: '__root__' | '/'
+  to:
+    | '/'
+    | '/about-us'
+    | '/ceramic-coating'
+    | '/contact-us'
+    | '/detailing'
+    | '/gallery'
+    | '/paint-correction'
+    | '/ceramic-coating/aftercare-instructions'
+  id:
+    | '__root__'
+    | '/'
+    | '/about-us'
+    | '/ceramic-coating'
+    | '/contact-us'
+    | '/detailing'
+    | '/gallery'
+    | '/paint-correction'
+    | '/ceramic-coating_/aftercare-instructions'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  AboutUsRoute: typeof AboutUsRoute
+  CeramicCoatingRoute: typeof CeramicCoatingRoute
+  ContactUsRoute: typeof ContactUsRoute
+  DetailingRoute: typeof DetailingRoute
+  GalleryRoute: typeof GalleryRoute
+  PaintCorrectionRoute: typeof PaintCorrectionRoute
+  CeramicCoatingAftercareInstructionsRoute: typeof CeramicCoatingAftercareInstructionsRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -48,11 +144,68 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/about-us': {
+      id: '/about-us'
+      path: '/about-us'
+      fullPath: '/about-us'
+      preLoaderRoute: typeof AboutUsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/ceramic-coating': {
+      id: '/ceramic-coating'
+      path: '/ceramic-coating'
+      fullPath: '/ceramic-coating'
+      preLoaderRoute: typeof CeramicCoatingRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/contact-us': {
+      id: '/contact-us'
+      path: '/contact-us'
+      fullPath: '/contact-us'
+      preLoaderRoute: typeof ContactUsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/detailing': {
+      id: '/detailing'
+      path: '/detailing'
+      fullPath: '/detailing'
+      preLoaderRoute: typeof DetailingRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/gallery': {
+      id: '/gallery'
+      path: '/gallery'
+      fullPath: '/gallery'
+      preLoaderRoute: typeof GalleryRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/paint-correction': {
+      id: '/paint-correction'
+      path: '/paint-correction'
+      fullPath: '/paint-correction'
+      preLoaderRoute: typeof PaintCorrectionRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/ceramic-coating_/aftercare-instructions': {
+      id: '/ceramic-coating_/aftercare-instructions'
+      path: '/ceramic-coating/aftercare-instructions'
+      fullPath: '/ceramic-coating/aftercare-instructions'
+      preLoaderRoute: typeof CeramicCoatingAftercareInstructionsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  AboutUsRoute: AboutUsRoute,
+  CeramicCoatingRoute: CeramicCoatingRoute,
+  ContactUsRoute: ContactUsRoute,
+  DetailingRoute: DetailingRoute,
+  GalleryRoute: GalleryRoute,
+  PaintCorrectionRoute: PaintCorrectionRoute,
+  CeramicCoatingAftercareInstructionsRoute:
+    CeramicCoatingAftercareInstructionsRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
