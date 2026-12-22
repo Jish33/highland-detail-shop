@@ -1,5 +1,7 @@
 # Current tasks
 
+- [ ] Verify full 360-degree rotation around the Porsche with the camera inside the sealed brick room and zoom disabled.
+
 - [x] Enclose the Porsche in a box-shaped garage with side walls and a ceiling; keep the brick wall and neon logo.
 - [x] Disable zooming in and out of the Porsche scene while keeping rotation.
 - [x] Bring the camera much closer so the centered Porsche nearly fills the animation view.

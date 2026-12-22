@@ -82,7 +82,7 @@ export function CoatingGarageBackdrop() {
     </mesh>
     <mesh name="Garage ceiling" position={[0, 3.8, 4.5]} rotation-x={Math.PI / 2} receiveShadow>
       <boxGeometry args={[7.6, 9.2, 0.2]} />
-      <meshStandardMaterial color="#222c38" metalness={0.35} roughness={0.7} />
+      <meshStandardMaterial color="#222c38" roughnessMap={brickTexture} bumpMap={brickTexture} bumpScale={0.015} metalness={0.35} roughness={0.7} />
     </mesh>
     {[0.5, 2.6, 4.7, 6.8].map(z => <mesh key={z} position={[0, 3.75, z]}>
       <boxGeometry args={[7.6, 0.16, 0.12]} />
