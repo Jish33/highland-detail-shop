@@ -4,6 +4,7 @@ import { BookButton, CallButton } from "@/components/site/Actions";
 import { BeforeAfter } from "@/components/site/BeforeAfter";
 import { CtaBand } from "@/components/site/CtaBand";
 import { PageHero } from "@/components/site/PageHero";
+import { PaintCorrectionComparison } from "@/components/site/PaintCorrectionComparison";
 import { Photo } from "@/components/site/Photo";
 import { Container, SectionHeading } from "@/components/site/Section";
 import type { PhotoName } from "@/lib/photos";
@@ -57,6 +58,8 @@ function PaintCorrectionPage() {
         <BookButton />
         <CallButton />
       </PageHero>
+
+      <PaintCorrectionComparison />
 
       <section className="py-20 sm:py-28">
         <Container className="grid gap-12 lg:grid-cols-2 lg:gap-20">
