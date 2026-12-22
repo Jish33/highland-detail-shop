@@ -437,7 +437,7 @@ function CameraFraming() {
   useEffect(() => {
     if (camera instanceof THREE.PerspectiveCamera) {
       // Keep the close-up car inside the narrower phone frame without enabling zoom.
-      camera.fov = size.width / size.height < 1.6 ? 80 : 60;
+      camera.fov = size.width / size.height < 1.6 ? 68 : 46;
       camera.updateProjectionMatrix();
     }
   }, [camera, size.width, size.height]);
@@ -465,7 +465,7 @@ export default function PorscheCoatingScene(props: Props) {
     return texture;
   }, []);
   useEffect(() => () => floorTexture.dispose(), [floorTexture]);
-  return <Canvas key="full-car-interior-camera" shadows dpr={[1, 1.5]} camera={{ position: [0, 1.65, 4.7], fov: 60, near: 0.1, far: 45 }} gl={{ antialias: true, alpha: false }}>
+  return <Canvas key="full-car-interior-camera" shadows dpr={[1, 1.5]} camera={{ position: [0, 1.65, 4.7], fov: 46, near: 0.1, far: 45 }} gl={{ antialias: true, alpha: false }}>
     <CameraFraming />
     <color attach="background" args={["#0b111a"]} />
     <fog attach="fog" args={["#0b111a", 12, 40]} />
@@ -483,7 +483,7 @@ export default function PorscheCoatingScene(props: Props) {
     <Suspense fallback={null}><Porsche {...props} /></Suspense>
     <OrbitControls key="unrestricted-full-orbit" makeDefault target={[0, 0.8, 0.35]} enablePan={false} enableZoom={false} minAzimuthAngle={-Infinity} maxAzimuthAngle={Infinity} minPolarAngle={1.12} maxPolarAngle={1.48} />
     <EffectComposer multisampling={0}>
-      <Bloom luminanceThreshold={2} luminanceSmoothing={0.2} intensity={0.45} mipmapBlur />
+      <Bloom luminanceThreshold={2} luminanceSmoothing={0.2} intensity={0.18} mipmapBlur />
       <Vignette darkness={0.3} offset={0.3} />
       <ToneMapping mode={ToneMappingMode.ACES_FILMIC} />
     </EffectComposer>

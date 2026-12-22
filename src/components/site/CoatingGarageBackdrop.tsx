@@ -101,9 +101,9 @@ export function CoatingGarageBackdrop() {
     </mesh>
     <mesh name="The Detail Shop LED neon logo" position={[0, 2.35, 0.21]}>
       <planeGeometry args={[2.55, 1.89]} />
-      <meshStandardMaterial map={logoTexture} emissiveMap={logoTexture} emissive="#ffffff" emissiveIntensity={3.5} transparent alphaTest={0.05} roughness={0.4} toneMapped={false} />
+      <meshStandardMaterial map={logoTexture} emissiveMap={logoTexture} emissive="#ffffff" emissiveIntensity={1.4} transparent alphaTest={0.05} roughness={0.4} toneMapped={false} />
     </mesh>
-    <pointLight position={[0, 2.35, 0.6]} color="#168bff" intensity={14} distance={5} decay={2} />
+    <pointLight position={[0, 2.35, 0.6]} color="#168bff" intensity={7} distance={5} decay={2} />
     <pointLight position={[-2.4, 3.5, 3.45]} color="#eef5ff" intensity={16} distance={10} decay={2} />
     <pointLight position={[2.4, 3.5, 3.45]} color="#eef5ff" intensity={16} distance={10} decay={2} />
   </group>;

@@ -2,6 +2,7 @@
 
 - [ ] Verify full 360-degree rotation around the Porsche with the camera inside the sealed brick room and zoom disabled.
 - [ ] Replace the back-wall sign with the uploaded revised crest and verify its neon glow.
+- [ ] Soften the neon sign so its lettering remains readable.
 - [ ] Widen the view just enough to show the whole car; enlarge the enclosed room to preserve full rotation.
 
 - [x] Enclose the Porsche in a box-shaped garage with side walls and a ceiling; keep the brick wall and neon logo.
