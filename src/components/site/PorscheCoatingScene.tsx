@@ -481,7 +481,7 @@ export default function PorscheCoatingScene(props: Props) {
     </mesh>
     <Suspense fallback={null}><CoatingGarageBackdrop /></Suspense>
     <Suspense fallback={null}><Porsche {...props} /></Suspense>
-    <OrbitControls makeDefault target={[0, 1.05, 0.35]} enablePan={false} enableZoom={false} minPolarAngle={1.12} maxPolarAngle={1.48} />
+    <OrbitControls key="unrestricted-full-orbit" makeDefault target={[0, 1.05, 0.35]} enablePan={false} enableZoom={false} minAzimuthAngle={-Infinity} maxAzimuthAngle={Infinity} minPolarAngle={1.12} maxPolarAngle={1.48} />
     <EffectComposer multisampling={0}>
       <Vignette darkness={0.3} offset={0.3} />
       <ToneMapping mode={ToneMappingMode.ACES_FILMIC} />
