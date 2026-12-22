@@ -1,5 +1,7 @@
 # Current tasks
 
+- [ ] Resize the charcoal bricks to realistic car-relative proportions on all four walls.
+
 - [ ] Verify full 360-degree rotation around the Porsche with the camera inside the sealed brick room and zoom disabled.
 - [ ] Replace the back-wall sign with the uploaded revised crest and verify its neon glow.
 - [ ] Soften the neon sign so its lettering remains readable.

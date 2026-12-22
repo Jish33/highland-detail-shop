@@ -57,28 +57,35 @@ export function CoatingGarageBackdrop() {
     const texture = sourceTexture.clone();
     texture.colorSpace = THREE.SRGBColorSpace;
     texture.wrapS = texture.wrapT = THREE.RepeatWrapping;
-    texture.repeat.set(2.4, 1.25);
-    texture.anisotropy = 4;
+    // One tile covers roughly one metre wide and half a metre high.
+    texture.repeat.set(10.4, 7.6);
+    texture.anisotropy = 8;
     texture.needsUpdate = true;
     return texture;
   }, [sourceTexture]);
-  useEffect(() => () => brickTexture.dispose(), [brickTexture]);
+  const sideBrickTexture = useMemo(() => {
+    const texture = brickTexture.clone();
+    texture.repeat.set(11.6, 7.6);
+    texture.needsUpdate = true;
+    return texture;
+  }, [brickTexture]);
+  useEffect(() => () => { brickTexture.dispose(); sideBrickTexture.dispose(); }, [brickTexture, sideBrickTexture]);
   return <group name="Fully enclosed box-shaped garage" position={[0, 0, -5.0]}>
     <mesh name="Garage back wall" position={[0, 1.9, 0]} receiveShadow>
       <boxGeometry args={[10.4, 3.8, 0.2]} />
-      <meshStandardMaterial map={brickTexture} bumpMap={brickTexture} bumpScale={0.085} roughness={0.95} />
+      <meshStandardMaterial map={brickTexture} bumpMap={brickTexture} bumpScale={0.008} roughness={0.95} />
     </mesh>
     <mesh name="Garage front wall" position={[0, 1.9, 11.4]} rotation-y={Math.PI} receiveShadow>
       <boxGeometry args={[10.4, 3.8, 0.2]} />
-      <meshStandardMaterial map={brickTexture} bumpMap={brickTexture} bumpScale={0.085} roughness={0.95} />
+      <meshStandardMaterial map={brickTexture} bumpMap={brickTexture} bumpScale={0.008} roughness={0.95} />
     </mesh>
     <mesh name="Garage left wall" position={[-5.2, 1.9, 5.7]} rotation-y={Math.PI / 2} receiveShadow>
       <boxGeometry args={[11.6, 3.8, 0.2]} />
-      <meshStandardMaterial map={brickTexture} bumpMap={brickTexture} bumpScale={0.085} roughness={0.95} />
+      <meshStandardMaterial map={sideBrickTexture} bumpMap={sideBrickTexture} bumpScale={0.008} roughness={0.95} />
     </mesh>
     <mesh name="Garage right wall" position={[5.2, 1.9, 5.7]} rotation-y={-Math.PI / 2} receiveShadow>
       <boxGeometry args={[11.6, 3.8, 0.2]} />
-      <meshStandardMaterial map={brickTexture} bumpMap={brickTexture} bumpScale={0.085} roughness={0.95} />
+      <meshStandardMaterial map={sideBrickTexture} bumpMap={sideBrickTexture} bumpScale={0.008} roughness={0.95} />
     </mesh>
     <mesh name="Garage ceiling" position={[0, 3.8, 5.7]} rotation-x={Math.PI / 2} receiveShadow>
       <boxGeometry args={[10.4, 11.6, 0.2]} />
@@ -101,9 +108,9 @@ export function CoatingGarageBackdrop() {
     </mesh>
     <mesh name="The Detail Shop LED neon logo" position={[0, 2.35, 0.21]}>
       <planeGeometry args={[2.55, 1.89]} />
-      <meshStandardMaterial map={logoTexture} emissiveMap={logoTexture} emissive="#ffffff" emissiveIntensity={1.4} transparent alphaTest={0.05} roughness={0.4} toneMapped={false} />
+      <meshStandardMaterial map={logoTexture} emissiveMap={logoTexture} emissive="#ffffff" emissiveIntensity={0.55} transparent alphaTest={0.05} roughness={0.4} />
     </mesh>
-    <pointLight position={[0, 2.35, 0.6]} color="#168bff" intensity={7} distance={5} decay={2} />
+    <pointLight position={[0, 2.35, 0.6]} color="#168bff" intensity={3} distance={5} decay={2} />
     <pointLight position={[-2.4, 3.5, 3.45]} color="#eef5ff" intensity={16} distance={10} decay={2} />
     <pointLight position={[2.4, 3.5, 3.45]} color="#eef5ff" intensity={16} distance={10} decay={2} />
   </group>;
