@@ -66,12 +66,35 @@ function Porsche({ playing, onReady, onStage }: Props) {
     return result;
   }, [car]);
   const padPath = useMemo(() => {
+    car.updateMatrixWorld(true);
     const ray = new THREE.Raycaster();
-    return Array.from({ length: 45 }, (_, i) => {
-      const x = -0.48 + i / 44 * 0.96;
-      ray.set(new THREE.Vector3(x, 4, 1.35), new THREE.Vector3(0, -1, 0));
-      const hit = ray.intersectObject(car, true)[0];
-      return hit ? hit.point.clone().add(new THREE.Vector3(0, 0.045, 0)) : new THREE.Vector3(x, 1, 1.35);
+    const surfaces: THREE.Mesh[] = [];
+    car.traverse((o) => {
+      if (!(o instanceof THREE.Mesh)) return;
+      const list = Array.isArray(o.material) ? o.material : [o.material];
+      if (list.some((m) => /carPaint|carbon_roof/i.test(m.name))) surfaces.push(o);
+    });
+    const samples = Array.from({ length: 241 }, (_, i) => {
+      const progress = i / 240;
+      // Three overlapping passes, slowing gently at each change of direction.
+      const x = -0.42 * Math.cos(progress * Math.PI * 3);
+      const z = 0.95 + progress * 0.55;
+      ray.set(new THREE.Vector3(x, 4, z), new THREE.Vector3(0, -1, 0));
+      const hit = ray.intersectObjects(surfaces, false)[0];
+      if (!hit?.face) return null;
+      return {
+        point: hit.point.clone(),
+        normal: hit.face.normal.clone().transformDirection(hit.object.matrixWorld),
+      };
+    });
+    return samples.filter((sample) => sample !== null).map((sample, index, valid) => {
+      const normal = new THREE.Vector3();
+      for (let j = Math.max(0, index - 3); j <= Math.min(valid.length - 1, index + 3); j++) {
+        const neighbor = valid[j];
+        if (neighbor) normal.add(neighbor.normal);
+      }
+      normal.normalize();
+      return { point: sample.point, normal, rotation: new THREE.Quaternion().setFromUnitVectors(new THREE.Vector3(0, 1, 0), normal) };
     });
   }, [car]);
   const dummy = useMemo(() => new THREE.Object3D(), []);
@@ -98,14 +121,17 @@ function Porsche({ playing, onReady, onStage }: Props) {
 
   useEffect(() => {
     if (import.meta.env.DEV) Object.assign(window, { __three: { gl, scene, camera } });
-    if (import.meta.env.DEV) Object.assign(window, { __coating: { setTime: (seconds: number) => { elapsed.current = seconds; } } });
+    if (import.meta.env.DEV) Object.assign(window, { __coating: {
+      setTime: (seconds: number) => { elapsed.current = seconds; },
+      getApplicator: () => ({ position: applicator.current?.position.toArray(), rotation: applicator.current?.quaternion.toArray(), visible: applicator.current?.visible, samples: padPath.length }),
+    } });
     return () => {
       if (import.meta.env.DEV) {
         Reflect.deleteProperty(window, "__three");
         Reflect.deleteProperty(window, "__coating");
       }
     };
-  }, [gl, scene, camera]);
+  }, [gl, scene, camera, padPath]);
 
   useFrame((_, delta) => {
     if (scene.environment && readyFrames.current < 3) {
@@ -122,10 +148,20 @@ function Porsche({ playing, onReady, onStage }: Props) {
       material.clearcoatRoughness = 0.25 - gloss * 0.22;
     }
     if (applicator.current) {
-      applicator.current.visible = t > 0.1 && t < 4.4;
-      const progress = (Math.sin(t * 2.5 - Math.PI / 2) + 1) / 2;
-      const point = padPath[Math.round(progress * 44)];
-      if (point) applicator.current.position.copy(point);
+      applicator.current.visible = t < 4.4 && padPath.length > 1;
+      const progress = THREE.MathUtils.smootherstep(t, 0.35, 4.05);
+      const index = progress * (padPath.length - 1);
+      const a = padPath[Math.floor(index)];
+      const b = padPath[Math.min(Math.floor(index) + 1, padPath.length - 1)];
+      if (a && b) {
+        const blend = index - Math.floor(index);
+        applicator.current.position.lerpVectors(a.point, b.point, blend);
+        applicator.current.quaternion.slerpQuaternions(a.rotation, b.rotation, blend);
+        const lift = 0.12 * (1 - THREE.MathUtils.smootherstep(t, 0, 0.35) + THREE.MathUtils.smootherstep(t, 4.05, 4.4));
+        dummy.position.lerpVectors(a.normal, b.normal, blend).normalize();
+        // The grey underside is 0.0405 units below the group origin.
+        applicator.current.position.addScaledVector(dummy.position, 0.041 + lift);
+      }
     }
     if (shine.current) {
       shine.current.position.set(-2.5 + (t - 4.5) * 2, 2, 0.7);
