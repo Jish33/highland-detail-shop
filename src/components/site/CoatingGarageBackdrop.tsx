@@ -2,41 +2,102 @@ import { useEffect, useMemo } from "react";
 import { useTexture } from "@react-three/drei";
 import * as THREE from "three";
 import logo from "@/assets/photos/logo.png.asset.json";
+import wall from "@/assets/photos/charcoal-weathered-brick.png.asset.json";
 
-export function CoatingGarageBackdrop() {
-  const logoTexture = useTexture(logo.url);
-  const brickTexture = useMemo(() => {
-    const canvas = document.createElement("canvas");
-    canvas.width = canvas.height = 512;
-    const context = canvas.getContext("2d")!;
-    context.fillStyle = "#35302d";
-    context.fillRect(0, 0, 512, 512);
-    for (let row = 0; row < 8; row++) {
-      for (let column = -1; column < 5; column++) {
-        const x = column * 128 + (row % 2) * 64;
-        const y = row * 64;
-        const variation = ((row * 19 + column * 7) % 13 + 13) % 13;
-        context.fillStyle = `rgb(${78 + variation},${49 + variation},${39 + variation})`;
-        context.fillRect(x + 3, y + 3, 122, 58);
-        context.fillStyle = "rgba(170,130,100,0.18)";
-        context.fillRect(x + 4, y + 4, 120, 2);
-        for (let grain = 0; grain < 85; grain++) {
-          context.fillStyle = grain % 2 ? "rgba(0,0,0,0.12)" : "rgba(180,150,120,0.1)";
-          context.fillRect(x + 5 + (grain * 37 % 116), y + 6 + (grain * 19 % 50), 3, 2);
+export function CoatingGarageLights() {
+  const geometry = useMemo(() => {
+    const edges = new Map<string, [THREE.Vector3, THREE.Vector3]>();
+    const addEdge = (a: THREE.Vector3, b: THREE.Vector3) => {
+      const key = [a, b].map(v => `${v.x.toFixed(3)},${v.z.toFixed(3)}`).sort().join("|");
+      edges.set(key, [a, b]);
+    };
+    const radius = 0.8;
+    for (let column = 0; column < 5; column++) {
+      for (let row = 0; row < 3; row++) {
+        const x = (column - 2) * radius * 1.5;
+        const z = (row - 1 + (column % 2) * 0.5 - 0.25) * radius * Math.sqrt(3);
+        for (let side = 0; side < 6; side++) {
+          const a = side * Math.PI / 3, b = (side + 1) * Math.PI / 3;
+          addEdge(new THREE.Vector3(x + radius * Math.cos(a), 0, z + radius * Math.sin(a)), new THREE.Vector3(x + radius * Math.cos(b), 0, z + radius * Math.sin(b)));
         }
       }
     }
-    const texture = new THREE.CanvasTexture(canvas);
+    const corners = [new THREE.Vector3(-3.55, 0, -3.05), new THREE.Vector3(3.55, 0, -3.05), new THREE.Vector3(3.55, 0, 3.05), new THREE.Vector3(-3.55, 0, 3.05)];
+    for (let i = 0; i < corners.length; i++) {
+      const a = corners[i], b = corners[(i + 1) % corners.length];
+      if (a && b) addEdge(a, b);
+    }
+    const positions: number[] = [], normals: number[] = [];
+    for (const [a, b] of edges.values()) {
+      const direction = b.clone().sub(a);
+      const rotation = new THREE.Quaternion().setFromUnitVectors(new THREE.Vector3(1, 0, 0), direction.clone().normalize());
+      const matrix = new THREE.Matrix4().compose(a.clone().add(b).multiplyScalar(0.5), rotation, new THREE.Vector3(1, 1, 1));
+      const tube = new THREE.BoxGeometry(direction.length(), 0.045, 0.045);
+      const expanded = tube.toNonIndexed();
+      expanded.applyMatrix4(matrix);
+      positions.push(...expanded.getAttribute("position").array);
+      normals.push(...expanded.getAttribute("normal").array);
+      tube.dispose(); expanded.dispose();
+    }
+    const merged = new THREE.BufferGeometry();
+    merged.setAttribute("position", new THREE.Float32BufferAttribute(positions, 3));
+    merged.setAttribute("normal", new THREE.Float32BufferAttribute(normals, 3));
+    return merged;
+  }, []);
+  useEffect(() => () => geometry.dispose(), [geometry]);
+  return <mesh name="White honeycomb LED ceiling with rectangular border" geometry={geometry} position={[0, 3.63, -0.15]}>
+    <meshStandardMaterial color="#ffffff" emissive="#eef5ff" emissiveIntensity={3} roughness={0.3} />
+  </mesh>;
+}
+
+export function CoatingGarageBackdrop() {
+  const logoTexture = useTexture(logo.url);
+  const sourceTexture = useTexture(wall.url);
+  const brickTexture = useMemo(() => {
+    const texture = sourceTexture.clone();
     texture.colorSpace = THREE.SRGBColorSpace;
     texture.wrapS = texture.wrapT = THREE.RepeatWrapping;
-    texture.repeat.set(5, 2.5);
+    texture.repeat.set(2.4, 1.25);
+    texture.anisotropy = 4;
+    texture.needsUpdate = true;
     return texture;
-  }, []);
+  }, [sourceTexture]);
   useEffect(() => () => brickTexture.dispose(), [brickTexture]);
-  return <group name="Brick wall and company neon sign" position={[0, 0, -3.6]}>
-    <mesh position={[0, 3, 0]} receiveShadow>
-      <boxGeometry args={[18, 6, 0.2]} />
-      <meshStandardMaterial map={brickTexture} bumpMap={brickTexture} bumpScale={0.035} roughness={0.95} />
+  return <group name="Fully enclosed box-shaped garage" position={[0, 0, -4.8]}>
+    <mesh name="Garage back wall" position={[0, 1.9, 0]} receiveShadow>
+      <boxGeometry args={[8.4, 3.8, 0.2]} />
+      <meshStandardMaterial map={brickTexture} bumpMap={brickTexture} bumpScale={0.085} roughness={0.95} />
+    </mesh>
+    <mesh name="Garage front wall" position={[0, 1.9, 10.8]} rotation-y={Math.PI} receiveShadow>
+      <planeGeometry args={[8.4, 3.8]} />
+      <meshStandardMaterial map={brickTexture} bumpMap={brickTexture} bumpScale={0.085} roughness={0.95} />
+    </mesh>
+    <mesh name="Garage left wall" position={[-4.2, 1.9, 5.4]} rotation-y={Math.PI / 2} receiveShadow>
+      <planeGeometry args={[10.8, 3.8]} />
+      <meshStandardMaterial map={brickTexture} bumpMap={brickTexture} bumpScale={0.085} roughness={0.95} />
+    </mesh>
+    <mesh name="Garage right wall" position={[4.2, 1.9, 5.4]} rotation-y={-Math.PI / 2} receiveShadow>
+      <planeGeometry args={[10.8, 3.8]} />
+      <meshStandardMaterial map={brickTexture} bumpMap={brickTexture} bumpScale={0.085} roughness={0.95} />
+    </mesh>
+    <mesh name="Garage ceiling" position={[0, 3.8, 5.4]} rotation-x={Math.PI / 2} receiveShadow>
+      <planeGeometry args={[8.4, 10.8]} />
+      <meshStandardMaterial color="#222c38" metalness={0.35} roughness={0.7} />
+    </mesh>
+    {[0.5, 2.6, 4.7, 6.8].map(z => <mesh key={z} position={[0, 3.75, z]}>
+      <boxGeometry args={[8.4, 0.16, 0.12]} />
+      <meshStandardMaterial color="#121c29" metalness={0.5} roughness={0.55} />
+    </mesh>)}
+    {[-4.2, 4.2].map(x => <group key={x}>
+      <mesh position={[x, 1.9, 6.9]} rotation-y={x < 0 ? Math.PI / 2 : -Math.PI / 2}>
+        <planeGeometry args={[0.18, 3.8]} />
+        <meshStandardMaterial color="#273649" metalness={0.6} roughness={0.4} polygonOffset polygonOffsetFactor={-1} polygonOffsetUnits={-1} />
+      </mesh>
+    </group>)}
+    <group position={[0, 0, 4.8]}><CoatingGarageLights /></group>
+    <mesh name="Garage front lintel" position={[0, 3.8, 6.9]}>
+      <boxGeometry args={[8.54, 0.2, 0.18]} />
+      <meshStandardMaterial color="#273649" metalness={0.6} roughness={0.4} />
     </mesh>
     <mesh position={[0, 2.35, 0.16]}>
       <boxGeometry args={[2.8, 2.4, 0.08]} />
@@ -47,6 +108,7 @@ export function CoatingGarageBackdrop() {
       <meshStandardMaterial map={logoTexture} emissiveMap={logoTexture} emissive="#8acfff" emissiveIntensity={2.2} transparent alphaTest={0.05} roughness={0.4} />
     </mesh>
     <pointLight position={[0, 2.35, 0.6]} color="#389fff" intensity={9} distance={5} decay={2} />
-    <pointLight position={[-4, 3.5, 2]} color="#e0d3c1" intensity={12} distance={10} decay={2} />
+    <pointLight position={[-2.4, 3.5, 3.45]} color="#eef5ff" intensity={16} distance={10} decay={2} />
+    <pointLight position={[2.4, 3.5, 3.45]} color="#eef5ff" intensity={16} distance={10} decay={2} />
   </group>;
 }

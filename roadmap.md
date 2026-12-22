@@ -1,5 +1,12 @@
 # Current tasks
 
+- [x] Enclose the Porsche in a box-shaped garage with side walls and a ceiling; keep the brick wall and neon logo.
+- [x] Disable zooming in and out of the Porsche scene while keeping rotation.
+- [x] Bring the camera much closer so the centered Porsche nearly fills the animation view.
+- [x] Match the ceiling lights to the uploaded honeycomb LED reference.
+- [ ] Replace the wall finish with dark, weathered charcoal brick like the uploaded reference.
+- [ ] Add the fourth garage wall and prevent the camera from seeing outside the box.
+
 - [x] Soften car impacts and emphasize visible water beads rolling off the Porsche.
 - [x] Show a coating layer during application and remove its trail once application ends.
 - [x] Add a brick-wall scene backdrop with the company logo as an LED neon sign.

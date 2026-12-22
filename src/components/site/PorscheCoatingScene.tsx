@@ -8,7 +8,7 @@ import { acceleratedRaycast, computeBoundsTree } from "three-mesh-bvh";
 import modelAsset from "@/assets/models/porsche-gt3rs-final.glb.asset.json";
 import { coatingTiming } from "@/lib/coating-timing";
 import { RAIN_FALL_SECONDS, waterCycle } from "@/lib/coating-water";
-import { CoatingGarageBackdrop } from "./CoatingGarageBackdrop";
+import { CoatingGarageBackdrop, CoatingGarageLights } from "./CoatingGarageBackdrop";
 
 type Props = { playing: boolean; seek: { seconds: number; revision: number }; onReady: () => void; onStage: (stage: number) => void };
 
@@ -432,6 +432,18 @@ function Porsche({ playing, seek, onReady, onStage }: Props) {
   </>;
 }
 
+function CameraFraming() {
+  const { camera, size } = useThree();
+  useEffect(() => {
+    if (camera instanceof THREE.PerspectiveCamera) {
+      // Keep the close-up car inside the narrower phone frame without enabling zoom.
+      camera.fov = size.width / size.height < 1.6 ? 64 : 40;
+      camera.updateProjectionMatrix();
+    }
+  }, [camera, size.width, size.height]);
+  return null;
+}
+
 export default function PorscheCoatingScene(props: Props) {
   const floorTexture = useMemo(() => {
     const canvas = document.createElement("canvas");
@@ -453,10 +465,12 @@ export default function PorscheCoatingScene(props: Props) {
     return texture;
   }, []);
   useEffect(() => () => floorTexture.dispose(), [floorTexture]);
-  return <Canvas shadows dpr={[1, 1.5]} camera={{ position: [5.8, 3.7, 6.3], fov: 36, near: 0.1, far: 45 }} gl={{ antialias: true, alpha: false }}>
+  return <Canvas shadows dpr={[1, 1.5]} camera={{ position: [0, 1.4, 4.35], fov: 40, near: 0.1, far: 45 }} gl={{ antialias: true, alpha: false }}>
+    <CameraFraming />
     <color attach="background" args={["#0b111a"]} />
     <fog attach="fog" args={["#0b111a", 12, 40]} />
     <Environment resolution={128}>
+      <CoatingGarageLights />
       <Lightformer intensity={3} position={[0, 6, 0]} rotation-x={Math.PI / 2} scale={[8, 3, 1]} />
       <Lightformer intensity={2} color="#b8d5ee" position={[-4, 2, 0]} rotation-y={Math.PI / 2} scale={[6, 2, 1]} />
       <Lightformer intensity={2} position={[4, 3, -2]} rotation-y={-Math.PI / 2} scale={[7, 2, 1]} />
@@ -467,7 +481,7 @@ export default function PorscheCoatingScene(props: Props) {
     </mesh>
     <Suspense fallback={null}><CoatingGarageBackdrop /></Suspense>
     <Suspense fallback={null}><Porsche {...props} /></Suspense>
-    <OrbitControls makeDefault target={[0, 0.7, 0]} enablePan={false} minDistance={5} maxDistance={11} minPolarAngle={0.35} maxPolarAngle={Math.PI / 2 - 0.04} zoomSpeed={0.45} />
+    <OrbitControls makeDefault target={[0, 0.7, 0.35]} enablePan={false} enableZoom={false} minPolarAngle={0.9} maxPolarAngle={Math.PI / 2 - 0.04} />
     <EffectComposer multisampling={0}>
       <Vignette darkness={0.3} offset={0.3} />
       <ToneMapping mode={ToneMappingMode.ACES_FILMIC} />

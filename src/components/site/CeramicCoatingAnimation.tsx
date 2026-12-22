@@ -70,7 +70,7 @@ export function CeramicCoatingAnimation() {
           {!ready && <div role="status" className="pointer-events-none absolute top-4 right-4 text-xs text-muted-foreground">Loading 3D model…</div>}
           <div className="pointer-events-none absolute top-4 left-4 sm:top-6 sm:left-6">
             <p className="font-display text-lg font-semibold tracking-wider text-chrome uppercase">Porsche 911 GT3 RS</p>
-            <p className="mt-1 text-xs text-muted-foreground">Drag to rotate · scroll or pinch to zoom</p>
+            <p className="mt-1 text-xs text-muted-foreground">Drag to rotate</p>
           </div>
           <WaterCloseup active={stage === 2} />
         </div>
