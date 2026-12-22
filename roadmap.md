@@ -1,5 +1,10 @@
 # Current tasks
 
+- [x] Soften car impacts and emphasize visible water beads rolling off the Porsche.
+- [x] Show a coating layer during application and remove its trail once application ends.
+- [x] Add a brick-wall scene backdrop with the company logo as an LED neon sign.
+- [x] Shape running water as natural droplets rather than balls.
+
 - [x] Polish blue downpour with denser car impacts and natural splashes.
 - [x] Let visitors select and revisit any coating stage.
 
