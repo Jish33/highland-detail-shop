@@ -232,3 +232,67 @@
     animation: none;
   }
 }
+
+/* One synchronized, pausable cycle: application, gloss, then water beading. */
+.coating-demo { --coating-duration: 10s; }
+.coating-demo [class^="coating-"] {
+  animation-duration: var(--coating-duration);
+  animation-iteration-count: infinite;
+  animation-timing-function: linear;
+  animation-play-state: paused;
+}
+.coating-demo[data-playing="true"] [class^="coating-"] { animation-play-state: running; }
+.coating-layer { transform-origin: 125px 240px; animation-name: coating-cover; }
+.coating-applicator { animation-name: coating-apply; }
+.coating-shine { animation-name: coating-gloss; }
+.coating-sparkles { animation-name: coating-sparkle; }
+.coating-beads { animation-name: coating-water; }
+.coating-step { color: var(--muted-foreground); }
+.coating-step-0 { animation-name: coating-stage-one; }
+.coating-step-1 { animation-name: coating-stage-two; }
+.coating-step-2 { animation-name: coating-stage-three; }
+@keyframes coating-apply {
+  0% { transform: translate(160px, 239px); opacity: 0; }
+  4% { transform: translate(160px, 239px); opacity: 1; }
+  18% { transform: translate(390px, 239px); }
+  24% { transform: translate(305px, 249px); }
+  38% { transform: translate(650px, 239px); opacity: 1; }
+  46% { transform: translate(827px, 239px); opacity: 0; }
+  100% { transform: translate(827px, 239px); opacity: 0; }
+}
+@keyframes coating-cover {
+  0%, 4% { transform: scaleX(0); }
+  18% { transform: scaleX(0.35); }
+  38% { transform: scaleX(0.7); }
+  46%, 94% { transform: scaleX(1); opacity: 0.25; }
+  100% { transform: scaleX(1); opacity: 0; }
+}
+@keyframes coating-gloss {
+  0%, 46% { transform: translateX(0); opacity: 0; }
+  48% { opacity: 0.55; }
+  67% { transform: translateX(800px); opacity: 0.55; }
+  70%, 100% { transform: translateX(800px); opacity: 0; }
+}
+@keyframes coating-sparkle {
+  0%, 57% { opacity: 0; }
+  61%, 68% { opacity: 1; }
+  73%, 100% { opacity: 0; }
+}
+@keyframes coating-water {
+  0%, 71% { opacity: 0; transform: translateY(-45px); }
+  77%, 84% { opacity: 1; transform: translateY(0); }
+  95%, 100% { opacity: 0; transform: translate(45px, 55px); }
+}
+@keyframes coating-stage-one {
+  0%, 45% { color: var(--primary-glow); background: var(--card); }
+  46%, 99% { color: var(--muted-foreground); background: transparent; }
+  100% { color: var(--primary-glow); background: var(--card); }
+}
+@keyframes coating-stage-two {
+  0%, 45%, 71%, 100% { color: var(--muted-foreground); background: transparent; }
+  46%, 70% { color: var(--primary-glow); background: var(--card); }
+}
+@keyframes coating-stage-three {
+  0%, 70%, 100% { color: var(--muted-foreground); background: transparent; }
+  71%, 99% { color: var(--primary-glow); background: var(--card); }
+}

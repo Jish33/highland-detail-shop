@@ -3,6 +3,7 @@ import { ArrowRight, Droplets, Gem, ShieldCheck } from "lucide-react";
 
 import { BookButton, CallButton } from "@/components/site/Actions";
 import { CtaBand } from "@/components/site/CtaBand";
+import { CeramicCoatingAnimation } from "@/components/site/CeramicCoatingAnimation";
 import { PageHero } from "@/components/site/PageHero";
 import { Photo } from "@/components/site/Photo";
 import { Container, SectionHeading } from "@/components/site/Section";
@@ -108,6 +109,8 @@ function CeramicCoatingPage() {
         <BookButton />
         <CallButton />
       </PageHero>
+
+      <CeramicCoatingAnimation />
 
       <section className="py-20 sm:py-28">
         <Container>
