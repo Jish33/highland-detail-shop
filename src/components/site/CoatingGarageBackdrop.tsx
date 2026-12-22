@@ -89,13 +89,13 @@ export function CoatingGarageBackdrop() {
       <meshStandardMaterial color="#121c29" metalness={0.5} roughness={0.55} />
     </mesh>)}
     {[-4.2, 4.2].map(x => <group key={x}>
-      <mesh position={[x, 1.9, 6.9]} rotation-y={x < 0 ? Math.PI / 2 : -Math.PI / 2}>
+      <mesh position={[x, 1.9, 10.8]} rotation-y={x < 0 ? Math.PI / 2 : -Math.PI / 2}>
         <planeGeometry args={[0.18, 3.8]} />
         <meshStandardMaterial color="#273649" metalness={0.6} roughness={0.4} polygonOffset polygonOffsetFactor={-1} polygonOffsetUnits={-1} />
       </mesh>
     </group>)}
     <group position={[0, 0, 4.8]}><CoatingGarageLights /></group>
-    <mesh name="Garage front lintel" position={[0, 3.8, 6.9]}>
+    <mesh name="Garage front lintel" position={[0, 3.8, 10.8]}>
       <boxGeometry args={[8.54, 0.2, 0.18]} />
       <meshStandardMaterial color="#273649" metalness={0.6} roughness={0.4} />
     </mesh>

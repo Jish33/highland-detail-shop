@@ -437,7 +437,7 @@ function CameraFraming() {
   useEffect(() => {
     if (camera instanceof THREE.PerspectiveCamera) {
       // Keep the close-up car inside the narrower phone frame without enabling zoom.
-      camera.fov = size.width / size.height < 1.6 ? 64 : 40;
+      camera.fov = size.width / size.height < 1.6 ? 74 : 48;
       camera.updateProjectionMatrix();
     }
   }, [camera, size.width, size.height]);
@@ -465,7 +465,7 @@ export default function PorscheCoatingScene(props: Props) {
     return texture;
   }, []);
   useEffect(() => () => floorTexture.dispose(), [floorTexture]);
-  return <Canvas shadows dpr={[1, 1.5]} camera={{ position: [0, 1.4, 4.35], fov: 40, near: 0.1, far: 45 }} gl={{ antialias: true, alpha: false }}>
+  return <Canvas shadows dpr={[1, 1.5]} camera={{ position: [0, 1.4, 3.65], fov: 48, near: 0.1, far: 45 }} gl={{ antialias: true, alpha: false }}>
     <CameraFraming />
     <color attach="background" args={["#0b111a"]} />
     <fog attach="fog" args={["#0b111a", 12, 40]} />
