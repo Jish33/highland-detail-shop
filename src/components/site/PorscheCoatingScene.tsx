@@ -74,11 +74,11 @@ function Porsche({ playing, onReady, onStage }: Props) {
       const list = Array.isArray(o.material) ? o.material : [o.material];
       if (list.some((m) => /carPaint|carbon_roof/i.test(m.name))) surfaces.push(o);
     });
-    const samples = Array.from({ length: 241 }, (_, i) => {
-      const progress = i / 240;
+    const samples = Array.from({ length: 81 }, (_, i) => {
+      const progress = i / 80;
       // Three overlapping passes, slowing gently at each change of direction.
-      const x = -0.42 * Math.cos(progress * Math.PI * 3);
-      const z = 0.95 + progress * 0.55;
+      const x = -0.28 * Math.cos(progress * Math.PI * 3);
+      const z = 1.05 + progress * 0.27;
       ray.set(new THREE.Vector3(x, 4, z), new THREE.Vector3(0, -1, 0));
       const hit = ray.intersectObjects(surfaces, false)[0];
       if (!hit?.face) return null;
@@ -94,7 +94,20 @@ function Porsche({ playing, onReady, onStage }: Props) {
         if (neighbor) normal.add(neighbor.normal);
       }
       normal.normalize();
-      return { point: sample.point, normal, rotation: new THREE.Quaternion().setFromUnitVectors(new THREE.Vector3(0, 1, 0), normal) };
+      const rotation = new THREE.Quaternion().setFromUnitVectors(new THREE.Vector3(0, 1, 0), normal);
+      let edgeGap = 0;
+      // Fit the entire foam footprint, not just its center, to the hood.
+      for (const x of [-0.1, 0.1]) {
+        for (const z of [-0.065, 0.065]) {
+          const underside = new THREE.Vector3(x, -0.0034, z).applyQuaternion(rotation).add(sample.point);
+          ray.set(new THREE.Vector3(underside.x, 4, underside.z), new THREE.Vector3(0, -1, 0));
+          const hit = ray.intersectObjects(surfaces, false)[0];
+          if (hit) edgeGap = Math.max(edgeGap, underside.y - hit.point.y);
+        }
+      }
+      const point = sample.point.clone();
+      point.y -= edgeGap + 0.001;
+      return { point, normal, rotation };
     });
   }, [car]);
   const dummy = useMemo(() => new THREE.Object3D(), []);
@@ -123,7 +136,7 @@ function Porsche({ playing, onReady, onStage }: Props) {
     if (import.meta.env.DEV) Object.assign(window, { __three: { gl, scene, camera } });
     if (import.meta.env.DEV) Object.assign(window, { __coating: {
       setTime: (seconds: number) => { elapsed.current = seconds; },
-      getApplicator: () => ({ position: applicator.current?.position.toArray(), rotation: applicator.current?.quaternion.toArray(), visible: applicator.current?.visible, samples: padPath.length }),
+      getApplicator: () => ({ position: applicator.current?.position.toArray(), rotation: applicator.current?.quaternion.toArray(), visible: applicator.current?.visible, samples: padPath.length, scale: applicator.current?.scale.x }),
     } });
     return () => {
       if (import.meta.env.DEV) {
@@ -149,7 +162,7 @@ function Porsche({ playing, onReady, onStage }: Props) {
     }
     if (applicator.current) {
       applicator.current.visible = t < 4.4 && padPath.length > 1;
-      const progress = THREE.MathUtils.smootherstep(t, 0.35, 4.05);
+      const progress = THREE.MathUtils.smootherstep(t, 0, 4.4);
       const index = progress * (padPath.length - 1);
       const a = padPath[Math.floor(index)];
       const b = padPath[Math.min(Math.floor(index) + 1, padPath.length - 1)];
@@ -157,10 +170,10 @@ function Porsche({ playing, onReady, onStage }: Props) {
         const blend = index - Math.floor(index);
         applicator.current.position.lerpVectors(a.point, b.point, blend);
         applicator.current.quaternion.slerpQuaternions(a.rotation, b.rotation, blend);
-        const lift = 0.12 * (1 - THREE.MathUtils.smootherstep(t, 0, 0.35) + THREE.MathUtils.smootherstep(t, 4.05, 4.4));
         dummy.position.lerpVectors(a.normal, b.normal, blend).normalize();
-        // The grey underside is 0.0405 units below the group origin.
-        applicator.current.position.addScaledVector(dummy.position, 0.041 + lift);
+        // Slightly compress the smaller foam underside into the curved paint,
+        // keeping contact at reversals as well as the start and end of the pass.
+        applicator.current.position.addScaledVector(dummy.position, 0.029);
       }
     }
     if (shine.current) {
@@ -188,7 +201,7 @@ function Porsche({ playing, onReady, onStage }: Props) {
 
   return <>
     <primitive object={car} />
-    <group ref={applicator}>
+    <group ref={applicator} scale={0.8}>
       <RoundedBox args={[0.27, 0.06, 0.18]} radius={0.015} smoothness={3} position={[0, 0.013, 0]}>
         <meshStandardMaterial color="#65b4e6" roughness={0.95} />
       </RoundedBox>
