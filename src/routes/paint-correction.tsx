@@ -126,7 +126,7 @@ function PaintCorrectionPage() {
 
       <section className="py-20 sm:py-28">
         <Container>
-          <SectionHeading eyebrow="Corrected" title="Better than new" />
+          <SectionHeading eyebrow="Corrected" title="This is what paint correction does" />
           <div className="mt-12 grid grid-cols-2 gap-4 lg:grid-cols-3">
             {FINISHED.map((item) => (
               <div key={item.image} className="aspect-[3/4] overflow-hidden rounded-md border">
