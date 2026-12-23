@@ -1,5 +1,9 @@
 # Current tasks
 
+- [x] Remove lighting controls as requested, keeping the original fixed lighting.
+- [x] Replace brick walls with dark vertical shiplap.
+- [x] Upscale the existing crest to a 4K sign texture without changing its artwork.
+
 - [x] Resize the charcoal bricks to realistic car-relative proportions on all four walls.
 
 - [x] Verify full 360-degree rotation around the Porsche with the camera inside the sealed brick room and zoom disabled.

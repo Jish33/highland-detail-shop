@@ -1,8 +1,8 @@
 import { useEffect, useMemo } from "react";
 import { useTexture } from "@react-three/drei";
 import * as THREE from "three";
-import logo from "@/assets/photos/revised-detail-shop-crest.png.asset.json";
-import wall from "@/assets/photos/uploaded-charcoal-brick.png.asset.json";
+import logo from "@/assets/photos/revised-detail-shop-crest-4k.png.asset.json";
+import wall from "@/assets/photos/vertical-charcoal-shiplap.png.asset.json";
 
 export function CoatingGarageLights() {
   const geometry = useMemo(() => {
@@ -52,20 +52,21 @@ export function CoatingGarageLights() {
 
 export function CoatingGarageBackdrop() {
   const logoTexture = useTexture(logo.url);
+  useEffect(() => { logoTexture.colorSpace = THREE.SRGBColorSpace; logoTexture.anisotropy = 8; logoTexture.needsUpdate = true; }, [logoTexture]);
   const sourceTexture = useTexture(wall.url);
   const brickTexture = useMemo(() => {
     const texture = sourceTexture.clone();
     texture.colorSpace = THREE.SRGBColorSpace;
     texture.wrapS = texture.wrapT = THREE.RepeatWrapping;
-    // The uploaded tile spans roughly 1.3 metres wide and one metre high.
-    texture.repeat.set(8, 3.8);
+    // Eight vertical boards per tile keep each board about 20 cm wide.
+    texture.repeat.set(6.5, 1.9);
     texture.anisotropy = 8;
     texture.needsUpdate = true;
     return texture;
   }, [sourceTexture]);
   const sideBrickTexture = useMemo(() => {
     const texture = brickTexture.clone();
-    texture.repeat.set(11.6 / 1.3, 3.8);
+    texture.repeat.set(7.25, 1.9);
     texture.needsUpdate = true;
     return texture;
   }, [brickTexture]);
