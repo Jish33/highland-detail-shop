@@ -8,6 +8,18 @@ import sportsPoster9415 from "@/assets/photos/paint-blue-sports-car-9415-poster.
 import sportsVideo9417 from "@/assets/photos/paint-blue-sports-car-9417.mp4.asset.json";
 import sportsPoster9417 from "@/assets/photos/paint-blue-sports-car-9417-poster.jpg.asset.json";
 
+import mercedesVideo1391 from "@/assets/photos/paint-mercedes-1391.mp4.asset.json";
+import mercedesPoster1391 from "@/assets/photos/paint-mercedes-1391-poster.jpg.asset.json";
+import mercedesVideo1395 from "@/assets/photos/paint-mercedes-1395.mp4.asset.json";
+import mercedesPoster1395 from "@/assets/photos/paint-mercedes-1395-poster.jpg.asset.json";
+import mercedesVideo1398 from "@/assets/photos/paint-mercedes-1398.mp4.asset.json";
+import mercedesPoster1398 from "@/assets/photos/paint-mercedes-1398-poster.jpg.asset.json";
+
+import corvetteVideo0601 from "@/assets/photos/paint-corvette-0601.mp4.asset.json";
+import corvettePoster0601 from "@/assets/photos/paint-corvette-0601-poster.jpg.asset.json";
+import corvetteVideo0607 from "@/assets/photos/paint-corvette-0607.mp4.asset.json";
+import corvettePoster0607 from "@/assets/photos/paint-corvette-0607-poster.jpg.asset.json";
+
 import truckVideo0646 from "@/assets/photos/paint-orange-truck-0646.mp4.asset.json";
 import truckPoster0646 from "@/assets/photos/paint-orange-truck-0646-poster.jpg.asset.json";
 import truckVideo0660 from "@/assets/photos/paint-orange-truck-0660.mp4.asset.json";
@@ -61,11 +73,6 @@ export const Route = createFileRoute("/paint-correction")({
 
 const REMOVED = ["Swirls", "Scratches", "Fading", "Buffer trails", "Water spots"] as const;
 
-const FINISHED: readonly { image: PhotoName; alt: string }[] = [
-  { image: "correction-lexus", alt: "Paint corrected black Lexus sedan" },
-  { image: "correction-f250", alt: "Paint corrected black Ford Super Duty" },
-];
-
 type PaintMedia =
   | { image: PhotoName; alt: string }
   | { video: string; poster: string; alt: string };
@@ -115,64 +122,100 @@ const BLUE_SPORTS_CAR_MEDIA: readonly PaintMedia[] = [
   { image: "paint-blue-sports-car-9433", alt: "Rear view of the blue sports car outside the shop" },
 ];
 
-function PaintCorrectionPage() {
-  const [carouselApi, setCarouselApi] = useState<CarouselApi>();
+const MERCEDES_MEDIA: readonly PaintMedia[] = [
+  { video: mercedesVideo1391.url, poster: mercedesPoster1391.url, alt: "Black Mercedes hood paint correction video" },
+  { video: mercedesVideo1395.url, poster: mercedesPoster1395.url, alt: "Black Mercedes side panel paint correction video" },
+  { video: mercedesVideo1398.url, poster: mercedesPoster1398.url, alt: "Finished black Mercedes front view video" },
+];
+
+const CORVETTE_MEDIA: readonly PaintMedia[] = [
+  { video: corvetteVideo0601.url, poster: corvettePoster0601.url, alt: "Black Corvette hood paint inspection video" },
+  { video: corvetteVideo0607.url, poster: corvettePoster0607.url, alt: "Black Corvette paint correction inspection video" },
+  { image: "paint-corvette-0612", alt: "Front view of the black Corvette in the shop" },
+  { image: "paint-corvette-0613", alt: "Front three-quarter view of the black Corvette" },
+  { image: "paint-corvette-0615", alt: "Rear view of the black Corvette with a high wing" },
+  { image: "paint-corvette-0619", alt: "Rear three-quarter view of the black Corvette" },
+];
+
+function PaintMediaCarousel({
+  label,
+  media,
+}: {
+  label: string;
+  media: readonly PaintMedia[];
+}) {
+  const [api, setApi] = useState<CarouselApi>();
   const [selectedSlide, setSelectedSlide] = useState(0);
-  const [whiteCarouselApi, setWhiteCarouselApi] = useState<CarouselApi>();
-  const [whiteSelectedSlide, setWhiteSelectedSlide] = useState(0);
-  const [truckCarouselApi, setTruckCarouselApi] = useState<CarouselApi>();
-  const [truckSelectedSlide, setTruckSelectedSlide] = useState(0);
-  const [sportsCarouselApi, setSportsCarouselApi] = useState<CarouselApi>();
-  const [sportsSelectedSlide, setSportsSelectedSlide] = useState(0);
 
   useEffect(() => {
-    if (!carouselApi) return;
-    const updateSlide = () => setSelectedSlide(carouselApi.selectedScrollSnap());
+    if (!api) return;
+    const updateSlide = () => setSelectedSlide(api.selectedScrollSnap());
     updateSlide();
-    carouselApi.on("select", updateSlide);
-    carouselApi.on("reInit", updateSlide);
+    api.on("select", updateSlide);
+    api.on("reInit", updateSlide);
     return () => {
-      carouselApi.off("select", updateSlide);
-      carouselApi.off("reInit", updateSlide);
+      api.off("select", updateSlide);
+      api.off("reInit", updateSlide);
     };
-  }, [carouselApi]);
+  }, [api]);
 
-  useEffect(() => {
-    if (!whiteCarouselApi) return;
-    const updateSlide = () => setWhiteSelectedSlide(whiteCarouselApi.selectedScrollSnap());
-    updateSlide();
-    whiteCarouselApi.on("select", updateSlide);
-    whiteCarouselApi.on("reInit", updateSlide);
-    return () => {
-      whiteCarouselApi.off("select", updateSlide);
-      whiteCarouselApi.off("reInit", updateSlide);
-    };
-  }, [whiteCarouselApi]);
+  return (
+    <Carousel
+      opts={{ loop: true }}
+      setApi={setApi}
+      aria-label={label}
+      className="min-w-0 overflow-hidden rounded-md border bg-card"
+      onKeyDownCapture={(event) => {
+        if ((event.target as HTMLElement).closest("video")) return;
+        if (event.key === "ArrowLeft" || event.key === "ArrowRight") {
+          event.preventDefault();
+          if (event.key === "ArrowLeft") api?.scrollPrev();
+          else api?.scrollNext();
+        }
+      }}
+    >
+      <CarouselContent className="ml-0">
+        {media.map((item, index) => (
+          <CarouselItem
+            key={item.alt}
+            className="pl-0"
+            aria-label={`${index + 1} of ${media.length}`}
+            aria-hidden={index !== selectedSlide}
+            inert={index !== selectedSlide}
+          >
+            <div className="aspect-[3/4] pb-12">
+              {"image" in item ? (
+                <Photo name={item.image} alt={item.alt} sizes="(min-width: 1024px) 33vw, 50vw" />
+              ) : index === selectedSlide ? (
+                <video
+                  key={item.video}
+                  src={item.video}
+                  poster={item.poster}
+                  aria-label={item.alt}
+                  controls
+                  playsInline
+                  preload="none"
+                  className="h-full w-full object-contain"
+                />
+              ) : (
+                <img src={item.poster} alt={item.alt} loading="lazy" width={720} height={1280} className="h-full w-full object-contain" />
+              )}
+            </div>
+          </CarouselItem>
+        ))}
+      </CarouselContent>
+      <div className="absolute inset-x-0 bottom-0 flex h-12 items-center justify-between gap-2 border-t bg-card px-2">
+        <CarouselPrevious className="static size-8 shrink-0 translate-y-0" />
+        <p className="text-sm text-muted-foreground" aria-live="polite" aria-atomic="true">
+          {selectedSlide + 1} / {media.length}
+        </p>
+        <CarouselNext className="static size-8 shrink-0 translate-y-0" />
+      </div>
+    </Carousel>
+  );
+}
 
-  useEffect(() => {
-    if (!truckCarouselApi) return;
-    const updateSlide = () => setTruckSelectedSlide(truckCarouselApi.selectedScrollSnap());
-    updateSlide();
-    truckCarouselApi.on("select", updateSlide);
-    truckCarouselApi.on("reInit", updateSlide);
-    return () => {
-      truckCarouselApi.off("select", updateSlide);
-      truckCarouselApi.off("reInit", updateSlide);
-    };
-  }, [truckCarouselApi]);
-
-  useEffect(() => {
-    if (!sportsCarouselApi) return;
-    const updateSlide = () => setSportsSelectedSlide(sportsCarouselApi.selectedScrollSnap());
-    updateSlide();
-    sportsCarouselApi.on("select", updateSlide);
-    sportsCarouselApi.on("reInit", updateSlide);
-    return () => {
-      sportsCarouselApi.off("select", updateSlide);
-      sportsCarouselApi.off("reInit", updateSlide);
-    };
-  }, [sportsCarouselApi]);
-
+function PaintCorrectionPage() {
   return (
     <>
       <PageHero
@@ -259,219 +302,30 @@ function PaintCorrectionPage() {
         <Container>
           <SectionHeading eyebrow="Corrected" title="Before and after of the paint correction process" />
           <div className="mt-12 grid grid-cols-2 gap-4 lg:grid-cols-3">
-            <Carousel
-              opts={{ loop: true }}
-              setApi={setCarouselApi}
-              aria-label="Cadillac paint correction photos and videos"
-              className="min-w-0 overflow-hidden rounded-md border bg-card"
-              onKeyDownCapture={(event) => {
-                if ((event.target as HTMLElement).closest("video")) return;
-                if (event.key === "ArrowLeft" || event.key === "ArrowRight") {
-                  event.preventDefault();
-                  if (event.key === "ArrowLeft") carouselApi?.scrollPrev();
-                  else carouselApi?.scrollNext();
-                }
-              }}
-            >
-              <CarouselContent className="ml-0">
-                {CADILLAC_MEDIA.map((media, index) => (
-                  <CarouselItem
-                    key={media.alt}
-                    className="pl-0"
-                    aria-label={`${index + 1} of ${CADILLAC_MEDIA.length}`}
-                    aria-hidden={index !== selectedSlide}
-                    inert={index !== selectedSlide}
-                  >
-                    <div className="aspect-[3/4] pb-12">
-                      {"image" in media ? (
-                        <Photo name={media.image} alt={media.alt} sizes="(min-width: 1024px) 33vw, 50vw" />
-                      ) : index === selectedSlide ? (
-                        <video
-                          key={media.video}
-                          src={media.video}
-                          poster={media.poster}
-                          aria-label={media.alt}
-                          controls
-                          playsInline
-                          preload="none"
-                          className="h-full w-full object-contain"
-                        />
-                      ) : (
-                        <img src={media.poster} alt={media.alt} loading="lazy" width={720} height={1280} className="h-full w-full object-contain" />
-                      )}
-                    </div>
-                  </CarouselItem>
-                ))}
-              </CarouselContent>
-              <div className="absolute inset-x-0 bottom-0 flex h-12 items-center justify-between gap-2 border-t bg-card px-2">
-                <CarouselPrevious className="static size-8 shrink-0 translate-y-0" />
-                <p className="text-sm text-muted-foreground" aria-live="polite" aria-atomic="true">
-                  {selectedSlide + 1} / {CADILLAC_MEDIA.length}
-                </p>
-                <CarouselNext className="static size-8 shrink-0 translate-y-0" />
-              </div>
-            </Carousel>
-            <Carousel
-              opts={{ loop: true }}
-              setApi={setWhiteCarouselApi}
-              aria-label="White Cadillac paint correction photos and video"
-              className="min-w-0 overflow-hidden rounded-md border bg-card"
-              onKeyDownCapture={(event) => {
-                if ((event.target as HTMLElement).closest("video")) return;
-                if (event.key === "ArrowLeft" || event.key === "ArrowRight") {
-                  event.preventDefault();
-                  if (event.key === "ArrowLeft") whiteCarouselApi?.scrollPrev();
-                  else whiteCarouselApi?.scrollNext();
-                }
-              }}
-            >
-              <CarouselContent className="ml-0">
-                {WHITE_CADILLAC_MEDIA.map((media, index) => (
-                  <CarouselItem
-                    key={media.alt}
-                    className="pl-0"
-                    aria-label={`${index + 1} of ${WHITE_CADILLAC_MEDIA.length}`}
-                    aria-hidden={index !== whiteSelectedSlide}
-                    inert={index !== whiteSelectedSlide}
-                  >
-                    <div className="aspect-[3/4] pb-12">
-                      {"image" in media ? (
-                        <Photo name={media.image} alt={media.alt} sizes="(min-width: 1024px) 33vw, 50vw" />
-                      ) : index === whiteSelectedSlide ? (
-                        <video
-                          key={media.video}
-                          src={media.video}
-                          poster={media.poster}
-                          aria-label={media.alt}
-                          controls
-                          playsInline
-                          preload="none"
-                          className="h-full w-full object-contain"
-                        />
-                      ) : (
-                        <img src={media.poster} alt={media.alt} loading="lazy" width={720} height={1280} className="h-full w-full object-contain" />
-                      )}
-                    </div>
-                  </CarouselItem>
-                ))}
-              </CarouselContent>
-              <div className="absolute inset-x-0 bottom-0 flex h-12 items-center justify-between gap-2 border-t bg-card px-2">
-                <CarouselPrevious className="static size-8 shrink-0 translate-y-0" />
-                <p className="text-sm text-muted-foreground" aria-live="polite" aria-atomic="true">
-                  {whiteSelectedSlide + 1} / {WHITE_CADILLAC_MEDIA.length}
-                </p>
-                <CarouselNext className="static size-8 shrink-0 translate-y-0" />
-              </div>
-            </Carousel>
-            <Carousel
-              opts={{ loop: true }}
-              setApi={setTruckCarouselApi}
-              aria-label="Orange truck paint correction photos and videos"
-              className="min-w-0 overflow-hidden rounded-md border bg-card"
-              onKeyDownCapture={(event) => {
-                if ((event.target as HTMLElement).closest("video")) return;
-                if (event.key === "ArrowLeft" || event.key === "ArrowRight") {
-                  event.preventDefault();
-                  if (event.key === "ArrowLeft") truckCarouselApi?.scrollPrev();
-                  else truckCarouselApi?.scrollNext();
-                }
-              }}
-            >
-              <CarouselContent className="ml-0">
-                {ORANGE_TRUCK_MEDIA.map((media, index) => (
-                  <CarouselItem
-                    key={media.alt}
-                    className="pl-0"
-                    aria-label={`${index + 1} of ${ORANGE_TRUCK_MEDIA.length}`}
-                    aria-hidden={index !== truckSelectedSlide}
-                    inert={index !== truckSelectedSlide}
-                  >
-                    <div className="aspect-[3/4] pb-12">
-                      {"image" in media ? (
-                        <Photo name={media.image} alt={media.alt} sizes="(min-width: 1024px) 33vw, 50vw" />
-                      ) : index === truckSelectedSlide ? (
-                        <video
-                          key={media.video}
-                          src={media.video}
-                          poster={media.poster}
-                          aria-label={media.alt}
-                          controls
-                          playsInline
-                          preload="none"
-                          className="h-full w-full object-contain"
-                        />
-                      ) : (
-                        <img src={media.poster} alt={media.alt} loading="lazy" width={720} height={1280} className="h-full w-full object-contain" />
-                      )}
-                    </div>
-                  </CarouselItem>
-                ))}
-              </CarouselContent>
-              <div className="absolute inset-x-0 bottom-0 flex h-12 items-center justify-between gap-2 border-t bg-card px-2">
-                <CarouselPrevious className="static size-8 shrink-0 translate-y-0" />
-                <p className="text-sm text-muted-foreground" aria-live="polite" aria-atomic="true">
-                  {truckSelectedSlide + 1} / {ORANGE_TRUCK_MEDIA.length}
-                </p>
-                <CarouselNext className="static size-8 shrink-0 translate-y-0" />
-              </div>
-            </Carousel>
-            <Carousel
-              opts={{ loop: true }}
-              setApi={setSportsCarouselApi}
-              aria-label="Blue sports car paint correction photos and videos"
-              className="min-w-0 overflow-hidden rounded-md border bg-card"
-              onKeyDownCapture={(event) => {
-                if ((event.target as HTMLElement).closest("video")) return;
-                if (event.key === "ArrowLeft" || event.key === "ArrowRight") {
-                  event.preventDefault();
-                  if (event.key === "ArrowLeft") sportsCarouselApi?.scrollPrev();
-                  else sportsCarouselApi?.scrollNext();
-                }
-              }}
-            >
-              <CarouselContent className="ml-0">
-                {BLUE_SPORTS_CAR_MEDIA.map((media, index) => (
-                  <CarouselItem
-                    key={media.alt}
-                    className="pl-0"
-                    aria-label={`${index + 1} of ${BLUE_SPORTS_CAR_MEDIA.length}`}
-                    aria-hidden={index !== sportsSelectedSlide}
-                    inert={index !== sportsSelectedSlide}
-                  >
-                    <div className="aspect-[3/4] pb-12">
-                      {"image" in media ? (
-                        <Photo name={media.image} alt={media.alt} sizes="(min-width: 1024px) 33vw, 50vw" />
-                      ) : index === sportsSelectedSlide ? (
-                        <video
-                          key={media.video}
-                          src={media.video}
-                          poster={media.poster}
-                          aria-label={media.alt}
-                          controls
-                          playsInline
-                          preload="none"
-                          className="h-full w-full object-contain"
-                        />
-                      ) : (
-                        <img src={media.poster} alt={media.alt} loading="lazy" width={720} height={1280} className="h-full w-full object-contain" />
-                      )}
-                    </div>
-                  </CarouselItem>
-                ))}
-              </CarouselContent>
-              <div className="absolute inset-x-0 bottom-0 flex h-12 items-center justify-between gap-2 border-t bg-card px-2">
-                <CarouselPrevious className="static size-8 shrink-0 translate-y-0" />
-                <p className="text-sm text-muted-foreground" aria-live="polite" aria-atomic="true">
-                  {sportsSelectedSlide + 1} / {BLUE_SPORTS_CAR_MEDIA.length}
-                </p>
-                <CarouselNext className="static size-8 shrink-0 translate-y-0" />
-              </div>
-            </Carousel>
-            {FINISHED.map((item) => (
-              <div key={item.image} className="aspect-[3/4] overflow-hidden rounded-md border">
-                <Photo name={item.image} alt={item.alt} sizes="(min-width: 1024px) 33vw, 50vw" />
-              </div>
-            ))}
+            <PaintMediaCarousel
+              label="Cadillac paint correction photos and videos"
+              media={CADILLAC_MEDIA}
+            />
+            <PaintMediaCarousel
+              label="White Cadillac paint correction photos and video"
+              media={WHITE_CADILLAC_MEDIA}
+            />
+            <PaintMediaCarousel
+              label="Orange truck paint correction photos and videos"
+              media={ORANGE_TRUCK_MEDIA}
+            />
+            <PaintMediaCarousel
+              label="Blue sports car paint correction photos and videos"
+              media={BLUE_SPORTS_CAR_MEDIA}
+            />
+            <PaintMediaCarousel
+              label="Black Mercedes paint correction videos"
+              media={MERCEDES_MEDIA}
+            />
+            <PaintMediaCarousel
+              label="Black Corvette paint correction photos and videos"
+              media={CORVETTE_MEDIA}
+            />
           </div>
         </Container>
       </section>

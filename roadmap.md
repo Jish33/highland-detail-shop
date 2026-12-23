@@ -1,5 +1,9 @@
 # Current tasks
 
+- [x] Replace the selected Lexus photo with three uploaded Mercedes videos in a carousel; verify navigation and playback.
+- [x] Replace the newly selected Paint Correction photo with two uploaded videos and four photos; verify navigation, playback, and phone layout.
+- [ ] Delete the fourteen selected Gallery photos and verify the remaining gallery.
+
 - [x] Replace the selected Road grime pair with the uploaded Raptor photos and verify both images.
 - [x] Replace the selected Front seats and floormats pair with the uploaded Tacoma photos and verify both pairs.
 
