@@ -1,8 +1,9 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { ArrowRight, Award, Gift, MapPin, Pause, Play, ShieldCheck, Users } from "lucide-react";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 
-import crest from "@/assets/logos/detail-shop-crest.png";
+import backgroundPoster from "@/assets/videos/crest-background-poster.jpg.asset.json";
+import backgroundClip from "@/assets/videos/crest-background-4k.mp4.asset.json";
 
 import { BookButton, CallButton } from "@/components/site/Actions";
 import { BeforeAfter } from "@/components/site/BeforeAfter";
@@ -79,6 +80,7 @@ const PROOF = [
 
 function Index() {
   const [backgroundPlaying, setBackgroundPlaying] = useState(false);
+  const backgroundVideo = useRef<HTMLVideoElement>(null);
 
   useEffect(() => {
     const preference = window.matchMedia("(prefers-reduced-motion: reduce)");
@@ -88,19 +90,30 @@ function Index() {
     return () => preference.removeEventListener("change", updateMotion);
   }, []);
 
+  useEffect(() => {
+    const video = backgroundVideo.current;
+    if (!video) return;
+    if (backgroundPlaying) {
+      void video.play().catch(() => setBackgroundPlaying(false));
+    } else {
+      video.pause();
+    }
+  }, [backgroundPlaying]);
+
   return (
     <>
       <section className="relative isolate overflow-hidden bg-background" data-background-playing={backgroundPlaying}>
         <div aria-hidden="true" className="pointer-events-none absolute inset-0 -z-10">
-          <div className="crest-background-glow" />
-          <img
-            src={crest}
-            alt=""
-            width={591}
-            height={422}
-            fetchPriority="high"
-            decoding="async"
-            className="crest-background-art"
+          <video
+            ref={backgroundVideo}
+            src={backgroundClip.url}
+            poster={backgroundPoster.url}
+            muted
+            loop
+            playsInline
+            preload="none"
+            className="crest-background-video"
+            data-testid="homepage-background-video"
           />
           <div className="absolute inset-0 bg-linear-to-r from-background/95 via-background/55 to-transparent" />
           <div className="absolute inset-0 bg-fade-bottom" />

@@ -233,47 +233,19 @@
   }
 }
 
-/* Original crest artwork floats gently; the page control pauses both layers. */
-.crest-background-art {
+/* Preserve the uploaded video frame rather than cropping its crest. */
+.crest-background-video {
   position: absolute;
-  width: min(78vw, 70rem);
-  height: auto;
-  right: -5%;
-  top: 8%;
-  object-fit: contain;
-  animation: crest-float 12s ease-in-out infinite;
-  animation-play-state: paused;
-}
-
-.crest-background-glow {
-  position: absolute;
+  width: 100%;
+  height: 100%;
   inset: 0;
-  background: radial-gradient(ellipse at 75% 40%, color-mix(in oklab, var(--primary) 24%, transparent), transparent 65%);
-  animation: crest-glow 8s ease-in-out infinite;
-  animation-play-state: paused;
-}
-
-[data-background-playing="true"] .crest-background-art,
-[data-background-playing="true"] .crest-background-glow {
-  animation-play-state: running;
-}
-
-@keyframes crest-float {
-  0%, 100% { transform: translateY(0) scale(1); }
-  50% { transform: translateY(-2%) scale(1.035); }
-}
-
-@keyframes crest-glow {
-  0%, 100% { opacity: 0.6; }
-  50% { opacity: 1; }
+  object-fit: contain;
 }
 
 @media (max-width: 639px) {
-  .crest-background-art {
-    width: 120%;
-    max-width: none;
-    right: -10%;
-    top: 0;
+  .crest-background-video {
+    height: 45%;
+    object-fit: cover;
   }
 }
 
