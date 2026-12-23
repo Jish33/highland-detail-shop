@@ -7,6 +7,7 @@ export const photoSizes = {
   "service-correction-gmc": [1440, 1920],
   "service-ceramic-mustang": [1280, 1280],
   "service-correction-f250": [1280, 1280],
+  "contact-porsche-carbon-hood": [1920, 1280],
   "detail-gt500": [960, 1280],
   "detail-ram-trx": [1280, 1280],
   "detail-lexus-rc": [1280, 1280],

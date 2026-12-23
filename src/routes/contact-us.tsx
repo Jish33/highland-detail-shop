@@ -40,8 +40,8 @@ function ContactPage() {
           </>
         }
         lead="Thank you for visiting our website. We hope we can offer the service you are looking for and we hope to see you soon. If you have any questions feel free to call or email us."
-        image="service-correction-f250"
-        imageAlt="Black Ford Super Duty after a detail"
+        image="contact-porsche-carbon-hood"
+        imageAlt="Gray Porsche 911 GT3 RS with a carbon-fiber hood inside the shop"
       >
         <BookButton />
       </PageHero>
