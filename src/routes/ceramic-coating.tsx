@@ -213,7 +213,9 @@ function CeramicCoatingPage() {
 
       <section className="py-20 sm:py-28">
         <Container>
-          <SectionHeading eyebrow="Recently coated" title="Fresh out of the bay" />
+          <div className="max-w-3xl">
+            <h2 className="text-5xl text-balance sm:text-6xl">Recently coated</h2>
+          </div>
           <div className="mt-12 grid grid-cols-2 gap-4 lg:grid-cols-4">
             {COATED.map((item) => (
               <div key={item.alt} className="aspect-[3/4] overflow-hidden rounded-md border bg-card">
