@@ -2,7 +2,7 @@ import { useEffect, useMemo } from "react";
 import { useTexture } from "@react-three/drei";
 import * as THREE from "three";
 import logo from "@/assets/photos/revised-detail-shop-crest.png.asset.json";
-import wall from "@/assets/photos/charcoal-weathered-brick.png.asset.json";
+import wall from "@/assets/photos/uploaded-charcoal-brick.png.asset.json";
 
 export function CoatingGarageLights() {
   const geometry = useMemo(() => {
@@ -57,15 +57,15 @@ export function CoatingGarageBackdrop() {
     const texture = sourceTexture.clone();
     texture.colorSpace = THREE.SRGBColorSpace;
     texture.wrapS = texture.wrapT = THREE.RepeatWrapping;
-    // One tile covers roughly one metre wide and half a metre high.
-    texture.repeat.set(10.4, 7.6);
+    // The uploaded tile spans roughly 1.3 metres wide and one metre high.
+    texture.repeat.set(8, 3.8);
     texture.anisotropy = 8;
     texture.needsUpdate = true;
     return texture;
   }, [sourceTexture]);
   const sideBrickTexture = useMemo(() => {
     const texture = brickTexture.clone();
-    texture.repeat.set(11.6, 7.6);
+    texture.repeat.set(11.6 / 1.3, 3.8);
     texture.needsUpdate = true;
     return texture;
   }, [brickTexture]);
@@ -106,11 +106,10 @@ export function CoatingGarageBackdrop() {
       <boxGeometry args={[10.54, 0.2, 0.18]} />
       <meshStandardMaterial color="#273649" metalness={0.6} roughness={0.4} />
     </mesh>
-    <mesh name="The Detail Shop LED neon logo" position={[0, 2.35, 0.21]}>
+    <mesh name="The Detail Shop printed sign" position={[0, 2.35, 0.21]}>
       <planeGeometry args={[2.55, 1.89]} />
-      <meshStandardMaterial map={logoTexture} emissiveMap={logoTexture} emissive="#ffffff" emissiveIntensity={0.55} transparent alphaTest={0.05} roughness={0.4} />
+      <meshBasicMaterial map={logoTexture} transparent alphaTest={0.05} toneMapped={false} />
     </mesh>
-    <pointLight position={[0, 2.35, 0.6]} color="#168bff" intensity={3} distance={5} decay={2} />
     <pointLight position={[-2.4, 3.5, 3.45]} color="#eef5ff" intensity={16} distance={10} decay={2} />
     <pointLight position={[2.4, 3.5, 3.45]} color="#eef5ff" intensity={16} distance={10} decay={2} />
   </group>;

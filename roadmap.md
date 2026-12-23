@@ -1,11 +1,15 @@
 # Current tasks
 
-- [ ] Resize the charcoal bricks to realistic car-relative proportions on all four walls.
+- [x] Resize the charcoal bricks to realistic car-relative proportions on all four walls.
 
-- [ ] Verify full 360-degree rotation around the Porsche with the camera inside the sealed brick room and zoom disabled.
-- [ ] Replace the back-wall sign with the uploaded revised crest and verify its neon glow.
-- [ ] Soften the neon sign so its lettering remains readable.
-- [ ] Widen the view just enough to show the whole car; enlarge the enclosed room to preserve full rotation.
+- [x] Verify full 360-degree rotation around the Porsche with the camera inside the sealed brick room and zoom disabled.
+- [x] Replace the back-wall sign with the uploaded revised crest and verify its neon glow.
+- [x] Soften the neon sign so its lettering remains readable.
+- [x] Widen the view just enough to show the whole car; enlarge the enclosed room to preserve full rotation.
+- [ ] Replace the garage floor with realistic wooden planks and verify the scene.
+- [ ] Remove the sign's neon glow and make it a normal sign using the revised crest.
+- [ ] Make the wooden floor dark gray and keep the sign's original colors vibrant without neon.
+- [ ] Replace all four brick walls with the newly uploaded brick image, keeping realistic brick proportions.
 
 - [x] Enclose the Porsche in a box-shaped garage with side walls and a ceiling; keep the brick wall and neon logo.
 - [x] Disable zooming in and out of the Porsche scene while keeping rotation.

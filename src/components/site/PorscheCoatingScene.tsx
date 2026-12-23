@@ -1,10 +1,11 @@
 import { Suspense, useEffect, useLayoutEffect, useMemo, useRef } from "react";
 import { Canvas, useFrame, useThree } from "@react-three/fiber";
-import { Environment, Lightformer, OrbitControls, RoundedBox, useGLTF } from "@react-three/drei";
+import { Environment, Lightformer, OrbitControls, RoundedBox, useGLTF, useTexture } from "@react-three/drei";
 import { Bloom, EffectComposer, ToneMapping, Vignette } from "@react-three/postprocessing";
 import { ToneMappingMode } from "postprocessing";
 import * as THREE from "three";
 import { acceleratedRaycast, computeBoundsTree } from "three-mesh-bvh";
+import woodAsset from "@/assets/photos/dark-gray-plank-floor.png.asset.json";
 import modelAsset from "@/assets/models/porsche-gt3rs-final.glb.asset.json";
 import { coatingTiming } from "@/lib/coating-timing";
 import { RAIN_FALL_SECONDS, waterCycle } from "@/lib/coating-water";
@@ -444,27 +445,25 @@ function CameraFraming() {
   return null;
 }
 
-export default function PorscheCoatingScene(props: Props) {
+function WoodenGarageFloor() {
+  const sourceTexture = useTexture(woodAsset.url);
   const floorTexture = useMemo(() => {
-    const canvas = document.createElement("canvas");
-    canvas.width = canvas.height = 128;
-    const context = canvas.getContext("2d");
-    if (context) {
-      const image = context.createImageData(128, 128);
-      for (let i = 0; i < image.data.length; i += 4) {
-        const value = 110 + ((i * 17) % 29);
-        image.data[i] = image.data[i + 1] = image.data[i + 2] = value;
-        image.data[i + 3] = 255;
-      }
-      context.putImageData(image, 0, 0);
-    }
-    const texture = new THREE.CanvasTexture(canvas);
+    const texture = sourceTexture.clone();
     texture.wrapS = texture.wrapT = THREE.RepeatWrapping;
-    texture.repeat.set(40, 40);
+    texture.repeat.set(10.4, 5.8);
     texture.colorSpace = THREE.SRGBColorSpace;
+    texture.anisotropy = 8;
+    texture.needsUpdate = true;
     return texture;
-  }, []);
+  }, [sourceTexture]);
   useEffect(() => () => floorTexture.dispose(), [floorTexture]);
+  return <mesh rotation-x={-Math.PI / 2} name="Enclosed garage floor" position={[0, -0.015, 0.7]} receiveShadow>
+    <planeGeometry args={[10.4, 11.6]} />
+    <meshStandardMaterial map={floorTexture} bumpMap={floorTexture} bumpScale={0.004} metalness={0} roughness={0.65} />
+  </mesh>;
+}
+
+export default function PorscheCoatingScene(props: Props) {
   return <Canvas key="full-car-interior-camera" shadows dpr={[1, 1.5]} camera={{ position: [0, 1.65, 4.7], fov: 46, near: 0.1, far: 45 }} gl={{ antialias: true, alpha: false }}>
     <CameraFraming />
     <color attach="background" args={["#0b111a"]} />
@@ -476,9 +475,7 @@ export default function PorscheCoatingScene(props: Props) {
       <Lightformer intensity={2} position={[4, 3, -2]} rotation-y={-Math.PI / 2} scale={[7, 2, 1]} />
     </Environment>
     <directionalLight position={[3, 7, 5]} intensity={2.5} castShadow shadow-mapSize={[1024, 1024]} shadow-normalBias={0.025} shadow-camera-left={-5} shadow-camera-right={5} shadow-camera-top={5} shadow-camera-bottom={-5} shadow-camera-near={0.5} shadow-camera-far={18} />
-    <mesh rotation-x={-Math.PI / 2} name="Enclosed garage floor" position={[0, -0.015, 0.7]} receiveShadow>
-      <planeGeometry args={[10.4, 11.6]} /><meshStandardMaterial color="#202c3c" map={floorTexture} metalness={0.3} roughness={0.5} />
-    </mesh>
+    <Suspense fallback={null}><WoodenGarageFloor /></Suspense>
     <Suspense fallback={null}><CoatingGarageBackdrop /></Suspense>
     <Suspense fallback={null}><Porsche {...props} /></Suspense>
     <OrbitControls key="unrestricted-full-orbit" makeDefault target={[0, 0.8, 0.35]} enablePan={false} enableZoom={false} minAzimuthAngle={-Infinity} maxAzimuthAngle={Infinity} minPolarAngle={1.12} maxPolarAngle={1.48} />
