@@ -1,5 +1,8 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { ArrowRight, Award, Gift, MapPin, ShieldCheck, Users } from "lucide-react";
+import { ArrowRight, Award, Gift, MapPin, Pause, Play, ShieldCheck, Users } from "lucide-react";
+import { useEffect, useState } from "react";
+
+import crest from "@/assets/logos/detail-shop-crest.png";
 
 import { BookButton, CallButton } from "@/components/site/Actions";
 import { BeforeAfter } from "@/components/site/BeforeAfter";
@@ -75,18 +78,31 @@ const PROOF = [
 ] as const;
 
 function Index() {
+  const [backgroundPlaying, setBackgroundPlaying] = useState(false);
+
+  useEffect(() => {
+    const preference = window.matchMedia("(prefers-reduced-motion: reduce)");
+    const updateMotion = () => setBackgroundPlaying(!preference.matches);
+    updateMotion();
+    preference.addEventListener("change", updateMotion);
+    return () => preference.removeEventListener("change", updateMotion);
+  }, []);
+
   return (
     <>
-      <section className="relative isolate overflow-hidden">
-        <div className="absolute inset-0 -z-10">
-          <Photo
-            name="hero-camaro"
-            alt="Grey Chevrolet Camaro, freshly detailed, parked outside"
-            priority
-            sizes="100vw"
-            className="object-[70%_50%]"
+      <section className="relative isolate overflow-hidden bg-background" data-background-playing={backgroundPlaying}>
+        <div aria-hidden="true" className="pointer-events-none absolute inset-0 -z-10">
+          <div className="crest-background-glow" />
+          <img
+            src={crest}
+            alt=""
+            width={591}
+            height={422}
+            fetchPriority="high"
+            decoding="async"
+            className="crest-background-art"
           />
-          <div className="absolute inset-0 bg-linear-to-r from-background via-background/75 to-background/10" />
+          <div className="absolute inset-0 bg-linear-to-r from-background/95 via-background/55 to-transparent" />
           <div className="absolute inset-0 bg-fade-bottom" />
         </div>
 
@@ -106,6 +122,15 @@ function Index() {
           <div className="animate-rise mt-9 flex flex-wrap items-center gap-3">
             <BookButton />
             <CallButton />
+            <Button
+              type="button"
+              variant="chrome"
+              size="sm"
+              onClick={() => setBackgroundPlaying((playing) => !playing)}
+            >
+              {backgroundPlaying ? <Pause aria-hidden="true" /> : <Play aria-hidden="true" />}
+              {backgroundPlaying ? "Pause background" : "Play background"}
+            </Button>
           </div>
           <OpenStatus className="mt-6 text-foreground/80" />
         </Container>
