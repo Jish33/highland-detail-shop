@@ -67,6 +67,7 @@ export const photoSizes = {
   "correction-ferrari": [960, 1280],
   "shop-gt500-bay": [960, 1280],
   "shop-gt4rs-bay": [1440, 1920],
+  "ceramic-black-mclaren": [1440, 1920],
   "doug-polishing": [1080, 1080],
   "gt-quartz-award": [960, 1280],
   "cert-doug-master-trainer": [1280, 1007],

@@ -163,8 +163,8 @@ function CeramicCoatingPage() {
           </div>
           <div className="clip-angle aspect-[4/5] overflow-hidden bg-card">
             <Photo
-              name="service-ceramic-mustang"
-              alt="Ceramic coated blue Ford Mustang with white stripes"
+              name="ceramic-black-mclaren"
+              alt="Ceramic coated black McLaren 720S with its doors raised inside the shop"
               sizes="(min-width: 1024px) 50vw, 100vw"
             />
           </div>
