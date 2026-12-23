@@ -17,6 +17,8 @@ import kiaVideo from "@/assets/photos/kia-finish.mp4.asset.json";
 import kiaPoster from "@/assets/photos/kia-poster.jpg.asset.json";
 import toyotaVideo from "@/assets/photos/toyota-gr-corolla-finish.mp4.asset.json";
 import toyotaPoster from "@/assets/photos/toyota-gr-corolla-poster.jpg.asset.json";
+import fordVideo from "@/assets/photos/ceramic-ford-f150-silent.mp4.asset.json";
+import fordPoster from "@/assets/photos/ceramic-ford-f150-poster.jpg.asset.json";
 
 export const Route = createFileRoute("/ceramic-coating")({
   head: () => ({
@@ -167,12 +169,20 @@ function CeramicCoatingPage() {
               </Link>
             </Button>
           </div>
-          <div className="clip-angle aspect-[4/5] overflow-hidden bg-card">
-            <Photo
-              name="ceramic-black-mclaren"
-              alt="Ceramic coated black McLaren 720S with its doors raised inside the shop"
-              sizes="(min-width: 1024px) 50vw, 100vw"
-            />
+          <div className="clip-angle aspect-video overflow-hidden bg-card">
+            <video
+              aria-label="Ceramic coated gray Ford F-150, silent close-up"
+              controls
+              playsInline
+              preload="none"
+              poster={fordPoster.url}
+              width={1280}
+              height={720}
+              className="h-full w-full object-contain"
+            >
+              <source src={fordVideo.url} type="video/mp4" />
+              Your browser does not support video playback.
+            </video>
           </div>
         </Container>
       </section>

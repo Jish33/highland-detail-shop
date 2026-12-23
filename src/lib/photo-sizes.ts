@@ -123,5 +123,13 @@ export const photoSizes = {
   "raptor-taped": [960, 1280],
   "raptor-front": [960, 1280],
   "raptor-rear": [960, 1280],
+  "gallery-blue-classic": [1440, 1920],
+  "gallery-dodge-super-bee": [1440, 1920],
+  "gallery-jeep-gladiator": [1440, 1920],
+  "gallery-bmw-x5m": [1440, 1920],
+  "gallery-mustang-convertible": [1440, 1920],
+  "gallery-ford-raptor": [1440, 1920],
+  "gallery-chrysler-engine-before": [1440, 1920],
+  "gallery-chrysler-engine-after": [1920, 1440],
   "logo": [369, 320],
 } as const satisfies Record<string, readonly [number, number]>;

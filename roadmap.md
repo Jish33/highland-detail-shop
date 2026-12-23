@@ -1,5 +1,11 @@
 # Current tasks
 
+- [x] Change the selected Gallery caption from White GMC Sierra AT4 HD to Gray GMC Sierra AT4 HD.
+- [x] Show the Ceramic Coating truck video at its natural widescreen ratio without stretching or cropping.
+- [x] Add the seven uploaded photos to the Gallery and verify the grid and filters.
+- [x] Add the three additional uploaded photos to the Gallery and verify the grid and filters.
+- [x] Replace the selected Ceramic Coating car with the uploaded video, remove its audio, and verify playback.
+
 - [x] Replace the selected Lexus photo with three uploaded Mercedes videos in a carousel; verify navigation and playback.
 - [x] Replace the newly selected Paint Correction photo with two uploaded videos and four photos; verify navigation, playback, and phone layout.
 - [x] Delete the fourteen selected Gallery photos and verify the remaining gallery.

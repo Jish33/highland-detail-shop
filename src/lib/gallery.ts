@@ -34,6 +34,16 @@ export const galleryItems: readonly GalleryItem[] = [
   { photo: "raptor-rear", caption: "Ford Velociraptor, after", tags: ["trucks", "projects", "before-after"] },
   { photo: "g-challenger", caption: "Grey Dodge Challenger", tags: ["sports"] },
   { photo: "tow-truck-rear", caption: "Classic tow truck, rear", tags: ["projects", "trucks"] },
+  { photo: "gallery-blue-classic", caption: "Blue classic, mirror finish", tags: ["classics"] },
+  { photo: "gallery-dodge-super-bee", caption: "Orange Dodge Super Bee", tags: ["classics"] },
+  { photo: "gallery-jeep-gladiator", caption: "White Jeep Gladiator", tags: ["trucks"] },
+  { photo: "detail-gmc-at4", caption: "Gray GMC Sierra AT4 HD", tags: ["trucks"] },
+  { photo: "gallery-bmw-x5m", caption: "Black BMW X5 M Competition", tags: ["sports", "trucks"] },
+  { photo: "gallery-mustang-convertible", caption: "Blue Ford Mustang GT convertible", tags: ["sports"] },
+  { photo: "gallery-ford-raptor", caption: "Grey Ford F-150 Raptor", tags: ["trucks"] },
+  { photo: "gallery-chrysler-engine-before", caption: "Chrysler engine bay, before", tags: ["before-after"] },
+  { photo: "gallery-chrysler-engine-after", caption: "Chrysler engine bay, after", tags: ["before-after"] },
+  { photo: "ceramic-black-mclaren", caption: "Black McLaren with raised doors", tags: ["sports"] },
 ];
 
 export function isGalleryFilter(value: unknown): value is GalleryFilter {
