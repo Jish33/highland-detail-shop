@@ -36,3 +36,4 @@ use the editor.
 - Shared site pieces (header, footer, page hero, buttons) live in `src/components/site/`; the header and footer wrap `<Outlet />` in `__root.tsx`.
 - Route paths match the old site's (`/about-us`, `/contact-us`, `/ceramic-coating/aftercare-instructions`). Why: existing links and search results keep working.
 - The coating demonstration uses three.js and React Three Fiber with the `3d-game` skill; read that skill before rendering or performance changes, small fixes included. Keep the scene lazy-loaded behind `ClientOnly` and model files as CDN pointers. Why: prevents server-rendering errors and preserves the 3D rendering checks.
+- Web fonts are self-hosted in `src/assets/fonts/` and declared with `@font-face` in `src/styles.css`, not linked from the root head. Why: projects attaching this design system inherit the stylesheet but not the preview head.

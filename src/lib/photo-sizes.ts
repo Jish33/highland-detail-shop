@@ -4,6 +4,7 @@ export const photoSizes = {
   "service-detailing-gti": [992, 992],
   "service-detailing-bmw": [1440, 1920],
   "service-ceramic-corvette": [1440, 1920],
+  "service-correction-gmc": [1440, 1920],
   "service-ceramic-mustang": [1280, 1280],
   "service-correction-f250": [1280, 1280],
   "detail-gt500": [960, 1280],

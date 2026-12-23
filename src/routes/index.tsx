@@ -66,8 +66,8 @@ const SERVICES: readonly {
     number: "03",
     title: "Paint Correction",
     text: "Swirls, scratches, fading and water spots removed for a better than new finish.",
-    image: "service-correction-f250",
-    alt: "Black lifted Ford Super Duty with a deep, corrected gloss",
+    image: "service-correction-gmc",
+    alt: "Blue GMC Sierra Denali HD with a deep, corrected gloss",
   },
 ];
 
@@ -144,7 +144,7 @@ function Index() {
               playsInline
               preload="metadata"
               aria-label="The Detail Shop crest lighting up"
-              className="aspect-square w-full rounded-md border bg-black object-cover shadow-panel"
+              className="aspect-square w-full object-cover mix-blend-screen"
               data-testid="homepage-crest-video"
             />
           </div>

@@ -56,3 +56,6 @@
 
 - [x] Remake the homepage crest video at higher resolution and move it out from behind the headline text.
 - [x] Replace the selected homepage service photo with the uploaded IMG_0775 image.
+- [x] Replace the Paint Correction homepage card photo with the uploaded blue GMC truck.
+- [x] Ship the site fonts with the theme so projects using this design system load them.
+- [x] Make the homepage crest video background transparent.
