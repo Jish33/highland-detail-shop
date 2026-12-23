@@ -1,3 +1,5 @@
+import "./styles.css"
+
 export { BookButton, CallButton } from "./components/site/Actions"
 export { BeforeAfter } from "./components/site/BeforeAfter"
 export { CeramicCoatingAnimation } from "./components/site/CeramicCoatingAnimation"
