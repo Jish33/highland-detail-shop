@@ -64,8 +64,8 @@ const SURFACES = [
 const BEYOND: readonly { title: string; image: PhotoName; alt: string }[] = [
   {
     title: "Motorcycles",
-    image: "ceramic-motorcycle",
-    alt: "Ceramic coated maroon touring motorcycle",
+    image: "ceramic-gray-motorcycle",
+    alt: "Dark gray touring motorcycle inside the shop",
   },
   {
     title: "Trailers & trucks",

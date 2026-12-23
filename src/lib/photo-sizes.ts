@@ -23,6 +23,7 @@ export const photoSizes = {
   "ceramic-fire-truck": [1201, 1201],
   "ceramic-black-rolloff": [1440, 1920],
   "ceramic-motorcycle": [960, 1280],
+  "ceramic-gray-motorcycle": [1440, 1920],
   "correction-charger": [1280, 969],
   "quarter-panel-before": [960, 1280],
   "quarter-panel-after": [960, 1280],
