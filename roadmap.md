@@ -1,5 +1,8 @@
 # Current tasks
 
+- [x] Replace the selected Road grime pair with the uploaded Raptor photos and verify both images.
+- [x] Replace the selected Front seats and floormats pair with the uploaded Tacoma photos and verify both pairs.
+
 - [x] Replace the selected trike photo with three blue sports car photos and three videos; verify navigation, playback, and phone layout.
 
 - [x] Replace the selected Ram photo with four uploaded orange truck photos and four videos; verify navigation, playback, and phone layout.

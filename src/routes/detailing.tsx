@@ -165,8 +165,8 @@ function DetailingPage() {
           <SectionHeading eyebrow="Real results" title="Scrubbed and steam cleaned" />
           <div className="mt-12 grid gap-8 sm:grid-cols-2 lg:grid-cols-3">
             <BeforeAfter
-              before="front-seats-before"
-              after="front-seats-after"
+              before="detail-tacoma-front-before"
+              after="detail-tacoma-front-after"
               title="Front seats and floormats"
             />
             <BeforeAfter
@@ -174,7 +174,7 @@ function DetailingPage() {
               after="rear-seats-after"
               title="Rear seats and floor"
             />
-            <BeforeAfter before="suv-before" after="suv-after" title="Road grime, gone" />
+            <BeforeAfter before="detail-raptor-before" after="detail-raptor-after" title="Road grime, gone" />
           </div>
         </Container>
       </section>
