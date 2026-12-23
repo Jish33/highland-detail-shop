@@ -13,6 +13,8 @@ import truckVideo from "@/assets/photos/gmc-truck-blurred-plates.mp4.asset.json"
 import truckPoster from "@/assets/photos/gmc-truck-blurred-poster.jpg.asset.json";
 import cadillacVideo from "@/assets/photos/cadillac-finish.mp4.asset.json";
 import cadillacPoster from "@/assets/photos/cadillac-poster.jpg.asset.json";
+import kiaVideo from "@/assets/photos/kia-finish.mp4.asset.json";
+import kiaPoster from "@/assets/photos/kia-poster.jpg.asset.json";
 
 export const Route = createFileRoute("/ceramic-coating")({
   head: () => ({
@@ -91,7 +93,7 @@ const BEYOND: readonly { title: string; image: PhotoName; alt: string }[] = [
 const COATED: readonly { image?: PhotoName; video?: string; poster?: string; alt: string }[] = [
   { video: truckVideo.url, poster: truckPoster.url, alt: "Ceramic coated GMC truck with blurred license plates" },
   { video: cadillacVideo.url, poster: cadillacPoster.url, alt: "Ceramic coated black Cadillac inside the shop" },
-  { image: "ceramic-mercedes-gls", alt: "Ceramic coated white Mercedes GLS" },
+  { video: kiaVideo.url, poster: kiaPoster.url, alt: "Ceramic coated gray Kia SUV outside the shop" },
   { image: "ceramic-gmc-hd", alt: "Ceramic coated white GMC heavy duty pickup" },
 ];
 
