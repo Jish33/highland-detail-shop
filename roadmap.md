@@ -1,5 +1,8 @@
 # Current tasks
 
+- [x] Add matching baseboards along all four garage walls and verify the finish.
+- [x] Paint-match the baseboards to the dark shiplap walls.
+
 - [x] Remove lighting controls as requested, keeping the original fixed lighting.
 - [x] Replace brick walls with dark vertical shiplap.
 - [x] Upscale the existing crest to a 4K sign texture without changing its artwork.

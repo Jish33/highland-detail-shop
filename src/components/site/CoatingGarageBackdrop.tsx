@@ -88,6 +88,14 @@ export function CoatingGarageBackdrop() {
       <boxGeometry args={[11.6, 3.8, 0.2]} />
       <meshStandardMaterial map={sideBrickTexture} bumpMap={sideBrickTexture} bumpScale={0.008} roughness={0.95} />
     </mesh>
+    {[0.125, 11.275].map((z, index) => <mesh key={z} name={index === 0 ? "Garage back baseboard" : "Garage front baseboard"} position={[0, 0.07, z]} receiveShadow>
+      <boxGeometry args={[10.2, 0.16, 0.06]} />
+      <meshStandardMaterial color="#303233" roughness={0.95} />
+    </mesh>)}
+    {[-5.065, 5.065].map((x, index) => <mesh key={x} name={index === 0 ? "Garage left baseboard" : "Garage right baseboard"} position={[x, 0.07, 5.7]} receiveShadow>
+      <boxGeometry args={[0.06, 0.16, 11.09]} />
+      <meshStandardMaterial color="#303233" roughness={0.95} />
+    </mesh>)}
     <mesh name="Garage ceiling" position={[0, 3.8, 5.7]} rotation-x={Math.PI / 2} receiveShadow>
       <boxGeometry args={[10.4, 11.6, 0.2]} />
       <meshStandardMaterial color="#222c38" roughnessMap={brickTexture} bumpMap={brickTexture} bumpScale={0.015} metalness={0.35} roughness={0.7} />
