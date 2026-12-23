@@ -168,13 +168,20 @@ function DetailingPage() {
               before="detail-tacoma-front-before"
               after="detail-tacoma-front-after"
               title="Front seats and floormats"
+              enlargeable
             />
             <BeforeAfter
               before="rear-seats-before"
               after="rear-seats-after"
               title="Rear seats and floor"
+              enlargeable
             />
-            <BeforeAfter before="detail-raptor-before" after="detail-raptor-after" title="Road grime, gone" />
+            <BeforeAfter
+              before="detail-raptor-before"
+              after="detail-raptor-after"
+              title="Road grime, gone"
+              enlargeable
+            />
           </div>
         </Container>
       </section>
