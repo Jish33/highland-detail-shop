@@ -9,8 +9,6 @@ import { Photo } from "@/components/site/Photo";
 import { Container, SectionHeading } from "@/components/site/Section";
 import { Button } from "@/components/ui/button";
 import type { PhotoName } from "@/lib/photos";
-import motorcycleVideo from "@/assets/photos/motorcycle-finish.mp4.asset.json";
-import motorcyclePoster from "@/assets/photos/motorcycle-rear-view.jpg.asset.json";
 
 export const Route = createFileRoute("/ceramic-coating")({
   head: () => ({
@@ -66,8 +64,8 @@ const SURFACES = [
 const BEYOND: readonly { title: string; image: PhotoName; alt: string }[] = [
   {
     title: "Motorcycles",
-    image: "ceramic-gray-motorcycle",
-    alt: "Dark gray touring motorcycle inside the shop",
+    image: "ceramic-gray-harley",
+    alt: "Gray Harley-Davidson touring motorcycle inside the shop",
   },
   {
     title: "Trailers & trucks",
@@ -91,13 +89,6 @@ const COATED: readonly { image: PhotoName; alt: string }[] = [
   { image: "ceramic-jeep", alt: "Ceramic coated grey Jeep Wrangler in the shop" },
   { image: "ceramic-mercedes-gls", alt: "Ceramic coated white Mercedes GLS" },
   { image: "ceramic-gmc-hd", alt: "Ceramic coated white GMC heavy duty pickup" },
-];
-
-const MOTORCYCLES: readonly { image: PhotoName; alt: string }[] = [
-  { image: "motorcycle-paint-detail", alt: "Glossy gray motorcycle saddlebag paint close-up" },
-  { image: "motorcycle-rear-view", alt: "Rear view of the finished gray touring motorcycle" },
-  { image: "ceramic-gray-motorcycle", alt: "Front view of the gray touring motorcycle in the shop" },
-  { image: "motorcycle-side-view", alt: "Side view of the gray touring motorcycle and front wheel" },
 ];
 
 function CeramicCoatingPage() {
@@ -205,35 +196,8 @@ function CeramicCoatingPage() {
                 key={item.title}
                 className="relative isolate aspect-[3/4] overflow-hidden rounded-md border"
               >
-                {item.title === "Motorcycles" ? (
-                  <div className="absolute inset-x-0 top-0 bottom-16 grid grid-cols-2 gap-1 bg-card">
-                    <video
-                      aria-label="Motorcycle ceramic coating video"
-                      controls
-                      playsInline
-                      preload="none"
-                      poster={motorcyclePoster.url}
-                      width={720}
-                      height={1280}
-                      className="h-full min-h-0 w-full object-cover"
-                    >
-                      <source src={motorcycleVideo.url} type="video/mp4" />
-                      Your browser does not support video playback.
-                    </video>
-                    <div className="grid min-h-0 grid-cols-2 grid-rows-2 gap-1">
-                      {MOTORCYCLES.map((motorcycle) => (
-                        <div key={motorcycle.image} className="min-h-0 overflow-hidden">
-                          <Photo name={motorcycle.image} alt={motorcycle.alt} sizes="(min-width: 1024px) 7vw, 13vw" />
-                        </div>
-                      ))}
-                    </div>
-                  </div>
-                ) : (
-                  <>
-                    <Photo name={item.image} alt={item.alt} sizes="(min-width: 1024px) 25vw, 50vw" />
-                    <div className="absolute inset-0 bg-linear-to-t from-background via-transparent to-transparent" />
-                  </>
-                )}
+                <Photo name={item.image} alt={item.alt} sizes="(min-width: 1024px) 25vw, 50vw" />
+                <div className="absolute inset-0 bg-linear-to-t from-background via-transparent to-transparent" />
                 <figcaption className="absolute inset-x-0 bottom-0 p-4 font-display text-2xl font-extrabold tracking-wide uppercase italic sm:p-5 sm:text-3xl">
                   {item.title}
                 </figcaption>

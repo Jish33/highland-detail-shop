@@ -1,5 +1,7 @@
 # Current tasks
 
+- [x] Replace the motorcycle collage with the uploaded single photo and remove its video.
+
 - [x] Add matching baseboards along all four garage walls and verify the finish.
 - [x] Paint-match the baseboards to the dark shiplap walls.
 

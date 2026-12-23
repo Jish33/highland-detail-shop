@@ -24,6 +24,7 @@ export const photoSizes = {
   "ceramic-black-rolloff": [1440, 1920],
   "ceramic-motorcycle": [960, 1280],
   "ceramic-gray-motorcycle": [1440, 1920],
+  "ceramic-gray-harley": [1440, 1920],
   "motorcycle-paint-detail": [1440, 1920],
   "motorcycle-rear-view": [1440, 1920],
   "motorcycle-side-view": [1440, 1920],
