@@ -1,6 +1,15 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { useEffect, useState } from "react";
 
+import truckVideo0646 from "@/assets/photos/paint-orange-truck-0646.mp4.asset.json";
+import truckPoster0646 from "@/assets/photos/paint-orange-truck-0646-poster.jpg.asset.json";
+import truckVideo0660 from "@/assets/photos/paint-orange-truck-0660.mp4.asset.json";
+import truckPoster0660 from "@/assets/photos/paint-orange-truck-0660-poster.jpg.asset.json";
+import truckVideo0669 from "@/assets/photos/paint-orange-truck-0669.mp4.asset.json";
+import truckPoster0669 from "@/assets/photos/paint-orange-truck-0669-poster.jpg.asset.json";
+import truckVideo0670 from "@/assets/photos/paint-orange-truck-0670.mp4.asset.json";
+import truckPoster0670 from "@/assets/photos/paint-orange-truck-0670-poster.jpg.asset.json";
+
 import whiteCadillacVideo from "@/assets/photos/paint-white-cadillac-0125.mp4.asset.json";
 import whiteCadillacPoster from "@/assets/photos/paint-white-cadillac-0125-poster.jpg.asset.json";
 
@@ -46,7 +55,6 @@ export const Route = createFileRoute("/paint-correction")({
 const REMOVED = ["Swirls", "Scratches", "Fading", "Buffer trails", "Water spots"] as const;
 
 const FINISHED: readonly { image: PhotoName; alt: string }[] = [
-  { image: "correction-ram", alt: "Paint corrected black Ram pickup" },
   { image: "correction-trike", alt: "Paint corrected black Harley-Davidson trike" },
   { image: "correction-lexus", alt: "Paint corrected black Lexus sedan" },
   { image: "correction-f250", alt: "Paint corrected black Ford Super Duty" },
@@ -81,11 +89,24 @@ const WHITE_CADILLAC_MEDIA: readonly PaintMedia[] = [
   { image: "paint-white-cadillac-0136", alt: "Rear view of the finished white Cadillac in the shop" },
 ];
 
+const ORANGE_TRUCK_MEDIA: readonly PaintMedia[] = [
+  { video: truckVideo0646.url, poster: truckPoster0646.url, alt: "Orange truck hood paint inspection video" },
+  { image: "paint-orange-truck-0655", alt: "Orange truck hood under an inspection light" },
+  { image: "paint-orange-truck-0656", alt: "Orange truck hood with clear light reflections" },
+  { video: truckVideo0660.url, poster: truckPoster0660.url, alt: "Orange truck side panel inspection video" },
+  { image: "paint-orange-truck-0661", alt: "Orange truck side panel before paint correction" },
+  { image: "paint-orange-truck-0663", alt: "Orange truck side panel with a polished reflection" },
+  { video: truckVideo0669.url, poster: truckPoster0669.url, alt: "Orange truck finished hood video" },
+  { video: truckVideo0670.url, poster: truckPoster0670.url, alt: "Orange truck finished side panel video" },
+];
+
 function PaintCorrectionPage() {
   const [carouselApi, setCarouselApi] = useState<CarouselApi>();
   const [selectedSlide, setSelectedSlide] = useState(0);
   const [whiteCarouselApi, setWhiteCarouselApi] = useState<CarouselApi>();
   const [whiteSelectedSlide, setWhiteSelectedSlide] = useState(0);
+  const [truckCarouselApi, setTruckCarouselApi] = useState<CarouselApi>();
+  const [truckSelectedSlide, setTruckSelectedSlide] = useState(0);
 
   useEffect(() => {
     if (!carouselApi) return;
@@ -110,6 +131,18 @@ function PaintCorrectionPage() {
       whiteCarouselApi.off("reInit", updateSlide);
     };
   }, [whiteCarouselApi]);
+
+  useEffect(() => {
+    if (!truckCarouselApi) return;
+    const updateSlide = () => setTruckSelectedSlide(truckCarouselApi.selectedScrollSnap());
+    updateSlide();
+    truckCarouselApi.on("select", updateSlide);
+    truckCarouselApi.on("reInit", updateSlide);
+    return () => {
+      truckCarouselApi.off("select", updateSlide);
+      truckCarouselApi.off("reInit", updateSlide);
+    };
+  }, [truckCarouselApi]);
 
   return (
     <>
@@ -297,6 +330,58 @@ function PaintCorrectionPage() {
                 <CarouselPrevious className="static size-8 shrink-0 translate-y-0" />
                 <p className="text-sm text-muted-foreground" aria-live="polite" aria-atomic="true">
                   {whiteSelectedSlide + 1} / {WHITE_CADILLAC_MEDIA.length}
+                </p>
+                <CarouselNext className="static size-8 shrink-0 translate-y-0" />
+              </div>
+            </Carousel>
+            <Carousel
+              opts={{ loop: true }}
+              setApi={setTruckCarouselApi}
+              aria-label="Orange truck paint correction photos and videos"
+              className="min-w-0 overflow-hidden rounded-md border bg-card"
+              onKeyDownCapture={(event) => {
+                if ((event.target as HTMLElement).closest("video")) return;
+                if (event.key === "ArrowLeft" || event.key === "ArrowRight") {
+                  event.preventDefault();
+                  if (event.key === "ArrowLeft") truckCarouselApi?.scrollPrev();
+                  else truckCarouselApi?.scrollNext();
+                }
+              }}
+            >
+              <CarouselContent className="ml-0">
+                {ORANGE_TRUCK_MEDIA.map((media, index) => (
+                  <CarouselItem
+                    key={media.alt}
+                    className="pl-0"
+                    aria-label={`${index + 1} of ${ORANGE_TRUCK_MEDIA.length}`}
+                    aria-hidden={index !== truckSelectedSlide}
+                    inert={index !== truckSelectedSlide}
+                  >
+                    <div className="aspect-[3/4] pb-12">
+                      {"image" in media ? (
+                        <Photo name={media.image} alt={media.alt} sizes="(min-width: 1024px) 33vw, 50vw" />
+                      ) : index === truckSelectedSlide ? (
+                        <video
+                          key={media.video}
+                          src={media.video}
+                          poster={media.poster}
+                          aria-label={media.alt}
+                          controls
+                          playsInline
+                          preload="none"
+                          className="h-full w-full object-contain"
+                        />
+                      ) : (
+                        <img src={media.poster} alt={media.alt} loading="lazy" width={720} height={1280} className="h-full w-full object-contain" />
+                      )}
+                    </div>
+                  </CarouselItem>
+                ))}
+              </CarouselContent>
+              <div className="absolute inset-x-0 bottom-0 flex h-12 items-center justify-between gap-2 border-t bg-card px-2">
+                <CarouselPrevious className="static size-8 shrink-0 translate-y-0" />
+                <p className="text-sm text-muted-foreground" aria-live="polite" aria-atomic="true">
+                  {truckSelectedSlide + 1} / {ORANGE_TRUCK_MEDIA.length}
                 </p>
                 <CarouselNext className="static size-8 shrink-0 translate-y-0" />
               </div>
