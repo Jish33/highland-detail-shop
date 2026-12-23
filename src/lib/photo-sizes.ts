@@ -16,6 +16,8 @@ export const photoSizes = {
   "detail-tacoma-front-after": [1920, 1440],
   "rear-seats-before": [960, 1280],
   "rear-seats-after": [960, 1280],
+  "detail-rear-seats-before": [1440, 1920],
+  "detail-rear-seats-after": [1440, 1920],
   "ceramic-water-beading": [1280, 960],
   "ceramic-corvette-orange": [960, 1280],
   "ceramic-f350": [960, 1280],

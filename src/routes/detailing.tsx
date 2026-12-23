@@ -171,8 +171,8 @@ function DetailingPage() {
               enlargeable
             />
             <BeforeAfter
-              before="rear-seats-before"
-              after="rear-seats-after"
+              before="detail-rear-seats-before"
+              after="detail-rear-seats-after"
               title="Rear seats and floor"
               enlargeable
             />
