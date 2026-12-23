@@ -3,6 +3,7 @@ export const photoSizes = {
   "hero-camaro": [1511, 732],
   "service-detailing-gti": [992, 992],
   "service-detailing-bmw": [1440, 1920],
+  "service-ceramic-corvette": [1440, 1920],
   "service-ceramic-mustang": [1280, 1280],
   "service-correction-f250": [1280, 1280],
   "detail-gt500": [960, 1280],

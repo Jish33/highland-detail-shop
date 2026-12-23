@@ -2,8 +2,8 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 import { ArrowRight, Award, Gift, MapPin, Pause, Play, ShieldCheck, Users } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 
-import backgroundPoster from "@/assets/videos/crest-background-poster.jpg.asset.json";
-import backgroundClip from "@/assets/videos/crest-background-4k.mp4.asset.json";
+import crestPoster from "@/assets/videos/crest-showcase-poster.jpg.asset.json";
+import crestClip from "@/assets/videos/crest-showcase-2160.mp4.asset.json";
 
 import { BookButton, CallButton } from "@/components/site/Actions";
 import { BeforeAfter } from "@/components/site/BeforeAfter";
@@ -58,8 +58,8 @@ const SERVICES: readonly {
     number: "02",
     title: "Ceramic Coating",
     text: "1, 3 and 5 year coatings that protect against harsh environmental elements.",
-    image: "service-ceramic-mustang",
-    alt: "Ceramic coated blue Ford Mustang with white stripes",
+    image: "service-ceramic-corvette",
+    alt: "Blue Corvette with yellow-edged black stripes outside the shop",
   },
   {
     to: "/paint-correction",
@@ -102,24 +102,9 @@ function Index() {
 
   return (
     <>
-      <section className="relative isolate overflow-hidden bg-background" data-background-playing={backgroundPlaying}>
-        <div aria-hidden="true" className="pointer-events-none absolute inset-0 -z-10">
-          <video
-            ref={backgroundVideo}
-            src={backgroundClip.url}
-            poster={backgroundPoster.url}
-            muted
-            loop
-            playsInline
-            preload="none"
-            className="crest-background-video"
-            data-testid="homepage-background-video"
-          />
-          <div className="absolute inset-0 bg-linear-to-r from-background/95 via-background/55 to-transparent" />
-          <div className="absolute inset-0 bg-fade-bottom" />
-        </div>
-
-        <Container className="flex min-h-[calc(100svh-4.5rem)] flex-col justify-end pt-24 pb-14 sm:pb-20">
+      <section className="relative isolate overflow-hidden bg-background">
+        <Container className="grid min-h-[calc(100svh-4.5rem)] items-center gap-10 pt-12 pb-14 sm:pt-16 sm:pb-20 lg:grid-cols-[minmax(0,1.05fr)_minmax(0,0.95fr)] lg:gap-14">
+          <div className="order-2 lg:order-1">
           <p className="eyebrow animate-rise flex items-center gap-3">
             <span aria-hidden="true" className="h-px w-10 bg-gradient-primary" />
             Family owned · Highland, NY
@@ -142,10 +127,27 @@ function Index() {
               onClick={() => setBackgroundPlaying((playing) => !playing)}
             >
               {backgroundPlaying ? <Pause aria-hidden="true" /> : <Play aria-hidden="true" />}
-              {backgroundPlaying ? "Pause background" : "Play background"}
+              {backgroundPlaying ? "Pause video" : "Play video"}
             </Button>
           </div>
           <OpenStatus className="mt-6 text-foreground/80" />
+          </div>
+          <div className="order-1 mx-auto w-full max-w-sm sm:max-w-md lg:order-2 lg:max-w-none">
+            <video
+              ref={backgroundVideo}
+              src={crestClip.url}
+              poster={crestPoster.url}
+              width={2160}
+              height={2160}
+              muted
+              loop
+              playsInline
+              preload="metadata"
+              aria-label="The Detail Shop crest lighting up"
+              className="aspect-square w-full rounded-md border bg-black object-cover shadow-panel"
+              data-testid="homepage-crest-video"
+            />
+          </div>
         </Container>
       </section>
 

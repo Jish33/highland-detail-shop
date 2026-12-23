@@ -53,3 +53,6 @@
 - [x] Keep the applicator flush and steady against the hood throughout every pass, and make it slightly smaller.
 - [x] Find a downloadable CC0 Porsche 911 GT3 RS and use it in the ceramic-coating animation instead of a Camaro.
 - [x] Explain how to replace individual gallery photos through preview selection and chat uploads.
+
+- [x] Remake the homepage crest video at higher resolution and move it out from behind the headline text.
+- [x] Replace the selected homepage service photo with the uploaded IMG_0775 image.
