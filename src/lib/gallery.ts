@@ -47,7 +47,7 @@ export const galleryItems: readonly GalleryItem[] = [
   { photo: "gallery-ram-trx", caption: "Black Ram 1500 TRX", tags: ["trucks"] },
   { photo: "gallery-challenger-hellcat", caption: "Gray Dodge Challenger Hellcat Widebody", tags: ["sports"] },
   { photo: "gallery-camaro-zl1", caption: "Black Chevrolet Camaro ZL1", tags: ["sports"] },
-  { photo: "gallery-red-super-duty", caption: "Red Ford Super Duty", tags: ["trucks"] },
+  { photo: "gallery-red-super-duty", caption: "Red Ford Super Duty King Ranch", tags: ["trucks"] },
   { photo: "gallery-orange-corvette", caption: "Orange Chevrolet Corvette Z06", tags: ["sports"] },
   { photo: "gallery-blue-super-duty-dually", caption: "Dark blue Ford Super Duty dually", tags: ["trucks"] },
   { photo: "gallery-porsche-gt4rs", caption: "Gray Porsche 718 Cayman GT4 RS", tags: ["sports"] },
