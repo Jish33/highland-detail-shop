@@ -1,5 +1,7 @@
 # Current tasks
 
+- [x] Replace the selected trike photo with three blue sports car photos and three videos; verify navigation, playback, and phone layout.
+
 - [x] Replace the selected Ram photo with four uploaded orange truck photos and four videos; verify navigation, playback, and phone layout.
 
 - [x] Replace the selected Ferrari photo with the eight uploaded white Cadillac photos and video in a second carousel; verify both carousels remain independent, playback, and phone layout.

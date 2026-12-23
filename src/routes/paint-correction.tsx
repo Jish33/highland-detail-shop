@@ -1,6 +1,13 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { useEffect, useState } from "react";
 
+import sportsVideo9414 from "@/assets/photos/paint-blue-sports-car-9414.mp4.asset.json";
+import sportsPoster9414 from "@/assets/photos/paint-blue-sports-car-9414-poster.jpg.asset.json";
+import sportsVideo9415 from "@/assets/photos/paint-blue-sports-car-9415.mp4.asset.json";
+import sportsPoster9415 from "@/assets/photos/paint-blue-sports-car-9415-poster.jpg.asset.json";
+import sportsVideo9417 from "@/assets/photos/paint-blue-sports-car-9417.mp4.asset.json";
+import sportsPoster9417 from "@/assets/photos/paint-blue-sports-car-9417-poster.jpg.asset.json";
+
 import truckVideo0646 from "@/assets/photos/paint-orange-truck-0646.mp4.asset.json";
 import truckPoster0646 from "@/assets/photos/paint-orange-truck-0646-poster.jpg.asset.json";
 import truckVideo0660 from "@/assets/photos/paint-orange-truck-0660.mp4.asset.json";
@@ -55,7 +62,6 @@ export const Route = createFileRoute("/paint-correction")({
 const REMOVED = ["Swirls", "Scratches", "Fading", "Buffer trails", "Water spots"] as const;
 
 const FINISHED: readonly { image: PhotoName; alt: string }[] = [
-  { image: "correction-trike", alt: "Paint corrected black Harley-Davidson trike" },
   { image: "correction-lexus", alt: "Paint corrected black Lexus sedan" },
   { image: "correction-f250", alt: "Paint corrected black Ford Super Duty" },
 ];
@@ -100,6 +106,15 @@ const ORANGE_TRUCK_MEDIA: readonly PaintMedia[] = [
   { video: truckVideo0670.url, poster: truckPoster0670.url, alt: "Orange truck finished side panel video" },
 ];
 
+const BLUE_SPORTS_CAR_MEDIA: readonly PaintMedia[] = [
+  { video: sportsVideo9414.url, poster: sportsPoster9414.url, alt: "Blue sports car hood paint inspection video" },
+  { video: sportsVideo9415.url, poster: sportsPoster9415.url, alt: "Blue sports car panel inspection video" },
+  { video: sportsVideo9417.url, poster: sportsPoster9417.url, alt: "Blue sports car paint reflection video" },
+  { image: "paint-blue-sports-car-9431", alt: "Front view of the blue sports car outside the shop" },
+  { image: "paint-blue-sports-car-9432", alt: "Rear three-quarter view of the blue sports car" },
+  { image: "paint-blue-sports-car-9433", alt: "Rear view of the blue sports car outside the shop" },
+];
+
 function PaintCorrectionPage() {
   const [carouselApi, setCarouselApi] = useState<CarouselApi>();
   const [selectedSlide, setSelectedSlide] = useState(0);
@@ -107,6 +122,8 @@ function PaintCorrectionPage() {
   const [whiteSelectedSlide, setWhiteSelectedSlide] = useState(0);
   const [truckCarouselApi, setTruckCarouselApi] = useState<CarouselApi>();
   const [truckSelectedSlide, setTruckSelectedSlide] = useState(0);
+  const [sportsCarouselApi, setSportsCarouselApi] = useState<CarouselApi>();
+  const [sportsSelectedSlide, setSportsSelectedSlide] = useState(0);
 
   useEffect(() => {
     if (!carouselApi) return;
@@ -143,6 +160,18 @@ function PaintCorrectionPage() {
       truckCarouselApi.off("reInit", updateSlide);
     };
   }, [truckCarouselApi]);
+
+  useEffect(() => {
+    if (!sportsCarouselApi) return;
+    const updateSlide = () => setSportsSelectedSlide(sportsCarouselApi.selectedScrollSnap());
+    updateSlide();
+    sportsCarouselApi.on("select", updateSlide);
+    sportsCarouselApi.on("reInit", updateSlide);
+    return () => {
+      sportsCarouselApi.off("select", updateSlide);
+      sportsCarouselApi.off("reInit", updateSlide);
+    };
+  }, [sportsCarouselApi]);
 
   return (
     <>
@@ -382,6 +411,58 @@ function PaintCorrectionPage() {
                 <CarouselPrevious className="static size-8 shrink-0 translate-y-0" />
                 <p className="text-sm text-muted-foreground" aria-live="polite" aria-atomic="true">
                   {truckSelectedSlide + 1} / {ORANGE_TRUCK_MEDIA.length}
+                </p>
+                <CarouselNext className="static size-8 shrink-0 translate-y-0" />
+              </div>
+            </Carousel>
+            <Carousel
+              opts={{ loop: true }}
+              setApi={setSportsCarouselApi}
+              aria-label="Blue sports car paint correction photos and videos"
+              className="min-w-0 overflow-hidden rounded-md border bg-card"
+              onKeyDownCapture={(event) => {
+                if ((event.target as HTMLElement).closest("video")) return;
+                if (event.key === "ArrowLeft" || event.key === "ArrowRight") {
+                  event.preventDefault();
+                  if (event.key === "ArrowLeft") sportsCarouselApi?.scrollPrev();
+                  else sportsCarouselApi?.scrollNext();
+                }
+              }}
+            >
+              <CarouselContent className="ml-0">
+                {BLUE_SPORTS_CAR_MEDIA.map((media, index) => (
+                  <CarouselItem
+                    key={media.alt}
+                    className="pl-0"
+                    aria-label={`${index + 1} of ${BLUE_SPORTS_CAR_MEDIA.length}`}
+                    aria-hidden={index !== sportsSelectedSlide}
+                    inert={index !== sportsSelectedSlide}
+                  >
+                    <div className="aspect-[3/4] pb-12">
+                      {"image" in media ? (
+                        <Photo name={media.image} alt={media.alt} sizes="(min-width: 1024px) 33vw, 50vw" />
+                      ) : index === sportsSelectedSlide ? (
+                        <video
+                          key={media.video}
+                          src={media.video}
+                          poster={media.poster}
+                          aria-label={media.alt}
+                          controls
+                          playsInline
+                          preload="none"
+                          className="h-full w-full object-contain"
+                        />
+                      ) : (
+                        <img src={media.poster} alt={media.alt} loading="lazy" width={720} height={1280} className="h-full w-full object-contain" />
+                      )}
+                    </div>
+                  </CarouselItem>
+                ))}
+              </CarouselContent>
+              <div className="absolute inset-x-0 bottom-0 flex h-12 items-center justify-between gap-2 border-t bg-card px-2">
+                <CarouselPrevious className="static size-8 shrink-0 translate-y-0" />
+                <p className="text-sm text-muted-foreground" aria-live="polite" aria-atomic="true">
+                  {sportsSelectedSlide + 1} / {BLUE_SPORTS_CAR_MEDIA.length}
                 </p>
                 <CarouselNext className="static size-8 shrink-0 translate-y-0" />
               </div>
