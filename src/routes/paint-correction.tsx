@@ -1,6 +1,9 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { useEffect, useState } from "react";
 
+import whiteCadillacVideo from "@/assets/photos/paint-white-cadillac-0125.mp4.asset.json";
+import whiteCadillacPoster from "@/assets/photos/paint-white-cadillac-0125-poster.jpg.asset.json";
+
 import paintVideo0391 from "@/assets/photos/paint-cadillac-0391.mp4.asset.json";
 import paintPoster0391 from "@/assets/photos/paint-cadillac-0391-poster.jpg.asset.json";
 import paintVideo0395 from "@/assets/photos/paint-cadillac-0395.mp4.asset.json";
@@ -43,7 +46,6 @@ export const Route = createFileRoute("/paint-correction")({
 const REMOVED = ["Swirls", "Scratches", "Fading", "Buffer trails", "Water spots"] as const;
 
 const FINISHED: readonly { image: PhotoName; alt: string }[] = [
-  { image: "correction-ferrari", alt: "Paint corrected black Ferrari" },
   { image: "correction-ram", alt: "Paint corrected black Ram pickup" },
   { image: "correction-trike", alt: "Paint corrected black Harley-Davidson trike" },
   { image: "correction-lexus", alt: "Paint corrected black Lexus sedan" },
@@ -67,9 +69,23 @@ const CADILLAC_MEDIA: readonly PaintMedia[] = [
   { image: "paint-cadillac-0408", alt: "Finished Cadillac Escalade outside in the sunlight" },
 ];
 
+const WHITE_CADILLAC_MEDIA: readonly PaintMedia[] = [
+  { image: "paint-white-cadillac-0123", alt: "White Cadillac hood under an inspection light" },
+  { image: "paint-white-cadillac-0124", alt: "White Cadillac hood with clear light reflections" },
+  { video: whiteCadillacVideo.url, poster: whiteCadillacPoster.url, alt: "White Cadillac paint inspection video" },
+  { image: "paint-white-cadillac-0128", alt: "Close-up of the white Cadillac side panel and black trim" },
+  { image: "paint-white-cadillac-0129", alt: "Inspection light reflected in the Cadillac black trim" },
+  { image: "paint-white-cadillac-0133", alt: "Front view of the finished white Cadillac in the shop" },
+  { image: "paint-white-cadillac-0134", alt: "Front three-quarter view of the white Cadillac" },
+  { image: "paint-white-cadillac-0135", alt: "Rear three-quarter view of the white Cadillac" },
+  { image: "paint-white-cadillac-0136", alt: "Rear view of the finished white Cadillac in the shop" },
+];
+
 function PaintCorrectionPage() {
   const [carouselApi, setCarouselApi] = useState<CarouselApi>();
   const [selectedSlide, setSelectedSlide] = useState(0);
+  const [whiteCarouselApi, setWhiteCarouselApi] = useState<CarouselApi>();
+  const [whiteSelectedSlide, setWhiteSelectedSlide] = useState(0);
 
   useEffect(() => {
     if (!carouselApi) return;
@@ -82,6 +98,18 @@ function PaintCorrectionPage() {
       carouselApi.off("reInit", updateSlide);
     };
   }, [carouselApi]);
+
+  useEffect(() => {
+    if (!whiteCarouselApi) return;
+    const updateSlide = () => setWhiteSelectedSlide(whiteCarouselApi.selectedScrollSnap());
+    updateSlide();
+    whiteCarouselApi.on("select", updateSlide);
+    whiteCarouselApi.on("reInit", updateSlide);
+    return () => {
+      whiteCarouselApi.off("select", updateSlide);
+      whiteCarouselApi.off("reInit", updateSlide);
+    };
+  }, [whiteCarouselApi]);
 
   return (
     <>
@@ -217,6 +245,58 @@ function PaintCorrectionPage() {
                 <CarouselPrevious className="static size-8 shrink-0 translate-y-0" />
                 <p className="text-sm text-muted-foreground" aria-live="polite" aria-atomic="true">
                   {selectedSlide + 1} / {CADILLAC_MEDIA.length}
+                </p>
+                <CarouselNext className="static size-8 shrink-0 translate-y-0" />
+              </div>
+            </Carousel>
+            <Carousel
+              opts={{ loop: true }}
+              setApi={setWhiteCarouselApi}
+              aria-label="White Cadillac paint correction photos and video"
+              className="min-w-0 overflow-hidden rounded-md border bg-card"
+              onKeyDownCapture={(event) => {
+                if ((event.target as HTMLElement).closest("video")) return;
+                if (event.key === "ArrowLeft" || event.key === "ArrowRight") {
+                  event.preventDefault();
+                  if (event.key === "ArrowLeft") whiteCarouselApi?.scrollPrev();
+                  else whiteCarouselApi?.scrollNext();
+                }
+              }}
+            >
+              <CarouselContent className="ml-0">
+                {WHITE_CADILLAC_MEDIA.map((media, index) => (
+                  <CarouselItem
+                    key={media.alt}
+                    className="pl-0"
+                    aria-label={`${index + 1} of ${WHITE_CADILLAC_MEDIA.length}`}
+                    aria-hidden={index !== whiteSelectedSlide}
+                    inert={index !== whiteSelectedSlide}
+                  >
+                    <div className="aspect-[3/4] pb-12">
+                      {"image" in media ? (
+                        <Photo name={media.image} alt={media.alt} sizes="(min-width: 1024px) 33vw, 50vw" />
+                      ) : index === whiteSelectedSlide ? (
+                        <video
+                          key={media.video}
+                          src={media.video}
+                          poster={media.poster}
+                          aria-label={media.alt}
+                          controls
+                          playsInline
+                          preload="none"
+                          className="h-full w-full object-contain"
+                        />
+                      ) : (
+                        <img src={media.poster} alt={media.alt} loading="lazy" width={720} height={1280} className="h-full w-full object-contain" />
+                      )}
+                    </div>
+                  </CarouselItem>
+                ))}
+              </CarouselContent>
+              <div className="absolute inset-x-0 bottom-0 flex h-12 items-center justify-between gap-2 border-t bg-card px-2">
+                <CarouselPrevious className="static size-8 shrink-0 translate-y-0" />
+                <p className="text-sm text-muted-foreground" aria-live="polite" aria-atomic="true">
+                  {whiteSelectedSlide + 1} / {WHITE_CADILLAC_MEDIA.length}
                 </p>
                 <CarouselNext className="static size-8 shrink-0 translate-y-0" />
               </div>
