@@ -250,8 +250,8 @@ function Index() {
           <div className="relative">
             <div className="clip-angle aspect-[4/5] overflow-hidden bg-card">
               <Photo
-                name="shop-gt500-bay"
-                alt="White Shelby GT500 with blue stripes at the shop's bay door"
+                name="shop-gt4rs-bay"
+                alt="Gray Porsche 718 Cayman GT4 RS inside the shop"
                 sizes="(min-width: 1024px) 50vw, 100vw"
               />
             </div>
