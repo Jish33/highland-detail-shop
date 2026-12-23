@@ -21,6 +21,7 @@ export const photoSizes = {
   "ceramic-mower": [1157, 1202],
   "ceramic-peterbilt-tow": [960, 1280],
   "ceramic-fire-truck": [1201, 1201],
+  "ceramic-black-rolloff": [1440, 1920],
   "ceramic-motorcycle": [960, 1280],
   "correction-charger": [1280, 969],
   "quarter-panel-before": [960, 1280],

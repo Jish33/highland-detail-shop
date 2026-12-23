@@ -69,8 +69,8 @@ const BEYOND: readonly { title: string; image: PhotoName; alt: string }[] = [
   },
   {
     title: "Trailers & trucks",
-    image: "ceramic-fire-truck",
-    alt: "Ceramic coated Highland Fire District engine",
+    image: "ceramic-black-rolloff",
+    alt: "Black Peterbilt roll-off truck outside the shop",
   },
   {
     title: "Heavy machinery",
