@@ -1,5 +1,8 @@
 # Current tasks
 
+- [x] Re-encode the Ceramic Coating truck video in its true 9:16 portrait ratio and show it taller without stretching.
+- [x] Disable expanding/fullscreen on the Ceramic Coating truck video and verify in the browser.
+- [x] Add the seven newly uploaded photos to the Gallery and verify the grid and filters.
 - [x] Change the selected Gallery caption from White GMC Sierra AT4 HD to Gray GMC Sierra AT4 HD.
 - [x] Show the Ceramic Coating truck video at its natural widescreen ratio without stretching or cropping.
 - [x] Add the seven uploaded photos to the Gallery and verify the grid and filters.

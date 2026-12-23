@@ -17,8 +17,8 @@ import kiaVideo from "@/assets/photos/kia-finish.mp4.asset.json";
 import kiaPoster from "@/assets/photos/kia-poster.jpg.asset.json";
 import toyotaVideo from "@/assets/photos/toyota-gr-corolla-finish.mp4.asset.json";
 import toyotaPoster from "@/assets/photos/toyota-gr-corolla-poster.jpg.asset.json";
-import fordVideo from "@/assets/photos/ceramic-ford-f150-silent.mp4.asset.json";
-import fordPoster from "@/assets/photos/ceramic-ford-f150-poster.jpg.asset.json";
+import gmcAt4Video from "@/assets/photos/ceramic-gmc-at4-silent.mp4.asset.json";
+import gmcAt4Poster from "@/assets/photos/ceramic-gmc-at4-poster.jpg.asset.json";
 
 export const Route = createFileRoute("/ceramic-coating")({
   head: () => ({
@@ -169,18 +169,21 @@ function CeramicCoatingPage() {
               </Link>
             </Button>
           </div>
-          <div className="clip-angle aspect-video overflow-hidden bg-card">
+          <div className="clip-angle mx-auto aspect-[9/16] w-full max-w-md overflow-hidden bg-card">
             <video
-              aria-label="Ceramic coated gray Ford F-150, silent close-up"
+              aria-label="Ceramic coated gray GMC Sierra AT4 HD, silent close-up"
               controls
+              controlsList="nofullscreen nodownload"
+              disablePictureInPicture
               playsInline
               preload="none"
-              poster={fordPoster.url}
-              width={1280}
-              height={720}
-              className="h-full w-full object-contain"
+              poster={gmcAt4Poster.url}
+              width={720}
+              height={1280}
+              onDoubleClick={(event) => event.preventDefault()}
+              className="h-full w-full object-cover"
             >
-              <source src={fordVideo.url} type="video/mp4" />
+              <source src={gmcAt4Video.url} type="video/mp4" />
               Your browser does not support video playback.
             </video>
           </div>
