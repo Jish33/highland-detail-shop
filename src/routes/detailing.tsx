@@ -198,8 +198,8 @@ function DetailingPage() {
             </div>
             <div className="aspect-[4/3] overflow-hidden rounded-md border lg:aspect-[3/4]">
               <Photo
-                name="detail-gmc-at4"
-                alt="Detailed white GMC Sierra AT4 HD pickup"
+                name="detail-black-mercedes-amg"
+                alt="Detailed black Mercedes-AMG sedan inside the shop"
                 sizes="(min-width: 1024px) 33vw, 50vw"
               />
             </div>

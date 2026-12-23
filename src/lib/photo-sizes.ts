@@ -12,6 +12,7 @@ export const photoSizes = {
   "detail-lexus-rc": [1280, 1280],
   "detail-gmc-denali": [1440, 1920],
   "detail-gmc-at4": [1440, 1920],
+  "detail-black-mercedes-amg": [1440, 1920],
   "detail-porsche-911": [1440, 1920],
   "front-seats-before": [960, 1280],
   "front-seats-after": [960, 1280],
