@@ -50,8 +50,8 @@ const SERVICES: readonly {
     number: "01",
     title: "Detailing",
     text: "Full, interior or exterior details that have your vehicle looking brand new.",
-    image: "service-detailing-gti",
-    alt: "Freshly detailed dark blue Volkswagen GTI outside the shop",
+    image: "service-detailing-bmw",
+    alt: "Freshly detailed dark gray BMW inside the shop",
   },
   {
     to: "/ceramic-coating",
