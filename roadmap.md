@@ -1,5 +1,7 @@
 # Current tasks
 
+- [x] Replace selected paint correction photo with all eight uploaded photos and two videos in a carousel; verify navigation, playback, and phone layout.
+
 - [x] Replace the selected Recently coated photo with the truck video after blurring both license plates.
 
 - [x] Replace the motorcycle collage with the uploaded single photo and remove its video.

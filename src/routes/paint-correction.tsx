@@ -1,4 +1,14 @@
 import { createFileRoute } from "@tanstack/react-router";
+import { useEffect, useState } from "react";
+
+import paintVideo0391 from "@/assets/photos/paint-cadillac-0391.mp4.asset.json";
+import paintPoster0391 from "@/assets/photos/paint-cadillac-0391-poster.jpg.asset.json";
+import paintVideo0395 from "@/assets/photos/paint-cadillac-0395.mp4.asset.json";
+import paintPoster0395 from "@/assets/photos/paint-cadillac-0395-poster.jpg.asset.json";
+import {
+  Carousel, CarouselContent, CarouselItem, CarouselNext, CarouselPrevious,
+  type CarouselApi,
+} from "@/components/ui/carousel";
 
 import { BookButton, CallButton } from "@/components/site/Actions";
 import { BeforeAfter } from "@/components/site/BeforeAfter";
@@ -33,7 +43,6 @@ export const Route = createFileRoute("/paint-correction")({
 const REMOVED = ["Swirls", "Scratches", "Fading", "Buffer trails", "Water spots"] as const;
 
 const FINISHED: readonly { image: PhotoName; alt: string }[] = [
-  { image: "correction-bmw-m3", alt: "Paint corrected white BMW E30 M3 in the shop" },
   { image: "correction-ferrari", alt: "Paint corrected black Ferrari" },
   { image: "correction-ram", alt: "Paint corrected black Ram pickup" },
   { image: "correction-trike", alt: "Paint corrected black Harley-Davidson trike" },
@@ -41,7 +50,39 @@ const FINISHED: readonly { image: PhotoName; alt: string }[] = [
   { image: "correction-f250", alt: "Paint corrected black Ford Super Duty" },
 ];
 
+type PaintMedia =
+  | { image: PhotoName; alt: string }
+  | { video: string; poster: string; alt: string };
+
+const CADILLAC_MEDIA: readonly PaintMedia[] = [
+  { image: "paint-cadillac-0388", alt: "Gray Cadillac Escalade in the detailing bay" },
+  { image: "paint-cadillac-0389", alt: "Cadillac side panels and paint reflections" },
+  { video: paintVideo0391.url, poster: paintPoster0391.url, alt: "Cadillac paint inspection video" },
+  { image: "paint-cadillac-0392", alt: "Close-up of Cadillac paint under an inspection light" },
+  { image: "paint-cadillac-0393", alt: "Inspection light reflections on Cadillac paint" },
+  { video: paintVideo0395.url, poster: paintPoster0395.url, alt: "Cadillac paint reflection video" },
+  { image: "paint-cadillac-0398", alt: "Front view of the Cadillac Escalade in the shop" },
+  { image: "paint-cadillac-0399", alt: "Cadillac Escalade front and side in the shop" },
+  { image: "paint-cadillac-0400", alt: "Rear view of the Cadillac Escalade in the shop" },
+  { image: "paint-cadillac-0408", alt: "Finished Cadillac Escalade outside in the sunlight" },
+];
+
 function PaintCorrectionPage() {
+  const [carouselApi, setCarouselApi] = useState<CarouselApi>();
+  const [selectedSlide, setSelectedSlide] = useState(0);
+
+  useEffect(() => {
+    if (!carouselApi) return;
+    const updateSlide = () => setSelectedSlide(carouselApi.selectedScrollSnap());
+    updateSlide();
+    carouselApi.on("select", updateSlide);
+    carouselApi.on("reInit", updateSlide);
+    return () => {
+      carouselApi.off("select", updateSlide);
+      carouselApi.off("reInit", updateSlide);
+    };
+  }, [carouselApi]);
+
   return (
     <>
       <PageHero
@@ -128,6 +169,58 @@ function PaintCorrectionPage() {
         <Container>
           <SectionHeading eyebrow="Corrected" title="This is what paint correction does" />
           <div className="mt-12 grid grid-cols-2 gap-4 lg:grid-cols-3">
+            <Carousel
+              opts={{ loop: true }}
+              setApi={setCarouselApi}
+              aria-label="Cadillac paint correction photos and videos"
+              className="min-w-0 overflow-hidden rounded-md border bg-card"
+              onKeyDownCapture={(event) => {
+                if ((event.target as HTMLElement).closest("video")) return;
+                if (event.key === "ArrowLeft" || event.key === "ArrowRight") {
+                  event.preventDefault();
+                  if (event.key === "ArrowLeft") carouselApi?.scrollPrev();
+                  else carouselApi?.scrollNext();
+                }
+              }}
+            >
+              <CarouselContent className="ml-0">
+                {CADILLAC_MEDIA.map((media, index) => (
+                  <CarouselItem
+                    key={media.alt}
+                    className="pl-0"
+                    aria-label={`${index + 1} of ${CADILLAC_MEDIA.length}`}
+                    aria-hidden={index !== selectedSlide}
+                    inert={index !== selectedSlide}
+                  >
+                    <div className="aspect-[3/4] pb-12">
+                      {"image" in media ? (
+                        <Photo name={media.image} alt={media.alt} sizes="(min-width: 1024px) 33vw, 50vw" />
+                      ) : index === selectedSlide ? (
+                        <video
+                          key={media.video}
+                          src={media.video}
+                          poster={media.poster}
+                          aria-label={media.alt}
+                          controls
+                          playsInline
+                          preload="none"
+                          className="h-full w-full object-contain"
+                        />
+                      ) : (
+                        <img src={media.poster} alt={media.alt} loading="lazy" width={720} height={1280} className="h-full w-full object-contain" />
+                      )}
+                    </div>
+                  </CarouselItem>
+                ))}
+              </CarouselContent>
+              <div className="absolute inset-x-0 bottom-0 flex h-12 items-center justify-between gap-2 border-t bg-card px-2">
+                <CarouselPrevious className="static size-8 shrink-0 translate-y-0" />
+                <p className="text-sm text-muted-foreground" aria-live="polite" aria-atomic="true">
+                  {selectedSlide + 1} / {CADILLAC_MEDIA.length}
+                </p>
+                <CarouselNext className="static size-8 shrink-0 translate-y-0" />
+              </div>
+            </Carousel>
             {FINISHED.map((item) => (
               <div key={item.image} className="aspect-[3/4] overflow-hidden rounded-md border">
                 <Photo name={item.image} alt={item.alt} sizes="(min-width: 1024px) 33vw, 50vw" />
