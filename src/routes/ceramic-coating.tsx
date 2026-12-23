@@ -205,41 +205,41 @@ function CeramicCoatingPage() {
                 key={item.title}
                 className="relative isolate aspect-[3/4] overflow-hidden rounded-md border"
               >
-                <Photo name={item.image} alt={item.alt} sizes="(min-width: 1024px) 25vw, 50vw" />
-                <div className="absolute inset-0 bg-linear-to-t from-background via-transparent to-transparent" />
+                {item.title === "Motorcycles" ? (
+                  <div className="absolute inset-x-0 top-0 bottom-16 grid grid-cols-2 gap-1 bg-card">
+                    <video
+                      aria-label="Motorcycle ceramic coating video"
+                      controls
+                      playsInline
+                      preload="none"
+                      poster={motorcyclePoster.url}
+                      width={720}
+                      height={1280}
+                      className="h-full min-h-0 w-full object-cover"
+                    >
+                      <source src={motorcycleVideo.url} type="video/mp4" />
+                      Your browser does not support video playback.
+                    </video>
+                    <div className="grid min-h-0 grid-cols-2 grid-rows-2 gap-1">
+                      {MOTORCYCLES.map((motorcycle) => (
+                        <div key={motorcycle.image} className="min-h-0 overflow-hidden">
+                          <Photo name={motorcycle.image} alt={motorcycle.alt} sizes="(min-width: 1024px) 7vw, 13vw" />
+                        </div>
+                      ))}
+                    </div>
+                  </div>
+                ) : (
+                  <>
+                    <Photo name={item.image} alt={item.alt} sizes="(min-width: 1024px) 25vw, 50vw" />
+                    <div className="absolute inset-0 bg-linear-to-t from-background via-transparent to-transparent" />
+                  </>
+                )}
                 <figcaption className="absolute inset-x-0 bottom-0 p-4 font-display text-2xl font-extrabold tracking-wide uppercase italic sm:p-5 sm:text-3xl">
                   {item.title}
                 </figcaption>
               </figure>
             ))}
           </div>
-          <section aria-labelledby="motorcycle-collage-heading" className="mt-16 border-t pt-12">
-            <h3 id="motorcycle-collage-heading" className="font-display text-4xl font-extrabold tracking-wide uppercase italic sm:text-5xl">
-              Motorcycles
-            </h3>
-            <div className="mt-8 grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-4">
-              <div className="col-span-2 overflow-hidden rounded-md border bg-card lg:row-span-2">
-                <video
-                  aria-label="Motorcycle ceramic coating video"
-                  controls
-                  playsInline
-                  preload="none"
-                  poster={motorcyclePoster.url}
-                  width={720}
-                  height={1280}
-                  className="h-full max-h-[680px] w-full object-contain"
-                >
-                  <source src={motorcycleVideo.url} type="video/mp4" />
-                  Your browser does not support video playback.
-                </video>
-              </div>
-              {MOTORCYCLES.map((item) => (
-                <div key={item.image} className="aspect-[3/4] overflow-hidden rounded-md border bg-card">
-                  <Photo name={item.image} alt={item.alt} sizes="(min-width: 1024px) 25vw, 50vw" />
-                </div>
-              ))}
-            </div>
-          </section>
         </Container>
       </section>
 
