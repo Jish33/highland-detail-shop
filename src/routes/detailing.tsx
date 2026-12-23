@@ -191,22 +191,22 @@ function DetailingPage() {
           <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
             <div className="aspect-[4/3] overflow-hidden rounded-md border sm:col-span-2 lg:col-span-1 lg:aspect-[3/4]">
               <Photo
-                name="detail-ram-trx"
-                alt="Detailed grey Ram TRX pickup"
+                name="detail-gmc-denali"
+                alt="Detailed white GMC Sierra Denali HD pickup"
                 sizes="(min-width: 1024px) 33vw, 100vw"
               />
             </div>
             <div className="aspect-[4/3] overflow-hidden rounded-md border lg:aspect-[3/4]">
               <Photo
-                name="detail-lexus-rc"
-                alt="Detailed grey Lexus RC coupe"
+                name="detail-gmc-at4"
+                alt="Detailed white GMC Sierra AT4 HD pickup"
                 sizes="(min-width: 1024px) 33vw, 50vw"
               />
             </div>
             <div className="aspect-[4/3] overflow-hidden rounded-md border lg:aspect-[3/4]">
               <Photo
-                name="service-detailing-gti"
-                alt="Detailed dark blue Volkswagen GTI"
+                name="detail-porsche-911"
+                alt="Detailed black Porsche 911 Turbo S outside the shop"
                 sizes="(min-width: 1024px) 33vw, 50vw"
               />
             </div>
