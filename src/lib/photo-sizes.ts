@@ -138,5 +138,6 @@ export const photoSizes = {
   "gallery-orange-corvette": [1440, 1920],
   "gallery-blue-super-duty-dually": [1440, 1920],
   "gallery-porsche-gt4rs": [1440, 1920],
+  "gallery-blue-mclaren-gt": [1440, 1920],
   "logo": [369, 320],
 } as const satisfies Record<string, readonly [number, number]>;
