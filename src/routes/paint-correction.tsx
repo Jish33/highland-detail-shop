@@ -1,12 +1,12 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { useEffect, useState } from "react";
 
-import sportsVideo9414 from "@/assets/photos/paint-blue-sports-car-9414.mp4.asset.json";
-import sportsPoster9414 from "@/assets/photos/paint-blue-sports-car-9414-poster.jpg.asset.json";
-import sportsVideo9415 from "@/assets/photos/paint-blue-sports-car-9415.mp4.asset.json";
-import sportsPoster9415 from "@/assets/photos/paint-blue-sports-car-9415-poster.jpg.asset.json";
-import sportsVideo9417 from "@/assets/photos/paint-blue-sports-car-9417.mp4.asset.json";
-import sportsPoster9417 from "@/assets/photos/paint-blue-sports-car-9417-poster.jpg.asset.json";
+import tacomaVideo4540 from "@/assets/photos/paint-tacoma-4540.mp4.asset.json";
+import tacomaPoster4540 from "@/assets/photos/paint-tacoma-4540-poster.jpg.asset.json";
+import tacomaVideo4544 from "@/assets/photos/paint-tacoma-4544.mp4.asset.json";
+import tacomaPoster4544 from "@/assets/photos/paint-tacoma-4544-poster.jpg.asset.json";
+import tacomaVideo4545 from "@/assets/photos/paint-tacoma-4545.mp4.asset.json";
+import tacomaPoster4545 from "@/assets/photos/paint-tacoma-4545-poster.jpg.asset.json";
 
 import mercedesVideo1391 from "@/assets/photos/paint-mercedes-1391.mp4.asset.json";
 import mercedesPoster1391 from "@/assets/photos/paint-mercedes-1391-poster.jpg.asset.json";
@@ -113,13 +113,16 @@ const ORANGE_TRUCK_MEDIA: readonly PaintMedia[] = [
   { video: truckVideo0670.url, poster: truckPoster0670.url, alt: "Orange truck finished side panel video" },
 ];
 
-const BLUE_SPORTS_CAR_MEDIA: readonly PaintMedia[] = [
-  { video: sportsVideo9414.url, poster: sportsPoster9414.url, alt: "Blue sports car hood paint inspection video" },
-  { video: sportsVideo9415.url, poster: sportsPoster9415.url, alt: "Blue sports car panel inspection video" },
-  { video: sportsVideo9417.url, poster: sportsPoster9417.url, alt: "Blue sports car paint reflection video" },
-  { image: "paint-blue-sports-car-9431", alt: "Front view of the blue sports car outside the shop" },
-  { image: "paint-blue-sports-car-9432", alt: "Rear three-quarter view of the blue sports car" },
-  { image: "paint-blue-sports-car-9433", alt: "Rear view of the blue sports car outside the shop" },
+const TACOMA_MEDIA: readonly PaintMedia[] = [
+  { image: "paint-tacoma-4531", alt: "Gray Toyota Tacoma door with visible paint scratches" },
+  { image: "paint-tacoma-4532", alt: "Gray Toyota Tacoma bedside with visible paint scratches" },
+  { video: tacomaVideo4540.url, poster: tacomaPoster4540.url, alt: "Toyota Tacoma paint inspection video" },
+  { image: "paint-tacoma-4541", alt: "Inspection lights reflected in the gray Toyota Tacoma paint" },
+  { image: "paint-tacoma-4542", alt: "Corrected gray Toyota Tacoma paint under inspection lights" },
+  { video: tacomaVideo4544.url, poster: tacomaPoster4544.url, alt: "Toyota Tacoma door paint correction video" },
+  { video: tacomaVideo4545.url, poster: tacomaPoster4545.url, alt: "Toyota Tacoma door paint reflection video" },
+  { image: "paint-tacoma-4548", alt: "Front three-quarter view of the corrected gray Toyota Tacoma" },
+  { image: "paint-tacoma-4551", alt: "Corrected gray Toyota Tacoma front door and fender" },
 ];
 
 const MERCEDES_MEDIA: readonly PaintMedia[] = [
@@ -315,8 +318,8 @@ function PaintCorrectionPage() {
               media={ORANGE_TRUCK_MEDIA}
             />
             <PaintMediaCarousel
-              label="Blue sports car paint correction photos and videos"
-              media={BLUE_SPORTS_CAR_MEDIA}
+              label="Gray Toyota Tacoma paint correction photos and videos"
+              media={TACOMA_MEDIA}
             />
             <PaintMediaCarousel
               label="Black Mercedes paint correction videos"
