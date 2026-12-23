@@ -1,5 +1,7 @@
 # Current tasks
 
+- [x] Replace the selected Recently coated photo with the truck video after blurring both license plates.
+
 - [x] Replace the motorcycle collage with the uploaded single photo and remove its video.
 
 - [x] Add matching baseboards along all four garage walls and verify the finish.

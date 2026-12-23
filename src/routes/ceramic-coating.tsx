@@ -9,6 +9,8 @@ import { Photo } from "@/components/site/Photo";
 import { Container, SectionHeading } from "@/components/site/Section";
 import { Button } from "@/components/ui/button";
 import type { PhotoName } from "@/lib/photos";
+import truckVideo from "@/assets/photos/gmc-truck-blurred-plates.mp4.asset.json";
+import truckPoster from "@/assets/photos/gmc-truck-blurred-poster.jpg.asset.json";
 
 export const Route = createFileRoute("/ceramic-coating")({
   head: () => ({
@@ -84,8 +86,8 @@ const BEYOND: readonly { title: string; image: PhotoName; alt: string }[] = [
   },
 ];
 
-const COATED: readonly { image: PhotoName; alt: string }[] = [
-  { image: "ceramic-corvette-orange", alt: "Ceramic coated orange Corvette" },
+const COATED: readonly { image?: PhotoName; video?: string; poster?: string; alt: string }[] = [
+  { video: truckVideo.url, poster: truckPoster.url, alt: "Ceramic coated GMC truck with blurred license plates" },
   { image: "ceramic-jeep", alt: "Ceramic coated grey Jeep Wrangler in the shop" },
   { image: "ceramic-mercedes-gls", alt: "Ceramic coated white Mercedes GLS" },
   { image: "ceramic-gmc-hd", alt: "Ceramic coated white GMC heavy duty pickup" },
@@ -212,8 +214,15 @@ function CeramicCoatingPage() {
           <SectionHeading eyebrow="Recently coated" title="Fresh out of the bay" />
           <div className="mt-12 grid grid-cols-2 gap-4 lg:grid-cols-4">
             {COATED.map((item) => (
-              <div key={item.image} className="aspect-[3/4] overflow-hidden rounded-md border">
-                <Photo name={item.image} alt={item.alt} sizes="(min-width: 1024px) 25vw, 50vw" />
+              <div key={item.alt} className="aspect-[3/4] overflow-hidden rounded-md border bg-card">
+                {item.video ? (
+                  <video aria-label={item.alt} controls playsInline preload="none" poster={item.poster} width={720} height={1280} className="h-full w-full object-contain">
+                    <source src={item.video} type="video/mp4" />
+                    Your browser does not support video playback.
+                  </video>
+                ) : item.image ? (
+                  <Photo name={item.image} alt={item.alt} sizes="(min-width: 1024px) 25vw, 50vw" />
+                ) : null}
               </div>
             ))}
           </div>
