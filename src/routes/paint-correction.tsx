@@ -257,7 +257,7 @@ function PaintCorrectionPage() {
 
       <section className="py-20 sm:py-28">
         <Container>
-          <SectionHeading eyebrow="Corrected" title="This is what paint correction does" />
+          <SectionHeading eyebrow="Corrected" title="Before and after of the paint correction process" />
           <div className="mt-12 grid grid-cols-2 gap-4 lg:grid-cols-3">
             <Carousel
               opts={{ loop: true }}
