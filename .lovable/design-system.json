@@ -564,6 +564,41 @@
         "Do not leave the illustrative film visible during gloss or water beading.",
         "Do not apply the coating film to glass, tires or unpainted trim."
       ]
+    },
+    {
+      "name": "CoatingHelper",
+      "import_path": "",
+      "usage": "Use on a service Contact page for grounded AI questions and a visitor-approved enquiry handoff. Provide server-connected callbacks; this component never chooses a model or stores enquiries itself.",
+      "examples": [
+        {
+          "label": "Service helper with approved enquiry handoff",
+          "code": "<CoatingHelper onAsk={streamServiceAnswer} onEnquire={saveAndNotifyShop} />"
+        }
+      ],
+      "antipatterns": [
+        "Never use a client-only fake submission callback.",
+        "Never claim an enquiry confirms an appointment.",
+        "Never send a transcript to the shop without visitor consent."
+      ],
+      "file": "src/components/site/CoatingHelper",
+      "is_default": false,
+      "props": [
+        {
+          "name": "onAsk",
+          "type": "function",
+          "required": true
+        },
+        {
+          "name": "onEnquire",
+          "type": "function",
+          "required": true
+        },
+        {
+          "name": "className",
+          "type": "string",
+          "required": false
+        }
+      ]
     }
   ],
   "assets": [

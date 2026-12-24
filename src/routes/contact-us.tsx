@@ -1,4 +1,9 @@
 import { createFileRoute } from "@tanstack/react-router";
+import { useServerFn } from "@tanstack/react-start";
+import { useMutation } from "@tanstack/react-query";
+import { CoatingHelper } from "@/components/site/CoatingHelper";
+import { askCoatingHelper } from "@/lib/coating-helper.transport";
+import { sendCoatingEnquiry } from "@/lib/coating-enquiry.functions";
 import { Facebook, Instagram, Mail, MapPin, Phone } from "lucide-react";
 
 import { BookButton } from "@/components/site/Actions";
@@ -30,6 +35,8 @@ export const Route = createFileRoute("/contact-us")({
 });
 
 function ContactPage() {
+  const submitEnquiry = useServerFn(sendCoatingEnquiry);
+  const enquiry = useMutation({ mutationFn: submitEnquiry });
   return (
     <>
       <PageHero
@@ -81,6 +88,13 @@ function ContactPage() {
               {site.addressLine2}
             </p>
           </a>
+        </Container>
+
+        <Container className="mt-6">
+          <CoatingHelper
+            onAsk={askCoatingHelper}
+            onEnquire={(data) => enquiry.mutateAsync({ data })}
+          />
         </Container>
 
         <Container className="mt-6 grid gap-6 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.6fr)]">

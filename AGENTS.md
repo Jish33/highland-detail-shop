@@ -37,3 +37,5 @@ use the editor.
 - Route paths match the old site's (`/about-us`, `/contact-us`, `/ceramic-coating/aftercare-instructions`). Why: existing links and search results keep working.
 - The coating demonstration uses three.js and React Three Fiber with the `3d-game` skill; read that skill before rendering or performance changes, small fixes included. Keep the scene lazy-loaded behind `ClientOnly` and model files as CDN pointers. Why: prevents server-rendering errors and preserves the 3D rendering checks.
 - Web fonts are self-hosted in `src/assets/fonts/` and declared with `@font-face` in `src/styles.css`, not linked from the root head. Why: projects attaching this design system inherit the stylesheet but not the preview head.
+
+- The Contact coating helper uses a reusable callback-driven CoatingHelper; shop-specific Gateway and enquiry handlers stay in src/lib/coating-helper.server.ts and src/lib/coating-enquiry.functions.ts and never ship through the library barrel. Keep the grounding in sync with service and aftercare pages; never expose saved enquiries publicly. Why: attached libraries can reuse the surface without inheriting this shop’s credentials or leads.

@@ -16,6 +16,7 @@ import { Route as ContactUsRouteImport } from './routes/contact-us'
 import { Route as DetailingRouteImport } from './routes/detailing'
 import { Route as GalleryRouteImport } from './routes/gallery'
 import { Route as PaintCorrectionRouteImport } from './routes/paint-correction'
+import { Route as ApiCoatingHelperRouteImport } from './routes/api/coating-helper'
 import { Route as CeramicCoatingAftercareInstructionsRouteImport } from './routes/ceramic-coating_.aftercare-instructions'
 
 const IndexRoute = IndexRouteImport.update({
@@ -53,6 +54,11 @@ const PaintCorrectionRoute = PaintCorrectionRouteImport.update({
   path: '/paint-correction',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ApiCoatingHelperRoute = ApiCoatingHelperRouteImport.update({
+  id: '/api/coating-helper',
+  path: '/api/coating-helper',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const CeramicCoatingAftercareInstructionsRoute =
   CeramicCoatingAftercareInstructionsRouteImport.update({
     id: '/ceramic-coating_/aftercare-instructions',
@@ -68,6 +74,7 @@ export interface FileRoutesByFullPath {
   '/detailing': typeof DetailingRoute
   '/gallery': typeof GalleryRoute
   '/paint-correction': typeof PaintCorrectionRoute
+  '/api/coating-helper': typeof ApiCoatingHelperRoute
   '/ceramic-coating/aftercare-instructions': typeof CeramicCoatingAftercareInstructionsRoute
 }
 export interface FileRoutesByTo {
@@ -78,6 +85,7 @@ export interface FileRoutesByTo {
   '/detailing': typeof DetailingRoute
   '/gallery': typeof GalleryRoute
   '/paint-correction': typeof PaintCorrectionRoute
+  '/api/coating-helper': typeof ApiCoatingHelperRoute
   '/ceramic-coating/aftercare-instructions': typeof CeramicCoatingAftercareInstructionsRoute
 }
 export interface FileRoutesById {
@@ -89,6 +97,7 @@ export interface FileRoutesById {
   '/detailing': typeof DetailingRoute
   '/gallery': typeof GalleryRoute
   '/paint-correction': typeof PaintCorrectionRoute
+  '/api/coating-helper': typeof ApiCoatingHelperRoute
   '/ceramic-coating_/aftercare-instructions': typeof CeramicCoatingAftercareInstructionsRoute
 }
 export interface FileRouteTypes {
@@ -101,6 +110,7 @@ export interface FileRouteTypes {
     | '/detailing'
     | '/gallery'
     | '/paint-correction'
+    | '/api/coating-helper'
     | '/ceramic-coating/aftercare-instructions'
   fileRoutesByTo: FileRoutesByTo
   to:
@@ -111,6 +121,7 @@ export interface FileRouteTypes {
     | '/detailing'
     | '/gallery'
     | '/paint-correction'
+    | '/api/coating-helper'
     | '/ceramic-coating/aftercare-instructions'
   id:
     | '__root__'
@@ -121,6 +132,7 @@ export interface FileRouteTypes {
     | '/detailing'
     | '/gallery'
     | '/paint-correction'
+    | '/api/coating-helper'
     | '/ceramic-coating_/aftercare-instructions'
   fileRoutesById: FileRoutesById
 }
@@ -132,6 +144,7 @@ export interface RootRouteChildren {
   DetailingRoute: typeof DetailingRoute
   GalleryRoute: typeof GalleryRoute
   PaintCorrectionRoute: typeof PaintCorrectionRoute
+  ApiCoatingHelperRoute: typeof ApiCoatingHelperRoute
   CeramicCoatingAftercareInstructionsRoute: typeof CeramicCoatingAftercareInstructionsRoute
 }
 
@@ -186,6 +199,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof PaintCorrectionRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/api/coating-helper': {
+      id: '/api/coating-helper'
+      path: '/api/coating-helper'
+      fullPath: '/api/coating-helper'
+      preLoaderRoute: typeof ApiCoatingHelperRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/ceramic-coating_/aftercare-instructions': {
       id: '/ceramic-coating_/aftercare-instructions'
       path: '/ceramic-coating/aftercare-instructions'
@@ -204,6 +224,7 @@ const rootRouteChildren: RootRouteChildren = {
   DetailingRoute: DetailingRoute,
   GalleryRoute: GalleryRoute,
   PaintCorrectionRoute: PaintCorrectionRoute,
+  ApiCoatingHelperRoute: ApiCoatingHelperRoute,
   CeramicCoatingAftercareInstructionsRoute:
     CeramicCoatingAftercareInstructionsRoute,
 }
