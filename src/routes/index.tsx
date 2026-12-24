@@ -1,9 +1,5 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { ArrowRight, Award, Gift, MapPin, Pause, Play, ShieldCheck, Users } from "lucide-react";
-import { useEffect, useRef, useState } from "react";
-
-import crestPoster from "@/assets/videos/crest-showcase-poster.jpg.asset.json";
-import crestClip from "@/assets/videos/crest-showcase-2160.mp4.asset.json";
+import { ArrowRight, Award, Gift, MapPin, ShieldCheck, Users } from "lucide-react";
 
 import { BookButton, CallButton } from "@/components/site/Actions";
 import { BeforeAfter } from "@/components/site/BeforeAfter";
@@ -79,32 +75,22 @@ const PROOF = [
 ] as const;
 
 function Index() {
-  const [backgroundPlaying, setBackgroundPlaying] = useState(false);
-  const backgroundVideo = useRef<HTMLVideoElement>(null);
-
-  useEffect(() => {
-    const preference = window.matchMedia("(prefers-reduced-motion: reduce)");
-    const updateMotion = () => setBackgroundPlaying(!preference.matches);
-    updateMotion();
-    preference.addEventListener("change", updateMotion);
-    return () => preference.removeEventListener("change", updateMotion);
-  }, []);
-
-  useEffect(() => {
-    const video = backgroundVideo.current;
-    if (!video) return;
-    if (backgroundPlaying) {
-      void video.play().catch(() => setBackgroundPlaying(false));
-    } else {
-      video.pause();
-    }
-  }, [backgroundPlaying]);
-
   return (
     <>
       <section className="relative isolate overflow-hidden bg-background">
-        <Container className="grid min-h-[calc(100svh-4.5rem)] items-center gap-10 pt-12 pb-14 sm:pt-16 sm:pb-20 lg:grid-cols-[minmax(0,1.05fr)_minmax(0,0.95fr)] lg:gap-14">
-          <div className="order-2 lg:order-1">
+        <div className="absolute inset-0 -z-10">
+          <Photo
+            name="hero-camaro-zl1-crest"
+            alt="Gray Chevrolet Camaro ZL1 parked in the shop beside the lit Detail Shop crest"
+            priority
+            sizes="100vw"
+            className="object-[78%_62%] sm:object-[60%_58%]"
+          />
+          <div className="absolute inset-0 bg-linear-to-r from-background via-background/80 to-background/25" />
+          <div className="absolute inset-0 bg-fade-bottom" />
+        </div>
+        <Container className="flex min-h-[calc(100svh-4.5rem)] items-center pt-12 pb-14 sm:pt-16 sm:pb-20">
+          <div className="max-w-4xl">
           <p className="eyebrow animate-rise flex items-center gap-3">
             <span aria-hidden="true" className="h-px w-10 bg-gradient-primary" />
             Family owned · Highland, NY
@@ -120,33 +106,8 @@ function Index() {
           <div className="animate-rise mt-9 flex flex-wrap items-center gap-3">
             <BookButton />
             <CallButton />
-            <Button
-              type="button"
-              variant="chrome"
-              size="sm"
-              onClick={() => setBackgroundPlaying((playing) => !playing)}
-            >
-              {backgroundPlaying ? <Pause aria-hidden="true" /> : <Play aria-hidden="true" />}
-              {backgroundPlaying ? "Pause video" : "Play video"}
-            </Button>
           </div>
           <OpenStatus className="mt-6 text-foreground/80" />
-          </div>
-          <div className="order-1 mx-auto w-full max-w-sm sm:max-w-md lg:order-2 lg:max-w-none">
-            <video
-              ref={backgroundVideo}
-              src={crestClip.url}
-              poster={crestPoster.url}
-              width={2160}
-              height={2160}
-              muted
-              loop
-              playsInline
-              preload="metadata"
-              aria-label="The Detail Shop crest lighting up"
-              className="aspect-square w-full object-cover mix-blend-screen"
-              data-testid="homepage-crest-video"
-            />
           </div>
         </Container>
       </section>

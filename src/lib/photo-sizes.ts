@@ -1,6 +1,7 @@
 // Pixel sizes of the photos in src/assets/photos, used to reserve space before each image loads.
 export const photoSizes = {
   "hero-camaro": [1511, 732],
+  "hero-camaro-zl1-crest": [1672, 941],
   "service-detailing-gti": [992, 992],
   "service-detailing-bmw": [1440, 1920],
   "service-ceramic-corvette": [1440, 1920],
