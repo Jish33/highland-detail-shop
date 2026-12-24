@@ -51,6 +51,7 @@ export const galleryItems: readonly GalleryItem[] = [
   { photo: "gallery-blue-super-duty-dually", caption: "Dark blue Ford Super Duty dually", tags: ["trucks"] },
   { photo: "gallery-porsche-gt4rs", caption: "Gray Porsche 718 Cayman GT4 RS", tags: ["sports"] },
   { photo: "gallery-blue-mclaren-gt", caption: "Blue McLaren GT", tags: ["sports"] },
+  { photo: "gallery-harley-cvo", caption: "Gray Harley-Davidson CVO in the shop", tags: ["trucks"] },
 ];
 
 export function isGalleryFilter(value: unknown): value is GalleryFilter {
