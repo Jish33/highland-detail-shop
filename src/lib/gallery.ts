@@ -6,7 +6,6 @@ export const GALLERY_FILTERS = [
   { id: "classics", label: "Classics" },
   { id: "trucks", label: "Trucks & bikes" },
   { id: "before-after", label: "Before & after" },
-  { id: "projects", label: "Featured projects" },
 ] as const;
 
 export type GalleryFilter = (typeof GALLERY_FILTERS)[number]["id"];
@@ -19,21 +18,21 @@ export interface GalleryItem {
 
 export const galleryItems: readonly GalleryItem[] = [
   { photo: "g-mclaren", caption: "Black McLaren in the bay", tags: ["sports"] },
-  { photo: "vette63-side", caption: "1963 Corvette, driver's side", tags: ["classics", "projects"] },
+  { photo: "vette63-side", caption: "1963 Corvette, driver's side", tags: ["classics"] },
   { photo: "g-porsche-gt4", caption: "Grey Porsche Cayman GT4", tags: ["sports"] },
-  { photo: "tow-truck-front", caption: "Classic Chevrolet tow truck", tags: ["classics", "projects", "trucks"] },
-  { photo: "raptor-front", caption: "Ford Velociraptor, finished", tags: ["trucks", "projects"] },
+  { photo: "tow-truck-front", caption: "Classic Chevrolet tow truck", tags: ["classics", "trucks"] },
+  { photo: "raptor-front", caption: "Ford Velociraptor, finished", tags: ["trucks"] },
   { photo: "g-chevy-c10", caption: "Two-tone Chevrolet C10", tags: ["classics", "trucks"] },
   { photo: "g-harley-grey", caption: "Grey Harley-Davidson", tags: ["trucks"] },
   { photo: "g-porsche-911-black", caption: "Black Porsche 911", tags: ["sports"] },
   { photo: "truck-cab-before", caption: "Work truck cab, before", tags: ["before-after"] },
   { photo: "truck-cab-after", caption: "Work truck cab, after", tags: ["before-after"] },
-  { photo: "tow-truck-side", caption: "Classic tow truck, finished", tags: ["classics", "projects", "trucks"] },
+  { photo: "tow-truck-side", caption: "Classic tow truck, finished", tags: ["classics", "trucks"] },
   { photo: "g-g-wagon", caption: "Matte Mercedes G-Class", tags: ["trucks"] },
-  { photo: "raptor-before", caption: "Ford Velociraptor, before", tags: ["trucks", "projects", "before-after"] },
-  { photo: "raptor-rear", caption: "Ford Velociraptor, after", tags: ["trucks", "projects", "before-after"] },
+  { photo: "raptor-before", caption: "Ford Velociraptor, before", tags: ["trucks", "before-after"] },
+  { photo: "raptor-rear", caption: "Ford Velociraptor, after", tags: ["trucks", "before-after"] },
   { photo: "g-challenger", caption: "Grey Dodge Challenger", tags: ["sports"] },
-  { photo: "tow-truck-rear", caption: "Classic tow truck, rear", tags: ["projects", "trucks"] },
+  { photo: "tow-truck-rear", caption: "Classic tow truck, rear", tags: ["trucks"] },
   { photo: "gallery-blue-classic", caption: "Blue classic, mirror finish", tags: ["classics"] },
   { photo: "gallery-dodge-super-bee", caption: "Orange Dodge Super Bee", tags: ["classics"] },
   { photo: "gallery-jeep-gladiator", caption: "White Jeep Gladiator", tags: ["trucks"] },
