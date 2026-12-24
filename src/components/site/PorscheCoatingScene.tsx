@@ -11,14 +11,14 @@ import { coatingTiming } from "@/lib/coating-timing";
 import { RAIN_FALL_SECONDS, waterCycle } from "@/lib/coating-water";
 import { CoatingGarageBackdrop, CoatingGarageLights } from "./CoatingGarageBackdrop";
 
-type Props = { playing: boolean; seek: { seconds: number; revision: number }; onReady: () => void; onStage: (stage: number) => void };
+export interface PorscheCoatingSceneProps { playing: boolean; seek: { seconds: number; revision: number }; onReady: () => void; onStage: (stage: number) => void }
 
 const RAIN_LAYERS = 4;
 const SURROUNDING_RAIN = 360;
 const BEAD_LAYERS = 3;
 const IMPACT_SECONDS = 0.1;
 
-function Porsche({ playing, seek, onReady, onStage }: Props) {
+function Porsche({ playing, seek, onReady, onStage }: PorscheCoatingSceneProps) {
   const { scene: source } = useGLTF(modelAsset.url, false, true);
   const { gl, scene, camera } = useThree();
   const car = useMemo(() => {
@@ -174,35 +174,68 @@ function Porsche({ playing, seek, onReady, onStage }: Props) {
     });
   }, [car, padGeometry]);
   const coatingGeometry = useMemo(() => {
-    const surfaces: THREE.Mesh[] = [];
-    car.traverse((o) => {
-      if (o instanceof THREE.Mesh && (Array.isArray(o.material) ? o.material : [o.material]).some((m) => /carPaint|carbon_roof/i.test(m.name))) surfaces.push(o);
-    });
-    const ray = new THREE.Raycaster();
+    car.updateMatrixWorld(true);
     const positions: number[] = [];
-    const indices: number[] = [];
-    padPath.forEach((sample, i) => {
-      for (const side of [-1, 1]) {
-        // A pad-width ribbon is fitted to the hood, never suspended above it.
-        const edge = new THREE.Vector3(0, 0, side * 0.065).applyQuaternion(sample.rotation).add(sample.point);
-        ray.set(new THREE.Vector3(edge.x, 4, edge.z), new THREE.Vector3(0, -1, 0));
-        const hit = ray.intersectObjects(surfaces, false)[0];
-        if (hit) edge.copy(hit.point).addScaledVector(sample.normal, 0.001);
-        positions.push(edge.x, edge.y, edge.z);
-      }
-      if (i > 0) {
-        const a = (i - 1) * 2;
-        indices.push(a, a + 1, a + 2, a + 1, a + 3, a + 2);
+    const normals: number[] = [];
+    const vertex = new THREE.Vector3();
+    const normal = new THREE.Vector3();
+    const normalMatrix = new THREE.Matrix3();
+    // Copy only painted triangles, including roof, doors, fenders and bumpers.
+    // Glass, tires and trim must remain uncovered, even in mixed-material meshes.
+    car.traverse((object) => {
+      if (!(object instanceof THREE.Mesh)) return;
+      const geometry = object.geometry;
+      const position = geometry.getAttribute("position");
+      const sourceNormal = geometry.getAttribute("normal");
+      const index = geometry.index;
+      const list = Array.isArray(object.material) ? object.material : [object.material];
+      normalMatrix.getNormalMatrix(object.matrixWorld);
+      const groups = Array.isArray(object.material) ? geometry.groups : [{ start: 0, count: index?.count ?? position.count, materialIndex: 0 }];
+      for (const group of groups) {
+        if (!/carPaint|carbon_roof/i.test(list[group.materialIndex ?? 0]?.name ?? "")) continue;
+        for (let i = group.start; i < group.start + group.count; i++) {
+          const sourceIndex = index ? index.getX(i) : i;
+          vertex.fromBufferAttribute(position, sourceIndex).applyMatrix4(object.matrixWorld);
+          positions.push(vertex.x, vertex.y, vertex.z);
+          if (sourceNormal) normal.fromBufferAttribute(sourceNormal, sourceIndex).applyNormalMatrix(normalMatrix);
+          else normal.set(0, 1, 0);
+          normals.push(normal.x, normal.y, normal.z);
+        }
       }
     });
     const geometry = new THREE.BufferGeometry();
     geometry.setAttribute("position", new THREE.Float32BufferAttribute(positions, 3));
-    geometry.setIndex(indices);
-    geometry.computeVertexNormals();
-    geometry.setDrawRange(0, 0);
+    geometry.setAttribute("normal", new THREE.Float32BufferAttribute(normals, 3));
+    geometry.computeBoundingBox();
     return geometry;
-  }, [car, padPath]);
-  useEffect(() => () => coatingGeometry.dispose(), [coatingGeometry]);
+  }, [car]);
+  const coatingUniforms = useMemo(() => ({
+    progress: { value: 0 },
+    front: { value: coatingGeometry.boundingBox?.max.z ?? 2.3 },
+    length: { value: (coatingGeometry.boundingBox?.max.z ?? 2.3) - (coatingGeometry.boundingBox?.min.z ?? -2.3) },
+  }), [coatingGeometry]);
+  const coatingMaterial = useMemo(() => {
+    const material = new THREE.MeshPhysicalMaterial({
+      color: "#9ecfe6", roughness: 0.08, metalness: 0.1, clearcoat: 1,
+      transparent: true, opacity: 0.34, depthWrite: false,
+      side: THREE.FrontSide, polygonOffset: true, polygonOffsetFactor: -1, polygonOffsetUnits: -1,
+    });
+    material.onBeforeCompile = (shader) => {
+      shader.uniforms["coatingProgress"] = coatingUniforms.progress;
+      shader.uniforms["coatingFront"] = coatingUniforms.front;
+      shader.uniforms["coatingLength"] = coatingUniforms.length;
+      shader.vertexShader = "varying float vCoatingZ;\n" + shader.vertexShader.replace("#include <begin_vertex>", "#include <begin_vertex>\nvCoatingZ = position.z;");
+      shader.fragmentShader = "uniform float coatingProgress; uniform float coatingFront; uniform float coatingLength; varying float vCoatingZ;\n" + shader.fragmentShader.replace("#include <color_fragment>", `#include <color_fragment>
+        float panelPosition = (coatingFront - vCoatingZ) / coatingLength;
+        float coverage = 1.0 - smoothstep(coatingProgress - 0.06, coatingProgress, panelPosition);
+        diffuseColor.a *= coverage;
+        if (diffuseColor.a < 0.001) discard;
+      `);
+    };
+    material.customProgramCacheKey = () => "whole-car-coating-v1";
+    return material;
+  }, [coatingUniforms]);
+  useEffect(() => () => { coatingGeometry.dispose(); coatingMaterial.dispose(); }, [coatingGeometry, coatingMaterial]);
   const dummy = useMemo(() => new THREE.Object3D(), []);
   const beadGeometry = useMemo(() => {
     const geometry = new THREE.SphereGeometry(1, 12, 8);
@@ -255,7 +288,7 @@ function Porsche({ playing, seek, onReady, onStage }: Props) {
       setTime: (seconds: number) => { elapsed.current = seconds; },
       getApplicator: () => ({ position: applicator.current?.position.toArray(), rotation: applicator.current?.quaternion.toArray(), visible: applicator.current?.visible, samples: padPath.length, scale: applicator.current?.scale.x, contactVertices: padGeometry.getAttribute("position").count }),
       getWater: () => ({ paths: waterPaths.length, rainCount: rain.current?.count, beads: droplets.current?.count, carRainCount, impacts: impacts.current?.count }),
-      getLayer: () => ({ visible: coatingLayer.current?.visible, count: coatingGeometry.drawRange.count }),
+      getLayer: () => ({ visible: coatingLayer.current?.visible, count: coatingGeometry.getAttribute("position").count, progress: coatingUniforms.progress.value, bounds: coatingGeometry.boundingBox, opacity: coatingMaterial.opacity }),
       getContact: () => {
         if (!applicator.current) return null;
         applicator.current.updateMatrixWorld(true);
@@ -282,7 +315,7 @@ function Porsche({ playing, seek, onReady, onStage }: Props) {
         Reflect.deleteProperty(window, "__coating");
       }
     };
-  }, [gl, scene, camera, padPath, padGeometry, waterPaths, carRainCount, coatingGeometry]);
+  }, [gl, scene, camera, padPath, padGeometry, waterPaths, carRainCount, coatingGeometry, coatingUniforms, coatingMaterial]);
 
   useFrame((_, delta) => {
     if (scene.environment && readyFrames.current < 3) {
@@ -296,9 +329,9 @@ function Porsche({ playing, seek, onReady, onStage }: Props) {
     if (coatingLayer.current) {
       coatingLayer.current.visible = stage === 0;
       const progress = THREE.MathUtils.smootherstep(t, 0, 4.4);
-      coatingGeometry.setDrawRange(0, Math.floor(progress * (padPath.length - 1)) * 6);
-      const material = coatingLayer.current.material as THREE.MeshPhysicalMaterial;
-      material.opacity = 0.34 * (1 - THREE.MathUtils.smoothstep(t, 4.1, 4.5));
+      // The soft leading edge wraps every painted panel from front to rear.
+      coatingUniforms.progress.value = progress * 1.06;
+      coatingMaterial.opacity = 0.34 * (1 - THREE.MathUtils.smoothstep(t, 4.35, 4.5));
     }
     for (const material of materials.current) {
       material.clearcoat = 0.2 + gloss * 0.8;
@@ -401,9 +434,7 @@ function Porsche({ playing, seek, onReady, onStage }: Props) {
 
   return <>
     <primitive object={car} />
-    <mesh ref={coatingLayer} geometry={coatingGeometry} renderOrder={1}>
-      <meshPhysicalMaterial color="#9ecfe6" roughness={0.08} metalness={0.1} clearcoat={1} transparent opacity={0.34} depthWrite={false} side={THREE.DoubleSide} polygonOffset polygonOffsetFactor={-1} polygonOffsetUnits={-1} />
-    </mesh>
+    <mesh name="Whole-car coating film" ref={coatingLayer} geometry={coatingGeometry} material={coatingMaterial} renderOrder={1} />
     <group ref={applicator} scale={0.8}>
       <RoundedBox args={[0.27, 0.06, 0.18]} radius={0.015} smoothness={3} position={[0, 0.013, 0]}>
         <meshStandardMaterial color="#65b4e6" roughness={0.95} />
@@ -463,7 +494,7 @@ function WoodenGarageFloor() {
   </mesh>;
 }
 
-export default function PorscheCoatingScene(props: Props) {
+export default function PorscheCoatingScene(props: PorscheCoatingSceneProps) {
   return <Canvas key="full-car-interior-camera" shadows dpr={[1, 1.5]} camera={{ position: [0, 1.65, 4.7], fov: 46, near: 0.1, far: 45 }} gl={{ antialias: true, alpha: false }}>
     <CameraFraming />
     <color attach="background" args={["#0b111a"]} />

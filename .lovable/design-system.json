@@ -551,6 +551,18 @@
           "type": "function",
           "required": true
         }
+      ],
+      "usage": "Use for the illustrative Porsche coating demonstration, with a progressive film covering all painted panels before the gloss and rain stages.",
+      "examples": [
+        {
+          "label": "Controlled coating demonstration",
+          "code": "<PorscheCoatingScene playing={playing} seek={seek} onReady={handleReady} onStage={setStage} />"
+        }
+      ],
+      "antipatterns": [
+        "Do not render outside a client-only lazy-loading boundary.",
+        "Do not leave the illustrative film visible during gloss or water beading.",
+        "Do not apply the coating film to glass, tires or unpainted trim."
       ]
     }
   ],
