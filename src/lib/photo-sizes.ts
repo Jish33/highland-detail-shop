@@ -121,6 +121,7 @@ export const photoSizes = {
   "g-defender": [960, 1280],
   "vette63-rear": [960, 1280],
   "vette63-side": [960, 1280],
+  "gallery-hero-raptor": [1440, 1920],
   "vette63-front": [960, 1280],
   "vette63-reflection": [960, 1280],
   "tow-truck-front": [960, 1280],

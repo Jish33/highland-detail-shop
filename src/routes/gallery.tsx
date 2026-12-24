@@ -72,8 +72,8 @@ function GalleryPage() {
           </>
         }
         lead="Detailing, ceramic coating and paint correction, straight from our shop in Highland. Call us to book an appointment today."
-        image="vette63-side"
-        imageAlt="Black 1963 Corvette with a mirror finish in the shop"
+        image="gallery-hero-raptor"
+        imageAlt="Black Ford F-150 Raptor parked outside the shop on a clear fall day"
       >
         <BookButton />
         <CallButton />
