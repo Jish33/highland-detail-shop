@@ -229,8 +229,8 @@ function PaintCorrectionPage() {
           </>
         }
         lead="Paint corrections are the process of removing imperfections from your vehicle's paint. It can enhance your paint's gloss to a better than new finish."
-        image="correction-charger"
-        imageAlt="Black Dodge Charger with a mirror finish after paint correction"
+        image="correction-super-bee"
+        imageAlt="Orange Dodge Super Bee with a mirror finish in the shop"
       >
         <BookButton />
         <CallButton />
