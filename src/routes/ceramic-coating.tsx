@@ -117,8 +117,8 @@ function CeramicCoatingPage() {
           </>
         }
         lead="Ceramic coatings are one of the best ways to protect your vehicle from environmental elements. We offer 1, 3 and 5 year coatings."
-        image="ceramic-water-beading"
-        imageAlt="Water beading on a ceramic coated hood"
+        image="ceramic-hero-blue-corvette"
+        imageAlt="Blue Chevrolet Corvette parked outside the shop"
       >
         <BookButton />
         <CallButton />
