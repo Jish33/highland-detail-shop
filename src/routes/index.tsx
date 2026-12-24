@@ -80,7 +80,7 @@ function Index() {
       <section className="relative isolate overflow-hidden bg-background">
         <div className="absolute inset-0 -z-10">
           <Photo
-            name="hero-camaro-zl1-crest"
+            name="hero-camaro-zl1-crest-updated"
             alt="Gray Chevrolet Camaro ZL1 parked in the shop beside the lit Detail Shop crest"
             priority
             sizes="100vw"
