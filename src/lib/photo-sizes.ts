@@ -44,6 +44,7 @@ export const photoSizes = {
   "motorcycle-side-view": [1440, 1920],
   "correction-charger": [1280, 969],
   "correction-super-bee": [1440, 1920],
+  "paint-panel-comparison-1174": [1440, 1920],
   "quarter-panel-before": [960, 1280],
   "quarter-panel-after": [960, 1280],
   "hood-before": [960, 1280],

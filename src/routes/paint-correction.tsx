@@ -1,6 +1,9 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { useEffect, useState } from "react";
 
+import panelVideo1175 from "@/assets/photos/paint-panel-1175.mp4.asset.json";
+import panelPoster1175 from "@/assets/photos/paint-panel-1175-poster.jpg.asset.json";
+
 import tacomaVideo4540 from "@/assets/photos/paint-tacoma-4540.mp4.asset.json";
 import tacomaPoster4540 from "@/assets/photos/paint-tacoma-4540-poster.jpg.asset.json";
 import tacomaVideo4544 from "@/assets/photos/paint-tacoma-4544.mp4.asset.json";
@@ -298,6 +301,34 @@ function PaintCorrectionPage() {
               after="quarter-panel-after"
               title="Rear quarter panel"
             />
+            <figure className="overflow-hidden rounded-md border bg-card">
+              <div className="aspect-[3/4]">
+                <Photo
+                  name="paint-panel-comparison-1174"
+                  alt="Side-by-side paint correction comparison showing clear reflections beside hazy paint"
+                  sizes="(min-width: 640px) 50vw, 100vw"
+                />
+              </div>
+              <figcaption className="p-4 font-display text-xl font-bold uppercase italic">
+                Paint correction comparison
+              </figcaption>
+            </figure>
+            <figure className="overflow-hidden rounded-md border bg-card">
+              <div className="aspect-[3/4]">
+                <video
+                  src={panelVideo1175.url}
+                  poster={panelPoster1175.url}
+                  aria-label="Paint panel inspection video showing swirls and reflections"
+                  controls
+                  playsInline
+                  preload="none"
+                  className="h-full w-full object-contain"
+                />
+              </div>
+              <figcaption className="p-4 font-display text-xl font-bold uppercase italic">
+                Paint panel inspection
+              </figcaption>
+            </figure>
           </div>
         </Container>
       </section>
