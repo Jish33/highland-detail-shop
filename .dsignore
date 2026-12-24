@@ -4,3 +4,4 @@ src/lib/coating-enquiry.functions.ts
 src/integrations/**
 src/generated/**
 src/lib/coating-enquiry.server.ts
+src/routes/showcase.tsx
