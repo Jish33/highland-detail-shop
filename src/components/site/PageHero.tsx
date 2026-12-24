@@ -2,6 +2,7 @@ import type { ReactNode } from "react";
 
 import { Photo } from "./Photo";
 import { Container } from "./Section";
+import { cn } from "@/lib/utils";
 import type { PhotoName } from "@/lib/photos";
 
 /** The banner at the top of every inner page. */
@@ -11,6 +12,7 @@ export function PageHero({
   lead,
   image,
   imageAlt,
+  imageClassName,
   children,
 }: {
   eyebrow: string;
@@ -18,12 +20,20 @@ export function PageHero({
   lead: string;
   image: PhotoName;
   imageAlt: string;
+  /** Extra classes for the background photo, e.g. to scale it back. */
+  imageClassName?: string;
   children?: ReactNode;
 }) {
   return (
     <section className="relative isolate overflow-hidden border-b">
       <div className="absolute inset-0 -z-10">
-        <Photo name={image} alt={imageAlt} priority sizes="100vw" className="opacity-45" />
+        <Photo
+          name={image}
+          alt={imageAlt}
+          priority
+          sizes="100vw"
+          className={cn("opacity-45", imageClassName)}
+        />
         <div className="absolute inset-0 bg-linear-to-r from-background via-background/85 to-background/30" />
         <div className="absolute inset-0 bg-fade-bottom" />
       </div>

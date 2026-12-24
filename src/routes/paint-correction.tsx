@@ -231,6 +231,7 @@ function PaintCorrectionPage() {
         lead="Paint corrections are the process of removing imperfections from your vehicle's paint. It can enhance your paint's gloss to a better than new finish."
         image="correction-super-bee"
         imageAlt="Orange Dodge Super Bee with a mirror finish in the shop"
+        imageClassName="scale-[0.86] [mask-image:linear-gradient(to_right,transparent_0%,black_22%,black_70%,transparent_100%)]"
       >
         <BookButton />
         <CallButton />
