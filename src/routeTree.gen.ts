@@ -16,6 +16,7 @@ import { Route as ContactUsRouteImport } from './routes/contact-us'
 import { Route as DetailingRouteImport } from './routes/detailing'
 import { Route as GalleryRouteImport } from './routes/gallery'
 import { Route as PaintCorrectionRouteImport } from './routes/paint-correction'
+import { Route as ShowcaseRouteImport } from './routes/showcase'
 import { Route as ApiCoatingHelperRouteImport } from './routes/api/coating-helper'
 import { Route as CeramicCoatingAftercareInstructionsRouteImport } from './routes/ceramic-coating_.aftercare-instructions'
 
@@ -54,6 +55,11 @@ const PaintCorrectionRoute = PaintCorrectionRouteImport.update({
   path: '/paint-correction',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ShowcaseRoute = ShowcaseRouteImport.update({
+  id: '/showcase',
+  path: '/showcase',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const ApiCoatingHelperRoute = ApiCoatingHelperRouteImport.update({
   id: '/api/coating-helper',
   path: '/api/coating-helper',
@@ -74,6 +80,7 @@ export interface FileRoutesByFullPath {
   '/detailing': typeof DetailingRoute
   '/gallery': typeof GalleryRoute
   '/paint-correction': typeof PaintCorrectionRoute
+  '/showcase': typeof ShowcaseRoute
   '/api/coating-helper': typeof ApiCoatingHelperRoute
   '/ceramic-coating/aftercare-instructions': typeof CeramicCoatingAftercareInstructionsRoute
 }
@@ -85,6 +92,7 @@ export interface FileRoutesByTo {
   '/detailing': typeof DetailingRoute
   '/gallery': typeof GalleryRoute
   '/paint-correction': typeof PaintCorrectionRoute
+  '/showcase': typeof ShowcaseRoute
   '/api/coating-helper': typeof ApiCoatingHelperRoute
   '/ceramic-coating/aftercare-instructions': typeof CeramicCoatingAftercareInstructionsRoute
 }
@@ -97,6 +105,7 @@ export interface FileRoutesById {
   '/detailing': typeof DetailingRoute
   '/gallery': typeof GalleryRoute
   '/paint-correction': typeof PaintCorrectionRoute
+  '/showcase': typeof ShowcaseRoute
   '/api/coating-helper': typeof ApiCoatingHelperRoute
   '/ceramic-coating_/aftercare-instructions': typeof CeramicCoatingAftercareInstructionsRoute
 }
@@ -110,6 +119,7 @@ export interface FileRouteTypes {
     | '/detailing'
     | '/gallery'
     | '/paint-correction'
+    | '/showcase'
     | '/api/coating-helper'
     | '/ceramic-coating/aftercare-instructions'
   fileRoutesByTo: FileRoutesByTo
@@ -121,6 +131,7 @@ export interface FileRouteTypes {
     | '/detailing'
     | '/gallery'
     | '/paint-correction'
+    | '/showcase'
     | '/api/coating-helper'
     | '/ceramic-coating/aftercare-instructions'
   id:
@@ -132,6 +143,7 @@ export interface FileRouteTypes {
     | '/detailing'
     | '/gallery'
     | '/paint-correction'
+    | '/showcase'
     | '/api/coating-helper'
     | '/ceramic-coating_/aftercare-instructions'
   fileRoutesById: FileRoutesById
@@ -144,6 +156,7 @@ export interface RootRouteChildren {
   DetailingRoute: typeof DetailingRoute
   GalleryRoute: typeof GalleryRoute
   PaintCorrectionRoute: typeof PaintCorrectionRoute
+  ShowcaseRoute: typeof ShowcaseRoute
   ApiCoatingHelperRoute: typeof ApiCoatingHelperRoute
   CeramicCoatingAftercareInstructionsRoute: typeof CeramicCoatingAftercareInstructionsRoute
 }
@@ -199,6 +212,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof PaintCorrectionRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/showcase': {
+      id: '/showcase'
+      path: '/showcase'
+      fullPath: '/showcase'
+      preLoaderRoute: typeof ShowcaseRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/api/coating-helper': {
       id: '/api/coating-helper'
       path: '/api/coating-helper'
@@ -224,6 +244,7 @@ const rootRouteChildren: RootRouteChildren = {
   DetailingRoute: DetailingRoute,
   GalleryRoute: GalleryRoute,
   PaintCorrectionRoute: PaintCorrectionRoute,
+  ShowcaseRoute: ShowcaseRoute,
   ApiCoatingHelperRoute: ApiCoatingHelperRoute,
   CeramicCoatingAftercareInstructionsRoute:
     CeramicCoatingAftercareInstructionsRoute,
