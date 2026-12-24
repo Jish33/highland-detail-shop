@@ -2,7 +2,7 @@
   "meta": {
     "name": "The Detail Shop",
     "package": "@ws-66a4036382ddd107e857/4a049631-ee71-5fcb-ba13-f5fc029a592f",
-    "version": "1.0.0",
+    "version": "1.1.0",
     "framework": "react",
     "css_framework": "tailwind",
     "starter_template": "custom_design_system_tailwind",
@@ -11,35 +11,57 @@
     ],
     "source_type": "local",
     "source_manifest": {
-      "#enrichment": "1b52e170c3a73953dc9a6135ff4d43c84141b4513c5c229f98f77d31dd0ffb14",
+      "#enrichment": "0eea04aa9ce9490b98d341c352c9674a40d18cda78e5d4cdcec7ad76827eb1bc",
+      ".dsignore": "1221a0103debcbfade170d0017cecb51",
       ".gitignore": "6d9e901a692b46a83707c245fb03bc91",
+      ".lovable/meta.yaml": "954a981e8847ec1692669dbb04ae9ae9",
       ".lovable/north-star/north-star.md": "da93e70f3615b8143878bde0dc1bb52d",
       ".lovable/project.json": "f2dddaf7673c2899ebdd0a8a099cde96",
+      ".lovable/sources.yaml": "f39f708c65f19e1a4add806fe3098f6d",
+      ".lovable/system.md": "d859383fc492381c65ac762686c236e8",
       ".prettierignore": "7279a476f196a2da5f7edd18db568dc6",
       ".prettierrc": "185ef0234746ab738ac1ab6cec5e2bd9",
-      "AGENTS.md": "bf2cf4ee6aa599632401ef1c6670e2b1",
+      "AGENTS.md": "eef894edbfe9c7eb5a5e4f93654e39de",
       "README.md": "96ccc4ebdd7454454b40ec7f6056def7",
       "bunfig.toml": "02c11aa7752f7340eb381baf51963668",
       "components.json": "30d3d035361ce807021f5c54620962e9",
+      "drizzle.config.ts": "011f5bf89dcf3d5f2257ad47bad2245b",
+      "drizzle/migrations/0000_coating_enquiries.sql": "9e484a57257b886d70dcb4a2e176ccb0",
+      "drizzle/migrations/meta/0000_snapshot.json": "eb8023f14f236fc62e185d72b2406930",
+      "drizzle/migrations/meta/_journal.json": "d410bdb419df36e4b92e9b2b5fcdf28c",
+      "drizzle/schema.ts": "a60267d05d7dd11572f02686241f37c6",
       "eslint.config.js": "653b9933038bf5dcf6fcfd0889774f99",
-      "package.json": "e40def4712b4809ee79faba3ea5057fa",
-      "public/favicon.png": "4f528f48d84852b8a17e96dbd6266e60",
+      "package.json": "2c5a12bb51d5c136d42b835ea1442520",
+      "public/favicon.png": "892426c3b1cb84c81ba2b632a3c691de",
       "public/robots.txt": "f9dff89adf98833e676de2205921996a",
-      "roadmap.md": "85852dc395e742e8c71d2b42aa2035a2",
+      "roadmap.md": "cf63f6d2914f8210857b17de002823b3",
+      "src/assets/fonts/OFL.txt": "46cbde1f44ff31807ec209f1b72acad2",
+      "src/assets/fonts/barlow-400.woff2": "81419bf5abb50ae075ddf1aee89da819",
+      "src/assets/fonts/barlow-500.woff2": "8e986e86d57eb493631f911cb433dff4",
+      "src/assets/fonts/barlow-600.woff2": "a1e2a2d7d4c0a5ba535913f0a2150cae",
+      "src/assets/fonts/barlow-condensed-600-italic.woff2": "80bf737f5609fd527649e86160dcf5e0",
+      "src/assets/fonts/barlow-condensed-600.woff2": "ba4513495282e696439a15e0c0f7784c",
+      "src/assets/fonts/barlow-condensed-700-italic.woff2": "47197c3b45b7a4ef3a56afce300a284f",
+      "src/assets/fonts/barlow-condensed-800-italic.woff2": "5dfa75d7e8f4dd4f58b6c99ecfa3b6af",
+      "src/assets/logos/detail-shop-crest.png": "739ee066c87315475bc1a9ebdc43a26b",
       "src/assets/models/CREDITS.md": "6bfee2e9e5ac92f16104971889e92b63",
       "src/assets/models/porsche-911-gt3-rs.glb.asset.json": "180a9135f9d60b7fb3f0b44da2bf2cc2",
       "src/assets/models/porsche-gt3-rs-uploaded.glb.asset.json": "f5e2e71cf3c975ab6764f4c37110e110",
       "src/assets/models/porsche-gt3rs-final.glb.asset.json": "5e9f1b23246f1494be80ce01f7649715",
       "src/assets/photos/cadillac-finish.mp4.asset.json": "f507689837c62fa4b38b9999f06feb12",
       "src/assets/photos/cadillac-poster.jpg.asset.json": "e85d9e07da85a2625fadbe950eb5d490",
+      "src/assets/photos/ceramic-black-mclaren.jpg.asset.json": "bd8243dca10d0508c9e272c4c250dbef",
       "src/assets/photos/ceramic-black-rolloff.jpg.asset.json": "955437011aace2654bf045fd296a500e",
       "src/assets/photos/ceramic-corvette-orange.jpg.asset.json": "e8fa1e389636dbab67a25abd28dbadbb",
       "src/assets/photos/ceramic-excavator.jpg.asset.json": "1db821c197229b994e11c6b481a18c20",
       "src/assets/photos/ceramic-f350.jpg.asset.json": "e3307101eecd2943a18aa35e278a0eff",
       "src/assets/photos/ceramic-fire-truck.jpg.asset.json": "2fc05ac34e290ac6ea4568ee06d3132f",
+      "src/assets/photos/ceramic-gmc-at4-poster.jpg.asset.json": "d63bf882846253360e2fca731649bced",
+      "src/assets/photos/ceramic-gmc-at4-silent.mp4.asset.json": "2004f142967489f03a08d894d893a089",
       "src/assets/photos/ceramic-gmc-hd.jpg.asset.json": "e884ba72e39358bd68dbe2bf9959150d",
       "src/assets/photos/ceramic-gray-harley.jpg.asset.json": "4d5eca1843728aee6b7cbd6f08bbb2cd",
       "src/assets/photos/ceramic-gray-motorcycle.jpg.asset.json": "cb9fe051ece1f3672bbe2c6a3f7f9c67",
+      "src/assets/photos/ceramic-hero-blue-corvette.jpg.asset.json": "bb8374c11ed15fd55ffe4b1da3524809",
       "src/assets/photos/ceramic-jeep.jpg.asset.json": "9c6939f14395c8d9045e4ec284667275",
       "src/assets/photos/ceramic-mercedes-gls.jpg.asset.json": "c59cca387d7b4976add5023f7e6bf65e",
       "src/assets/photos/ceramic-motorcycle.jpg.asset.json": "3867522a776014894e362d10c0c0458a",
@@ -50,17 +72,29 @@
       "src/assets/photos/cert-josh-applicator.jpg.asset.json": "b50cae6cf54ca8c0f226804f6c821e41",
       "src/assets/photos/charcoal-shiplap.png.asset.json": "52db1610f51d6729c175f1e252abb8e1",
       "src/assets/photos/charcoal-weathered-brick.png.asset.json": "b117abf0bf1f4eb201f8f670e57223df",
+      "src/assets/photos/contact-porsche-carbon-hood.jpg.asset.json": "215140431de960af812dd9dd304e63bf",
       "src/assets/photos/correction-bmw-m3.jpg.asset.json": "de40f364caf6c35bbf3828db005fed8a",
       "src/assets/photos/correction-charger.jpg.asset.json": "69d5abcf5efa52f93bcf578c5a840554",
       "src/assets/photos/correction-f250.jpg.asset.json": "7c3f153ec634aaaa25d8b1f28783b035",
       "src/assets/photos/correction-ferrari.jpg.asset.json": "cdccb525bee0cbc7937223268d606aa2",
       "src/assets/photos/correction-lexus.jpg.asset.json": "4c40f9e99c0323e2c1c720fe8c2bb795",
       "src/assets/photos/correction-ram.jpg.asset.json": "5ad5c1651aba50c64cdcb544615811ec",
+      "src/assets/photos/correction-super-bee.jpg.asset.json": "5cb565b1f861933275cf1b4a43c86db0",
       "src/assets/photos/correction-trike.jpg.asset.json": "bb788c281d6868eda7c1ff0ae783b441",
       "src/assets/photos/dark-gray-plank-floor.png.asset.json": "83edf5f51b91cfb9cd68e14cb228cbc0",
+      "src/assets/photos/detail-black-mercedes-amg.jpg.asset.json": "7223db5ac0db058fc499d8c681f3cf85",
+      "src/assets/photos/detail-gmc-at4.jpg.asset.json": "f5fb3d0e8bd299511202a35ea1d11575",
+      "src/assets/photos/detail-gmc-denali.jpg.asset.json": "b0bf36a2be1918509cbaf910b67b1235",
       "src/assets/photos/detail-gt500.jpg.asset.json": "5568cdbf5f05ba0b82dedca1ba1fc896",
       "src/assets/photos/detail-lexus-rc.jpg.asset.json": "d2619df4fd72a97e23a23a3c23e6f55e",
+      "src/assets/photos/detail-porsche-911.jpg.asset.json": "3af8341165cabb44eb4fef6a1891cde7",
       "src/assets/photos/detail-ram-trx.jpg.asset.json": "006013810e159dcada3fa5acb2a7de5a",
+      "src/assets/photos/detail-raptor-after.jpg.asset.json": "6a54e90050b0cba619353cf79b10a020",
+      "src/assets/photos/detail-raptor-before.jpg.asset.json": "9c7d950b652790e2c09348274173a07f",
+      "src/assets/photos/detail-rear-seats-after.jpg.asset.json": "f591a2a6f1c9766e0d4b9665c0e4f325",
+      "src/assets/photos/detail-rear-seats-before.jpg.asset.json": "481734775d45104c5db32c402e5ff757",
+      "src/assets/photos/detail-tacoma-front-after.jpg.asset.json": "ac6039c39d2e27989d2e8e7751c34048",
+      "src/assets/photos/detail-tacoma-front-before.jpg.asset.json": "f6e92ecda53aa53b94d572193336ed2f",
       "src/assets/photos/doug-polishing.jpg.asset.json": "30f0b9a2e2d8455ddbf5680d73e2d96c",
       "src/assets/photos/front-seats-after.jpg.asset.json": "9f740d89bff202a7ce54dadaa1be7add",
       "src/assets/photos/front-seats-before.jpg.asset.json": "f94dec1ae07e755b3519917709cb5916",
@@ -82,9 +116,30 @@
       "src/assets/photos/g-porsche-911-black.jpg.asset.json": "aa7d1f56e498dc9705e0d96630bb6c62",
       "src/assets/photos/g-porsche-911-silver.jpg.asset.json": "12b982ee1bf7dc3331fb7a99dd5ca8c3",
       "src/assets/photos/g-porsche-gt4.jpg.asset.json": "c14174272aed0343bb5c9da4fe7abe32",
+      "src/assets/photos/gallery-blue-classic.jpg.asset.json": "d8c288d719530bbb12715a7230e9bf49",
+      "src/assets/photos/gallery-blue-mclaren-gt.jpg.asset.json": "7680fe65a7c7629fd8177f4ab4ee0a34",
+      "src/assets/photos/gallery-blue-super-duty-dually.jpg.asset.json": "af42eb7d278a1f335f69415d6b737962",
+      "src/assets/photos/gallery-bmw-x5m.jpg.asset.json": "83713d7a9c71c09c2ffdeaab47a4f8d9",
+      "src/assets/photos/gallery-camaro-zl1.jpg.asset.json": "3b50d3c4602ae3594b7ffa3a042b2434",
+      "src/assets/photos/gallery-challenger-hellcat.jpg.asset.json": "f4c18cfb9d502bcdbc71aa3e82b9ccd9",
+      "src/assets/photos/gallery-chrysler-engine-after.jpg.asset.json": "b9afe83597e01e432a98a7d7bf5af4dd",
+      "src/assets/photos/gallery-chrysler-engine-before.jpg.asset.json": "660a2b581af79d3d30a76e2327facf8a",
+      "src/assets/photos/gallery-dodge-super-bee.jpg.asset.json": "2ec346026b549732d6c668f9ee4d68a8",
+      "src/assets/photos/gallery-ford-raptor.jpg.asset.json": "1a8ff61541735c4b5d4b0587987bd9d8",
+      "src/assets/photos/gallery-harley-cvo.jpg.asset.json": "bc819ad2d22c4b9708080bcad5203806",
+      "src/assets/photos/gallery-hero-raptor.jpg.asset.json": "7b4b394459bae31115eaba6ece701691",
+      "src/assets/photos/gallery-jeep-gladiator.jpg.asset.json": "e4cc6572f37c3adbf5139329a1898d28",
+      "src/assets/photos/gallery-mustang-convertible.jpg.asset.json": "168f4020a0223f4f3e67f6af2c8ef834",
+      "src/assets/photos/gallery-orange-corvette.jpg.asset.json": "0a4d193874f8f6a5e11f5e4ef5e20bbf",
+      "src/assets/photos/gallery-porsche-gt4rs.jpg.asset.json": "4f9434e685aa954860c7b5d67b9c8789",
+      "src/assets/photos/gallery-ram-trx.jpg.asset.json": "1ebc466874c64bb6fd60c40687823ef5",
+      "src/assets/photos/gallery-red-super-duty.jpg.asset.json": "ad7bb133bb6978fbd8e27122bb5beb1c",
       "src/assets/photos/gmc-truck-blurred-plates.mp4.asset.json": "e34cfcb5b4ead256a43aa2c331b54803",
       "src/assets/photos/gmc-truck-blurred-poster.jpg.asset.json": "f3e7fdae23cb780e9fd0f3fd547f3f87",
       "src/assets/photos/gt-quartz-award.jpg.asset.json": "dee8330cd16bce32065a7b93e4ee999b",
+      "src/assets/photos/hero-camaro-rain.png.asset.json": "140fc633ebb2dd7982fb8fe0f154443b",
+      "src/assets/photos/hero-camaro-zl1-crest-updated.png.asset.json": "7a2fd5895b6cbda543d4ec128dd9c5d2",
+      "src/assets/photos/hero-camaro-zl1-crest.png.asset.json": "4d1c54e509e17822053d09d77871393f",
       "src/assets/photos/hero-camaro.jpg.asset.json": "e57b61b1486820b63e80179db2d375ec",
       "src/assets/photos/hood-after.jpg.asset.json": "3314f11d224890190b6ba759ff3373e4",
       "src/assets/photos/hood-before.jpg.asset.json": "eb0ee5e0d213489ffffa7434c816ab2c",
@@ -116,6 +171,20 @@
       "src/assets/photos/paint-cadillac-0399.jpg.asset.json": "dcf387f97a9b27e35063f9cde816e20d",
       "src/assets/photos/paint-cadillac-0400.jpg.asset.json": "62b4d9177a247bfab6d611f49c9019c3",
       "src/assets/photos/paint-cadillac-0408.jpg.asset.json": "e45a074dd775946194d074098cc1fed2",
+      "src/assets/photos/paint-corvette-0601-poster.jpg.asset.json": "6d2d3004f0681bc1cbba2c268ca3fde5",
+      "src/assets/photos/paint-corvette-0601.mp4.asset.json": "4e1dbe226107e7c8c6259ca737e95ef8",
+      "src/assets/photos/paint-corvette-0607-poster.jpg.asset.json": "12b7d03e3a12f4f6a07c67e86a5af765",
+      "src/assets/photos/paint-corvette-0607.mp4.asset.json": "e282250a88d14899008c8fad52e0eec3",
+      "src/assets/photos/paint-corvette-0612.jpg.asset.json": "8608fb1a838e21707fb3526bd2d5caf8",
+      "src/assets/photos/paint-corvette-0613.jpg.asset.json": "f2a4300f87356b2355255258fe21e7c4",
+      "src/assets/photos/paint-corvette-0615.jpg.asset.json": "f0e80e415df5529c9ec5a40aafe4ce69",
+      "src/assets/photos/paint-corvette-0619.jpg.asset.json": "78bee604ca11644168eff644be57fb4b",
+      "src/assets/photos/paint-mercedes-1391-poster.jpg.asset.json": "938cd4c6a6947e64f14b6cb7df37d0ec",
+      "src/assets/photos/paint-mercedes-1391.mp4.asset.json": "2a07a66091051c2056eed69537bfda2c",
+      "src/assets/photos/paint-mercedes-1395-poster.jpg.asset.json": "c391c30dd7ff0379abdfb34f434bddba",
+      "src/assets/photos/paint-mercedes-1395.mp4.asset.json": "14b982aab559bb9ba7b792c790fec265",
+      "src/assets/photos/paint-mercedes-1398-poster.jpg.asset.json": "33e3734e3dfa8453fd99e79a6566a191",
+      "src/assets/photos/paint-mercedes-1398.mp4.asset.json": "41a8b7d38d84361e42b07434abe7e8ca",
       "src/assets/photos/paint-orange-truck-0646-poster.jpg.asset.json": "aa1ee2c252923e1b9ec696d9b0a289de",
       "src/assets/photos/paint-orange-truck-0646.mp4.asset.json": "d1f76f9f08ec593473b5bc8a0e31033e",
       "src/assets/photos/paint-orange-truck-0655.jpg.asset.json": "f1733a26189e326169e765cecf8af6aa",
@@ -128,6 +197,21 @@
       "src/assets/photos/paint-orange-truck-0669.mp4.asset.json": "fec272ff5d232f2257da21603c8c3ab0",
       "src/assets/photos/paint-orange-truck-0670-poster.jpg.asset.json": "e437479d48d69d67f607189c8eb3bfca",
       "src/assets/photos/paint-orange-truck-0670.mp4.asset.json": "d090718dc8487b8829c7fcedb49d3bc3",
+      "src/assets/photos/paint-panel-1175-poster.jpg.asset.json": "ff6b9a3dfbf19544360ea6f94809af15",
+      "src/assets/photos/paint-panel-1175.mp4.asset.json": "17bd49531e112c1cc20c0208e1cf87cc",
+      "src/assets/photos/paint-panel-comparison-1174.jpg.asset.json": "c4177783816af01724add92ca55f3da4",
+      "src/assets/photos/paint-tacoma-4531.jpg.asset.json": "14b62cfffd2560022bdc95faafec44e6",
+      "src/assets/photos/paint-tacoma-4532.jpg.asset.json": "b7153999a18506a78799123bc0090492",
+      "src/assets/photos/paint-tacoma-4540-poster.jpg.asset.json": "222d426cd07ad3d1a735d5f90bc82007",
+      "src/assets/photos/paint-tacoma-4540.mp4.asset.json": "c9db19027c31a790706cc2310abe2c4e",
+      "src/assets/photos/paint-tacoma-4541.jpg.asset.json": "5e7b4a62110ada0c5c5728a05abb9885",
+      "src/assets/photos/paint-tacoma-4542.jpg.asset.json": "63ca25cbbe0bbb890e963f0e1986acf3",
+      "src/assets/photos/paint-tacoma-4544-poster.jpg.asset.json": "5ed80646001cf51d5fda677172e33108",
+      "src/assets/photos/paint-tacoma-4544.mp4.asset.json": "f918bb9744189ba30e5c43951efa5aa6",
+      "src/assets/photos/paint-tacoma-4545-poster.jpg.asset.json": "45e3060a03d45d825e408ac08c4fe626",
+      "src/assets/photos/paint-tacoma-4545.mp4.asset.json": "e3cdb5ca30259ac957d062dd19d7c2be",
+      "src/assets/photos/paint-tacoma-4548.jpg.asset.json": "a362ba064694bf1d43a3b5f1decbbcdf",
+      "src/assets/photos/paint-tacoma-4551.jpg.asset.json": "491df084424c2302a9ee5cd0009ec5ed",
       "src/assets/photos/paint-white-cadillac-0123.jpg.asset.json": "2b84d9e0fa3bd137b28a135888f56f80",
       "src/assets/photos/paint-white-cadillac-0124.jpg.asset.json": "6d197c4b01ce10a4c55084fd3155e030",
       "src/assets/photos/paint-white-cadillac-0125-poster.jpg.asset.json": "d2bbaf30464d968583e14356ab28cd80",
@@ -148,9 +232,13 @@
       "src/assets/photos/rear-seats-before.jpg.asset.json": "10da3eb3a9d7ee009d52510eeac3ebd2",
       "src/assets/photos/revised-detail-shop-crest-4k.png.asset.json": "a7cf5e1d589273757949ec4b41c03c0f",
       "src/assets/photos/revised-detail-shop-crest.png.asset.json": "dd4a46cb43fa66b0df636ae787e2794a",
+      "src/assets/photos/service-ceramic-corvette.jpg.asset.json": "6c3312f4649ddcf3d0c7b264f51d3608",
       "src/assets/photos/service-ceramic-mustang.jpg.asset.json": "13a235be40c041416edb097f69de95c8",
       "src/assets/photos/service-correction-f250.jpg.asset.json": "f7a79e9dc17688fda2bff44251047edc",
+      "src/assets/photos/service-correction-gmc.jpg.asset.json": "2c663d4a367c172ab18216d2adc2623a",
+      "src/assets/photos/service-detailing-bmw.jpg.asset.json": "6801bb4771a5df3bcc63183cf2da029c",
       "src/assets/photos/service-detailing-gti.jpg.asset.json": "a84e86e07cfbbea4cc02b492032161c1",
+      "src/assets/photos/shop-gt4rs-bay.jpg.asset.json": "6932e6347559da243560a288b764719b",
       "src/assets/photos/shop-gt500-bay.jpg.asset.json": "653604840227baf1a9b0758593479f1e",
       "src/assets/photos/suv-after.jpg.asset.json": "5f98a2489a177236275d22074e5e7691",
       "src/assets/photos/suv-before.jpg.asset.json": "1d0e249e68fa4a2d922da61a7e42cebc",
@@ -159,6 +247,8 @@
       "src/assets/photos/tow-truck-paint.jpg.asset.json": "8cdcf9f6506915a2dfed0d1a55e821a6",
       "src/assets/photos/tow-truck-rear.jpg.asset.json": "9b720cbec5a584a32d6ba46cd6c914ed",
       "src/assets/photos/tow-truck-side.jpg.asset.json": "71dff6e9dd65899418ed9ab6e49a0897",
+      "src/assets/photos/toyota-gr-corolla-finish.mp4.asset.json": "ebe2496cc8806906b8cb50a233fc9bee",
+      "src/assets/photos/toyota-gr-corolla-poster.jpg.asset.json": "884e61cf30ea92ab4ffdec32a944e661",
       "src/assets/photos/truck-cab-after.jpg.asset.json": "b036e7d955dd033458da1cc238590396",
       "src/assets/photos/truck-cab-before.jpg.asset.json": "b04fb7e6b7a05e7a6b5198d489c3b911",
       "src/assets/photos/uploaded-charcoal-brick.png.asset.json": "31e18be3c0d0c3c31da574e1b5924037",
@@ -170,16 +260,23 @@
       "src/assets/photos/vette63-reflection.jpg.asset.json": "064c26565c269fef997be96590c87527",
       "src/assets/photos/vette63-side.jpg.asset.json": "e6f0589f33e5882ebb61804e7a307e24",
       "src/assets/photos/walnut-plank-floor.png.asset.json": "e9d4f9bb1dbf8bb876c1ac14c50f9bf8",
+      "src/assets/videos/crest-showcase-2160.mp4.asset.json": "a1773bd844982d6a8108bee087ad0149",
+      "src/assets/videos/crest-showcase-poster.jpg.asset.json": "abdd80f9d7c35e141b7f8510dd81c357",
+      "src/components/ai-elements/conversation.tsx": "48083a673c3eff6a19de5b8d02cb72e4",
+      "src/components/ai-elements/message.tsx": "a87c253d43874fb6093e150beaaa2739",
+      "src/components/ai-elements/prompt-input.tsx": "237aec636897e83b9ab2e099d543c877",
+      "src/components/ai-elements/shimmer.tsx": "9b4dfa502365893376725bcc06e74ada",
       "src/components/site/Actions.tsx": "50bdd5c3a0767099a08d8048db0eebf4",
-      "src/components/site/BeforeAfter.tsx": "d0066e859e09b2e27716894469bbd220",
+      "src/components/site/BeforeAfter.tsx": "26500747ea7b6604e1ef5042d318500d",
       "src/components/site/CeramicCoatingAnimation.tsx": "7cbaf0540a9a5746adf3f57646782d6a",
       "src/components/site/CoatingGarageBackdrop.tsx": "759e40e75140d958f30f1668885d5490",
+      "src/components/site/CoatingHelper.tsx": "1a9d51aeb7eb11880cd4246220d38087",
       "src/components/site/CtaBand.tsx": "73fc8fcfd67e00051be68dc037426caa",
       "src/components/site/Hours.tsx": "9eaa2342f65a0a139452c287c05be7b1",
-      "src/components/site/PageHero.tsx": "ddff78129d7a8ae4a92ea600e9d1c506",
+      "src/components/site/PageHero.tsx": "98759af1ef871522f7e8f3829598af76",
       "src/components/site/PaintCorrectionComparison.tsx": "27f7045a701f660855e31bb56d4b55dc",
       "src/components/site/Photo.tsx": "e851104f35f0fed1fc4991b900aaaa08",
-      "src/components/site/PorscheCoatingScene.tsx": "2d3d0814fa32ccc5a5cf015f4d83d29d",
+      "src/components/site/PorscheCoatingScene.tsx": "4f76fee573b2c210afb5eb9ccb4efcc8",
       "src/components/site/Section.tsx": "b18ef282a7ac758cd18fc083a6bdd7bc",
       "src/components/site/SiteFooter.tsx": "8acafe7466c10e0f0cb55bb9f8311454",
       "src/components/site/SiteHeader.tsx": "1867c339ddfa2f44e037b460e76c2d01",
@@ -190,6 +287,7 @@
       "src/components/ui/avatar.tsx": "72989cd32f72c4122802540ef32525a5",
       "src/components/ui/badge.tsx": "0cf97e1272fc155b29284588673b0b1d",
       "src/components/ui/breadcrumb.tsx": "bb9ac254f12662b20d5d50b84308bf3a",
+      "src/components/ui/button-group.tsx": "964036f9f529f5720fb805cf3b3ed0a8",
       "src/components/ui/button.tsx": "6affd3dc85d36dbe0c2f3a11d65e05bc",
       "src/components/ui/calendar.tsx": "d849cc610e2683271f3f1c47d093cf30",
       "src/components/ui/card.tsx": "d6c48ea36221b9cdc3576d305d12d5d5",
@@ -204,6 +302,7 @@
       "src/components/ui/dropdown-menu.tsx": "3c286e93b89b08f550f8f432af80b47d",
       "src/components/ui/form.tsx": "1b0aa6302b9017ea2a1307c22a1d2983",
       "src/components/ui/hover-card.tsx": "1442794c5ca2a78d69e4e613b315ed3d",
+      "src/components/ui/input-group.tsx": "9981d455c5aaa88a564bd59ddfaf8f26",
       "src/components/ui/input-otp.tsx": "65625f2f1c4d731a760aeed7b54459d1",
       "src/components/ui/input.tsx": "48594908b8c13d54b2cf7e92685e8c56",
       "src/components/ui/label.tsx": "7e35df4ca8edd0835efd97ca7937ef92",
@@ -222,6 +321,7 @@
       "src/components/ui/skeleton.tsx": "41b182e6e2fc3805960d41e767d4a972",
       "src/components/ui/slider.tsx": "28f204588846892836d194dcd14b5ae7",
       "src/components/ui/sonner.tsx": "97f59f60be3413196d095fcbf7383216",
+      "src/components/ui/spinner.tsx": "4799669575bae50e8c2b5a1764cb8c89",
       "src/components/ui/switch.tsx": "49262f9379e7e03ed93709f4ca4f91e7",
       "src/components/ui/table.tsx": "7cc889989d53894b659903c73aded96e",
       "src/components/ui/tabs.tsx": "0aa7741370aa05096f0c7ca7bcd1d4af",
@@ -229,38 +329,60 @@
       "src/components/ui/toggle-group.tsx": "ac26383acf721d116ca8e3ab5c5355d5",
       "src/components/ui/toggle.tsx": "1033d783f674b408dd3d1e15a637c07b",
       "src/components/ui/tooltip.tsx": "67d71db5a1ab935695d1def497f5b8a6",
+      "src/generated/ai-gateway/models.d.cts": "da4147535184e80f3828f188e739f53f",
+      "src/generated/ai-gateway/models.d.ts": "da4147535184e80f3828f188e739f53f",
       "src/hooks/use-mobile.tsx": "c0a0bdd4638c391a1dd06ac82074e60b",
+      "src/index.ts": "ea8dea257996501f95ce9b14c03181b4",
+      "src/integrations/supabase/auth-attacher.ts": "bb77c0ef1d3e932b6fa75944929c29af",
+      "src/integrations/supabase/auth-factory.server.ts": "199a9b239be43a1e461c6427f70adc2f",
+      "src/integrations/supabase/auth-factory.ts": "9d58b523ce76111531c0f2e92595a2a4",
+      "src/integrations/supabase/auth-middleware.ts": "ad5f61ca6ccc57c249553de3ad9040db",
+      "src/integrations/supabase/client.server.ts": "23f838ab7633e0a97e695f3c500d91aa",
+      "src/integrations/supabase/client.ts": "6751744e25971e5e2972cf04dc2bef18",
+      "src/integrations/supabase/cloud-audience.ts": "334e41dbb032ab863319a62bce04c9b5",
+      "src/integrations/supabase/cron-auth.ts": "6c04781ff98ada5977945fae55d39385",
+      "src/integrations/supabase/previewAuthStorage.ts": "7cdafad5272902b4d6c93a03ff5e7f6d",
+      "src/integrations/supabase/realtime-auth.ts": "c281829ecee49de1399ad83f096a095b",
+      "src/integrations/supabase/types.ts": "0c3f786ea1a96d53dbf29ba2871d6a53",
+      "src/lib/coating-enquiry.functions.ts": "987ead5c033a527eb1821a28a64ddc0c",
+      "src/lib/coating-enquiry.server.ts": "6a5b2b9dad89dbfb6506ff51b24bbfc3",
+      "src/lib/coating-helper.server.ts": "0d19c651a64e66948b3d85442fbf2622",
+      "src/lib/coating-helper.transport.ts": "3a6d0d041d3cb0ef9f7e947bf5690c1e",
+      "src/lib/coating-helper.ts": "4010e3d51add4827ce026ab6269ef66c",
       "src/lib/coating-timing.ts": "1c59ba149291c1b498f5edc76a484ffe",
       "src/lib/coating-water.ts": "f9ee0a697176299990be655afd150cac",
       "src/lib/error-capture.ts": "f630d9686a9a989170f22eff4de7b30d",
       "src/lib/error-page.ts": "8da0ddd7569bac2676b9a5c8edff8a36",
-      "src/lib/gallery.ts": "ad291dbc3de8bb2ae4258433dc32d296",
+      "src/lib/gallery.ts": "c550fb8be7073474350a73292d2d1754",
       "src/lib/hours.ts": "de4822edac3c43a668a9af61025c9e34",
       "src/lib/lovable-error-reporting.ts": "920280997099588d609de792663bcbf0",
-      "src/lib/photo-sizes.ts": "20b9b1e8d144aad8fbfdd3738a672e89",
+      "src/lib/photo-sizes.ts": "35a0a01eadc475648e612f922c3f7bd9",
       "src/lib/photos.ts": "7af960318c67ca42b08d20315d93faf0",
       "src/lib/site.ts": "c4139f140f4a0043df4cab44059612af",
       "src/lib/utils.ts": "d9837f38cc05303254571985e3164050",
-      "src/routeTree.gen.ts": "bfb6525d5c533234f76918614445aab8",
+      "src/routeTree.gen.ts": "30d48beaebe9c3546c07eda5bd552a7b",
       "src/router.tsx": "d448cb947dcf9afe7d0cf849cd6ad7f0",
       "src/routes/README.md": "b3a2f259b66fd1a11f54b6d5ac83bf57",
-      "src/routes/__root.tsx": "e986e3048329a00ffe1ffc035c4f0d3a",
+      "src/routes/__root.tsx": "a9f5cdaae22965a8c07f1bd84b6b62ef",
       "src/routes/about-us.tsx": "05f25eea52cc0a8ee9913a8ee17b8958",
-      "src/routes/ceramic-coating.tsx": "2f4a2fb009ee1ffb391f89a02ce04728",
+      "src/routes/api/coating-helper.ts": "c15180f67478cf3884129444f66681e2",
+      "src/routes/ceramic-coating.tsx": "780010c768c002a9e7d4be2abd8e8de9",
       "src/routes/ceramic-coating_.aftercare-instructions.tsx": "0cf5323a8f798053769fbf2d8211d1eb",
-      "src/routes/contact-us.tsx": "a2c50abc078e3198463877bfba120a4c",
-      "src/routes/detailing.tsx": "22cd88223a087c6c6bb9c0bfd4048f30",
-      "src/routes/gallery.tsx": "a21077b2d87728d0558cdf15580efaf1",
-      "src/routes/index.tsx": "0ab977f47cf65112d1303313ecad5f00",
-      "src/routes/paint-correction.tsx": "f8afca930214e6c90a53d72590580917",
+      "src/routes/contact-us.tsx": "75a20d1ecea342c31fac338f16addfbe",
+      "src/routes/detailing.tsx": "2dd146faed07e2e826510abc0105a9b8",
+      "src/routes/gallery.tsx": "12ae8b2a0fdbb98a3c7047efcd68d171",
+      "src/routes/index.tsx": "a35846d6df8222c95d1ad645850b736f",
+      "src/routes/paint-correction.tsx": "bd21ed164bb81e979a8a92baebc0ec08",
       "src/server.ts": "16a35a258f789c0a0225a691374baacd",
-      "src/start.ts": "9030f90d3c25adb1524fe659ea1eb42b",
-      "src/styles.css": "a228e106c214ba890a3597218faadc25",
+      "src/start.ts": "376e3ef31dcaf46ebf76439f89a0ea0d",
+      "src/styles.css": "2698963044e7b4c8f31ff3e1f70be0f0",
       "src/test/app-routing.test.tsx": "dda0393c89450a1e5b7874b424dca80d",
+      "src/test/coating-helper.test.ts": "476cac33a40f73ed7ffe1f8201e03bfe",
       "src/test/coating-timing.test.ts": "913d13f558dec3f3f444dc2743b818d0",
       "src/test/coating-water.test.ts": "f11dee2324876ef93d0593ac4b4d199c",
       "src/test/hours.test.ts": "57e4055cff4edcb5ead5c95aae2fa215",
       "src/test/setup.ts": "ef5807c07db57482ab718e40246688a2",
+      "supabase/config.toml": "b3240ba205e2b980854857498eacbe69",
       "tsconfig.json": "3d34aff71739a382bec105bad1c6948f",
       "vite.config.ts": "180b60beec140d99f0bb7ed91fbaa4b4",
       "vitest.config.ts": "cdf9aff9538e6bc3eb92842264b030a9"
@@ -556,7 +678,7 @@
       "examples": [
         {
           "label": "Controlled coating demonstration",
-          "code": "<PorscheCoatingScene playing={playing} seek={seek} onReady={handleReady} onStage={setStage} />"
+          "code": "\u003cPorscheCoatingScene playing={playing} seek={seek} onReady={handleReady} onStage={setStage} /\u003e"
         }
       ],
       "antipatterns": [
@@ -564,44 +686,49 @@
         "Do not leave the illustrative film visible during gloss or water beading.",
         "Do not apply the coating film to glass, tires or unpainted trim."
       ]
-    },
-    {
-      "name": "CoatingHelper",
-      "import_path": "",
-      "usage": "Use on a service Contact page for grounded AI questions and a visitor-approved enquiry handoff. Provide server-connected callbacks; this component never chooses a model or stores enquiries itself.",
-      "examples": [
-        {
-          "label": "Service helper with approved enquiry handoff",
-          "code": "<CoatingHelper onAsk={streamServiceAnswer} onEnquire={saveAndNotifyShop} />"
-        }
-      ],
-      "antipatterns": [
-        "Never use a client-only fake submission callback.",
-        "Never claim an enquiry confirms an appointment.",
-        "Never send a transcript to the shop without visitor consent."
-      ],
-      "file": "src/components/site/CoatingHelper",
-      "is_default": false,
-      "props": [
-        {
-          "name": "onAsk",
-          "type": "function",
-          "required": true
-        },
-        {
-          "name": "onEnquire",
-          "type": "function",
-          "required": true
-        },
-        {
-          "name": "className",
-          "type": "string",
-          "required": false
-        }
-      ]
     }
   ],
   "assets": [
+    {
+      "file": "src/assets/fonts/barlow-400.woff2",
+      "kind": "font",
+      "format": "woff2"
+    },
+    {
+      "file": "src/assets/fonts/barlow-500.woff2",
+      "kind": "font",
+      "format": "woff2"
+    },
+    {
+      "file": "src/assets/fonts/barlow-600.woff2",
+      "kind": "font",
+      "format": "woff2"
+    },
+    {
+      "file": "src/assets/fonts/barlow-condensed-600-italic.woff2",
+      "kind": "font",
+      "format": "woff2"
+    },
+    {
+      "file": "src/assets/fonts/barlow-condensed-600.woff2",
+      "kind": "font",
+      "format": "woff2"
+    },
+    {
+      "file": "src/assets/fonts/barlow-condensed-700-italic.woff2",
+      "kind": "font",
+      "format": "woff2"
+    },
+    {
+      "file": "src/assets/fonts/barlow-condensed-800-italic.woff2",
+      "kind": "font",
+      "format": "woff2"
+    },
+    {
+      "file": "src/assets/logos/detail-shop-crest.png",
+      "kind": "logo",
+      "format": "png"
+    },
     {
       "file": "src/assets/photos/cadillac-finish.mp4.asset.json",
       "kind": "video",
@@ -610,6 +737,12 @@
     },
     {
       "file": "src/assets/photos/cadillac-poster.jpg.asset.json",
+      "kind": "image",
+      "format": "jpg",
+      "pointer": true
+    },
+    {
+      "file": "src/assets/photos/ceramic-black-mclaren.jpg.asset.json",
       "kind": "image",
       "format": "jpg",
       "pointer": true
@@ -645,6 +778,18 @@
       "pointer": true
     },
     {
+      "file": "src/assets/photos/ceramic-gmc-at4-poster.jpg.asset.json",
+      "kind": "image",
+      "format": "jpg",
+      "pointer": true
+    },
+    {
+      "file": "src/assets/photos/ceramic-gmc-at4-silent.mp4.asset.json",
+      "kind": "video",
+      "format": "mp4",
+      "pointer": true
+    },
+    {
       "file": "src/assets/photos/ceramic-gmc-hd.jpg.asset.json",
       "kind": "image",
       "format": "jpg",
@@ -658,6 +803,12 @@
     },
     {
       "file": "src/assets/photos/ceramic-gray-motorcycle.jpg.asset.json",
+      "kind": "image",
+      "format": "jpg",
+      "pointer": true
+    },
+    {
+      "file": "src/assets/photos/ceramic-hero-blue-corvette.jpg.asset.json",
       "kind": "image",
       "format": "jpg",
       "pointer": true
@@ -723,6 +874,12 @@
       "pointer": true
     },
     {
+      "file": "src/assets/photos/contact-porsche-carbon-hood.jpg.asset.json",
+      "kind": "image",
+      "format": "jpg",
+      "pointer": true
+    },
+    {
       "file": "src/assets/photos/correction-bmw-m3.jpg.asset.json",
       "kind": "image",
       "format": "jpg",
@@ -759,6 +916,12 @@
       "pointer": true
     },
     {
+      "file": "src/assets/photos/correction-super-bee.jpg.asset.json",
+      "kind": "image",
+      "format": "jpg",
+      "pointer": true
+    },
+    {
       "file": "src/assets/photos/correction-trike.jpg.asset.json",
       "kind": "image",
       "format": "jpg",
@@ -768,6 +931,24 @@
       "file": "src/assets/photos/dark-gray-plank-floor.png.asset.json",
       "kind": "image",
       "format": "png",
+      "pointer": true
+    },
+    {
+      "file": "src/assets/photos/detail-black-mercedes-amg.jpg.asset.json",
+      "kind": "image",
+      "format": "jpg",
+      "pointer": true
+    },
+    {
+      "file": "src/assets/photos/detail-gmc-at4.jpg.asset.json",
+      "kind": "image",
+      "format": "jpg",
+      "pointer": true
+    },
+    {
+      "file": "src/assets/photos/detail-gmc-denali.jpg.asset.json",
+      "kind": "image",
+      "format": "jpg",
       "pointer": true
     },
     {
@@ -783,7 +964,49 @@
       "pointer": true
     },
     {
+      "file": "src/assets/photos/detail-porsche-911.jpg.asset.json",
+      "kind": "image",
+      "format": "jpg",
+      "pointer": true
+    },
+    {
       "file": "src/assets/photos/detail-ram-trx.jpg.asset.json",
+      "kind": "image",
+      "format": "jpg",
+      "pointer": true
+    },
+    {
+      "file": "src/assets/photos/detail-raptor-after.jpg.asset.json",
+      "kind": "image",
+      "format": "jpg",
+      "pointer": true
+    },
+    {
+      "file": "src/assets/photos/detail-raptor-before.jpg.asset.json",
+      "kind": "image",
+      "format": "jpg",
+      "pointer": true
+    },
+    {
+      "file": "src/assets/photos/detail-rear-seats-after.jpg.asset.json",
+      "kind": "image",
+      "format": "jpg",
+      "pointer": true
+    },
+    {
+      "file": "src/assets/photos/detail-rear-seats-before.jpg.asset.json",
+      "kind": "image",
+      "format": "jpg",
+      "pointer": true
+    },
+    {
+      "file": "src/assets/photos/detail-tacoma-front-after.jpg.asset.json",
+      "kind": "image",
+      "format": "jpg",
+      "pointer": true
+    },
+    {
+      "file": "src/assets/photos/detail-tacoma-front-before.jpg.asset.json",
       "kind": "image",
       "format": "jpg",
       "pointer": true
@@ -915,6 +1138,114 @@
       "pointer": true
     },
     {
+      "file": "src/assets/photos/gallery-blue-classic.jpg.asset.json",
+      "kind": "image",
+      "format": "jpg",
+      "pointer": true
+    },
+    {
+      "file": "src/assets/photos/gallery-blue-mclaren-gt.jpg.asset.json",
+      "kind": "image",
+      "format": "jpg",
+      "pointer": true
+    },
+    {
+      "file": "src/assets/photos/gallery-blue-super-duty-dually.jpg.asset.json",
+      "kind": "image",
+      "format": "jpg",
+      "pointer": true
+    },
+    {
+      "file": "src/assets/photos/gallery-bmw-x5m.jpg.asset.json",
+      "kind": "image",
+      "format": "jpg",
+      "pointer": true
+    },
+    {
+      "file": "src/assets/photos/gallery-camaro-zl1.jpg.asset.json",
+      "kind": "image",
+      "format": "jpg",
+      "pointer": true
+    },
+    {
+      "file": "src/assets/photos/gallery-challenger-hellcat.jpg.asset.json",
+      "kind": "image",
+      "format": "jpg",
+      "pointer": true
+    },
+    {
+      "file": "src/assets/photos/gallery-chrysler-engine-after.jpg.asset.json",
+      "kind": "image",
+      "format": "jpg",
+      "pointer": true
+    },
+    {
+      "file": "src/assets/photos/gallery-chrysler-engine-before.jpg.asset.json",
+      "kind": "image",
+      "format": "jpg",
+      "pointer": true
+    },
+    {
+      "file": "src/assets/photos/gallery-dodge-super-bee.jpg.asset.json",
+      "kind": "image",
+      "format": "jpg",
+      "pointer": true
+    },
+    {
+      "file": "src/assets/photos/gallery-ford-raptor.jpg.asset.json",
+      "kind": "image",
+      "format": "jpg",
+      "pointer": true
+    },
+    {
+      "file": "src/assets/photos/gallery-harley-cvo.jpg.asset.json",
+      "kind": "image",
+      "format": "jpg",
+      "pointer": true
+    },
+    {
+      "file": "src/assets/photos/gallery-hero-raptor.jpg.asset.json",
+      "kind": "image",
+      "format": "jpg",
+      "pointer": true
+    },
+    {
+      "file": "src/assets/photos/gallery-jeep-gladiator.jpg.asset.json",
+      "kind": "image",
+      "format": "jpg",
+      "pointer": true
+    },
+    {
+      "file": "src/assets/photos/gallery-mustang-convertible.jpg.asset.json",
+      "kind": "image",
+      "format": "jpg",
+      "pointer": true
+    },
+    {
+      "file": "src/assets/photos/gallery-orange-corvette.jpg.asset.json",
+      "kind": "image",
+      "format": "jpg",
+      "pointer": true
+    },
+    {
+      "file": "src/assets/photos/gallery-porsche-gt4rs.jpg.asset.json",
+      "kind": "image",
+      "format": "jpg",
+      "pointer": true
+    },
+    {
+      "file": "src/assets/photos/gallery-ram-trx.jpg.asset.json",
+      "kind": "image",
+      "format": "jpg",
+      "pointer": true
+    },
+    {
+      "file": "src/assets/photos/gallery-red-super-duty.jpg.asset.json",
+      "kind": "image",
+      "format": "jpg",
+      "pointer": true
+    },
+    {
       "file": "src/assets/photos/gmc-truck-blurred-plates.mp4.asset.json",
       "kind": "video",
       "format": "mp4",
@@ -930,6 +1261,24 @@
       "file": "src/assets/photos/gt-quartz-award.jpg.asset.json",
       "kind": "image",
       "format": "jpg",
+      "pointer": true
+    },
+    {
+      "file": "src/assets/photos/hero-camaro-rain.png.asset.json",
+      "kind": "image",
+      "format": "png",
+      "pointer": true
+    },
+    {
+      "file": "src/assets/photos/hero-camaro-zl1-crest-updated.png.asset.json",
+      "kind": "image",
+      "format": "png",
+      "pointer": true
+    },
+    {
+      "file": "src/assets/photos/hero-camaro-zl1-crest.png.asset.json",
+      "kind": "image",
+      "format": "png",
       "pointer": true
     },
     {
@@ -1119,6 +1468,90 @@
       "pointer": true
     },
     {
+      "file": "src/assets/photos/paint-corvette-0601-poster.jpg.asset.json",
+      "kind": "image",
+      "format": "jpg",
+      "pointer": true
+    },
+    {
+      "file": "src/assets/photos/paint-corvette-0601.mp4.asset.json",
+      "kind": "video",
+      "format": "mp4",
+      "pointer": true
+    },
+    {
+      "file": "src/assets/photos/paint-corvette-0607-poster.jpg.asset.json",
+      "kind": "image",
+      "format": "jpg",
+      "pointer": true
+    },
+    {
+      "file": "src/assets/photos/paint-corvette-0607.mp4.asset.json",
+      "kind": "video",
+      "format": "mp4",
+      "pointer": true
+    },
+    {
+      "file": "src/assets/photos/paint-corvette-0612.jpg.asset.json",
+      "kind": "image",
+      "format": "jpg",
+      "pointer": true
+    },
+    {
+      "file": "src/assets/photos/paint-corvette-0613.jpg.asset.json",
+      "kind": "image",
+      "format": "jpg",
+      "pointer": true
+    },
+    {
+      "file": "src/assets/photos/paint-corvette-0615.jpg.asset.json",
+      "kind": "image",
+      "format": "jpg",
+      "pointer": true
+    },
+    {
+      "file": "src/assets/photos/paint-corvette-0619.jpg.asset.json",
+      "kind": "image",
+      "format": "jpg",
+      "pointer": true
+    },
+    {
+      "file": "src/assets/photos/paint-mercedes-1391-poster.jpg.asset.json",
+      "kind": "image",
+      "format": "jpg",
+      "pointer": true
+    },
+    {
+      "file": "src/assets/photos/paint-mercedes-1391.mp4.asset.json",
+      "kind": "video",
+      "format": "mp4",
+      "pointer": true
+    },
+    {
+      "file": "src/assets/photos/paint-mercedes-1395-poster.jpg.asset.json",
+      "kind": "image",
+      "format": "jpg",
+      "pointer": true
+    },
+    {
+      "file": "src/assets/photos/paint-mercedes-1395.mp4.asset.json",
+      "kind": "video",
+      "format": "mp4",
+      "pointer": true
+    },
+    {
+      "file": "src/assets/photos/paint-mercedes-1398-poster.jpg.asset.json",
+      "kind": "image",
+      "format": "jpg",
+      "pointer": true
+    },
+    {
+      "file": "src/assets/photos/paint-mercedes-1398.mp4.asset.json",
+      "kind": "video",
+      "format": "mp4",
+      "pointer": true
+    },
+    {
       "file": "src/assets/photos/paint-orange-truck-0646-poster.jpg.asset.json",
       "kind": "image",
       "format": "jpg",
@@ -1188,6 +1621,96 @@
       "file": "src/assets/photos/paint-orange-truck-0670.mp4.asset.json",
       "kind": "video",
       "format": "mp4",
+      "pointer": true
+    },
+    {
+      "file": "src/assets/photos/paint-panel-1175-poster.jpg.asset.json",
+      "kind": "image",
+      "format": "jpg",
+      "pointer": true
+    },
+    {
+      "file": "src/assets/photos/paint-panel-1175.mp4.asset.json",
+      "kind": "video",
+      "format": "mp4",
+      "pointer": true
+    },
+    {
+      "file": "src/assets/photos/paint-panel-comparison-1174.jpg.asset.json",
+      "kind": "image",
+      "format": "jpg",
+      "pointer": true
+    },
+    {
+      "file": "src/assets/photos/paint-tacoma-4531.jpg.asset.json",
+      "kind": "image",
+      "format": "jpg",
+      "pointer": true
+    },
+    {
+      "file": "src/assets/photos/paint-tacoma-4532.jpg.asset.json",
+      "kind": "image",
+      "format": "jpg",
+      "pointer": true
+    },
+    {
+      "file": "src/assets/photos/paint-tacoma-4540-poster.jpg.asset.json",
+      "kind": "image",
+      "format": "jpg",
+      "pointer": true
+    },
+    {
+      "file": "src/assets/photos/paint-tacoma-4540.mp4.asset.json",
+      "kind": "video",
+      "format": "mp4",
+      "pointer": true
+    },
+    {
+      "file": "src/assets/photos/paint-tacoma-4541.jpg.asset.json",
+      "kind": "image",
+      "format": "jpg",
+      "pointer": true
+    },
+    {
+      "file": "src/assets/photos/paint-tacoma-4542.jpg.asset.json",
+      "kind": "image",
+      "format": "jpg",
+      "pointer": true
+    },
+    {
+      "file": "src/assets/photos/paint-tacoma-4544-poster.jpg.asset.json",
+      "kind": "image",
+      "format": "jpg",
+      "pointer": true
+    },
+    {
+      "file": "src/assets/photos/paint-tacoma-4544.mp4.asset.json",
+      "kind": "video",
+      "format": "mp4",
+      "pointer": true
+    },
+    {
+      "file": "src/assets/photos/paint-tacoma-4545-poster.jpg.asset.json",
+      "kind": "image",
+      "format": "jpg",
+      "pointer": true
+    },
+    {
+      "file": "src/assets/photos/paint-tacoma-4545.mp4.asset.json",
+      "kind": "video",
+      "format": "mp4",
+      "pointer": true
+    },
+    {
+      "file": "src/assets/photos/paint-tacoma-4548.jpg.asset.json",
+      "kind": "image",
+      "format": "jpg",
+      "pointer": true
+    },
+    {
+      "file": "src/assets/photos/paint-tacoma-4551.jpg.asset.json",
+      "kind": "image",
+      "format": "jpg",
       "pointer": true
     },
     {
@@ -1311,6 +1834,12 @@
       "pointer": true
     },
     {
+      "file": "src/assets/photos/service-ceramic-corvette.jpg.asset.json",
+      "kind": "image",
+      "format": "jpg",
+      "pointer": true
+    },
+    {
       "file": "src/assets/photos/service-ceramic-mustang.jpg.asset.json",
       "kind": "image",
       "format": "jpg",
@@ -1323,7 +1852,25 @@
       "pointer": true
     },
     {
+      "file": "src/assets/photos/service-correction-gmc.jpg.asset.json",
+      "kind": "image",
+      "format": "jpg",
+      "pointer": true
+    },
+    {
+      "file": "src/assets/photos/service-detailing-bmw.jpg.asset.json",
+      "kind": "image",
+      "format": "jpg",
+      "pointer": true
+    },
+    {
       "file": "src/assets/photos/service-detailing-gti.jpg.asset.json",
+      "kind": "image",
+      "format": "jpg",
+      "pointer": true
+    },
+    {
+      "file": "src/assets/photos/shop-gt4rs-bay.jpg.asset.json",
       "kind": "image",
       "format": "jpg",
       "pointer": true
@@ -1372,6 +1919,18 @@
     },
     {
       "file": "src/assets/photos/tow-truck-side.jpg.asset.json",
+      "kind": "image",
+      "format": "jpg",
+      "pointer": true
+    },
+    {
+      "file": "src/assets/photos/toyota-gr-corolla-finish.mp4.asset.json",
+      "kind": "video",
+      "format": "mp4",
+      "pointer": true
+    },
+    {
+      "file": "src/assets/photos/toyota-gr-corolla-poster.jpg.asset.json",
       "kind": "image",
       "format": "jpg",
       "pointer": true
@@ -1440,6 +1999,18 @@
       "file": "src/assets/photos/walnut-plank-floor.png.asset.json",
       "kind": "image",
       "format": "png",
+      "pointer": true
+    },
+    {
+      "file": "src/assets/videos/crest-showcase-2160.mp4.asset.json",
+      "kind": "video",
+      "format": "mp4",
+      "pointer": true
+    },
+    {
+      "file": "src/assets/videos/crest-showcase-poster.jpg.asset.json",
+      "kind": "video",
+      "format": "jpg",
       "pointer": true
     }
   ]
