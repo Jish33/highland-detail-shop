@@ -32,10 +32,10 @@ use the editor.
 ## Project rules
 
 - Shop facts (phone, address, booking link, socials) live in `src/lib/site.ts` and opening hours in `src/lib/hours.ts`; pages read them from there. Why: one edit updates every page.
-- Photos are CDN assets: pointer files in `src/assets/photos/*.asset.json`, sizes in `src/lib/photo-sizes.ts`, rendered with `<Photo name=... />`. Why: keeps media out of the repo and reserves layout space.
+- Media files live in the repo and are served by plain path: photos in `public/images/` (listed in `src/lib/photo-files.ts`, sizes in `src/lib/photo-sizes.ts`, rendered with `<Photo name=... />`), videos in `public/videos/`, 3D models in `public/models/`; lowercase file names, each file under 10 MB, no CDN pointers. Why: the site is also hosted outside Lovable, where CDN asset addresses do not resolve.
 - Shared site pieces (header, footer, page hero, buttons) live in `src/components/site/`; the header and footer wrap `<Outlet />` in `__root.tsx`.
 - Route paths match the old site's (`/about-us`, `/contact-us`, `/ceramic-coating/aftercare-instructions`). Why: existing links and search results keep working.
-- The coating demonstration uses three.js and React Three Fiber with the `3d-game` skill; read that skill before rendering or performance changes, small fixes included. Keep the scene lazy-loaded behind `ClientOnly` and model files as CDN pointers. Why: prevents server-rendering errors and preserves the 3D rendering checks.
+- The coating demonstration uses three.js and React Three Fiber with the `3d-game` skill; read that skill before rendering or performance changes, small fixes included. Keep the scene lazy-loaded behind `ClientOnly` and model files in `public/models/`. Why: prevents server-rendering errors and preserves the 3D rendering checks.
 - Web fonts are self-hosted in `src/assets/fonts/` and declared with `@font-face` in `src/styles.css`, not linked from the root head. Why: projects attaching this design system inherit the stylesheet but not the preview head.
 
 - The Contact coating helper uses a reusable callback-driven CoatingHelper; shop-specific Gateway and enquiry handlers stay in src/lib/coating-helper.server.ts and src/lib/coating-enquiry.functions.ts and never ship through the library barrel. Keep the grounding in sync with service and aftercare pages; never expose saved enquiries publicly. Why: attached libraries can reuse the surface without inheriting this shop’s credentials or leads.

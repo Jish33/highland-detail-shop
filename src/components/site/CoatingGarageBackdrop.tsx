@@ -1,8 +1,9 @@
 import { useEffect, useMemo } from "react";
 import { useTexture } from "@react-three/drei";
 import * as THREE from "three";
-import logo from "@/assets/photos/revised-detail-shop-crest-4k.png.asset.json";
-import wall from "@/assets/photos/vertical-charcoal-shiplap.png.asset.json";
+
+const logo = { url: "/images/revised-detail-shop-crest-4k.png" };
+const wall = { url: "/images/vertical-charcoal-shiplap.png" };
 
 export function CoatingGarageLights() {
   const geometry = useMemo(() => {

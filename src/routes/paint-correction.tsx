@@ -1,44 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { useEffect, useState } from "react";
 
-import panelVideo1175 from "@/assets/photos/paint-panel-1175.mp4.asset.json";
-import panelPoster1175 from "@/assets/photos/paint-panel-1175-poster.jpg.asset.json";
-
-import tacomaVideo4540 from "@/assets/photos/paint-tacoma-4540.mp4.asset.json";
-import tacomaPoster4540 from "@/assets/photos/paint-tacoma-4540-poster.jpg.asset.json";
-import tacomaVideo4544 from "@/assets/photos/paint-tacoma-4544.mp4.asset.json";
-import tacomaPoster4544 from "@/assets/photos/paint-tacoma-4544-poster.jpg.asset.json";
-import tacomaVideo4545 from "@/assets/photos/paint-tacoma-4545.mp4.asset.json";
-import tacomaPoster4545 from "@/assets/photos/paint-tacoma-4545-poster.jpg.asset.json";
-
-import mercedesVideo1391 from "@/assets/photos/paint-mercedes-1391.mp4.asset.json";
-import mercedesPoster1391 from "@/assets/photos/paint-mercedes-1391-poster.jpg.asset.json";
-import mercedesVideo1395 from "@/assets/photos/paint-mercedes-1395.mp4.asset.json";
-import mercedesPoster1395 from "@/assets/photos/paint-mercedes-1395-poster.jpg.asset.json";
-import mercedesVideo1398 from "@/assets/photos/paint-mercedes-1398.mp4.asset.json";
-import mercedesPoster1398 from "@/assets/photos/paint-mercedes-1398-poster.jpg.asset.json";
-
-import corvetteVideo0601 from "@/assets/photos/paint-corvette-0601.mp4.asset.json";
-import corvettePoster0601 from "@/assets/photos/paint-corvette-0601-poster.jpg.asset.json";
-import corvetteVideo0607 from "@/assets/photos/paint-corvette-0607.mp4.asset.json";
-import corvettePoster0607 from "@/assets/photos/paint-corvette-0607-poster.jpg.asset.json";
-
-import truckVideo0646 from "@/assets/photos/paint-orange-truck-0646.mp4.asset.json";
-import truckPoster0646 from "@/assets/photos/paint-orange-truck-0646-poster.jpg.asset.json";
-import truckVideo0660 from "@/assets/photos/paint-orange-truck-0660.mp4.asset.json";
-import truckPoster0660 from "@/assets/photos/paint-orange-truck-0660-poster.jpg.asset.json";
-import truckVideo0669 from "@/assets/photos/paint-orange-truck-0669.mp4.asset.json";
-import truckPoster0669 from "@/assets/photos/paint-orange-truck-0669-poster.jpg.asset.json";
-import truckVideo0670 from "@/assets/photos/paint-orange-truck-0670.mp4.asset.json";
-import truckPoster0670 from "@/assets/photos/paint-orange-truck-0670-poster.jpg.asset.json";
-
-import whiteCadillacVideo from "@/assets/photos/paint-white-cadillac-0125.mp4.asset.json";
-import whiteCadillacPoster from "@/assets/photos/paint-white-cadillac-0125-poster.jpg.asset.json";
-
-import paintVideo0391 from "@/assets/photos/paint-cadillac-0391.mp4.asset.json";
-import paintPoster0391 from "@/assets/photos/paint-cadillac-0391-poster.jpg.asset.json";
-import paintVideo0395 from "@/assets/photos/paint-cadillac-0395.mp4.asset.json";
-import paintPoster0395 from "@/assets/photos/paint-cadillac-0395-poster.jpg.asset.json";
 import {
   Carousel, CarouselContent, CarouselItem, CarouselNext, CarouselPrevious,
   type CarouselApi,
@@ -52,6 +14,39 @@ import { PaintCorrectionComparison } from "@/components/site/PaintCorrectionComp
 import { Photo } from "@/components/site/Photo";
 import { Container, SectionHeading } from "@/components/site/Section";
 import type { PhotoName } from "@/lib/photos";
+
+const panelVideo1175 = { url: "/videos/paint-panel-1175.mp4" };
+const panelPoster1175 = { url: "/images/paint-panel-1175-poster.jpg" };
+const tacomaVideo4540 = { url: "/videos/paint-tacoma-4540.mp4" };
+const tacomaPoster4540 = { url: "/images/paint-tacoma-4540-poster.jpg" };
+const tacomaVideo4544 = { url: "/videos/paint-tacoma-4544.mp4" };
+const tacomaPoster4544 = { url: "/images/paint-tacoma-4544-poster.jpg" };
+const tacomaVideo4545 = { url: "/videos/paint-tacoma-4545.mp4" };
+const tacomaPoster4545 = { url: "/images/paint-tacoma-4545-poster.jpg" };
+const mercedesVideo1391 = { url: "/videos/paint-mercedes-1391.mp4" };
+const mercedesPoster1391 = { url: "/images/paint-mercedes-1391-poster.jpg" };
+const mercedesVideo1395 = { url: "/videos/paint-mercedes-1395.mp4" };
+const mercedesPoster1395 = { url: "/images/paint-mercedes-1395-poster.jpg" };
+const mercedesVideo1398 = { url: "/videos/paint-mercedes-1398.mp4" };
+const mercedesPoster1398 = { url: "/images/paint-mercedes-1398-poster.jpg" };
+const corvetteVideo0601 = { url: "/videos/paint-corvette-0601.mp4" };
+const corvettePoster0601 = { url: "/images/paint-corvette-0601-poster.jpg" };
+const corvetteVideo0607 = { url: "/videos/paint-corvette-0607.mp4" };
+const corvettePoster0607 = { url: "/images/paint-corvette-0607-poster.jpg" };
+const truckVideo0646 = { url: "/videos/paint-orange-truck-0646.mp4" };
+const truckPoster0646 = { url: "/images/paint-orange-truck-0646-poster.jpg" };
+const truckVideo0660 = { url: "/videos/paint-orange-truck-0660.mp4" };
+const truckPoster0660 = { url: "/images/paint-orange-truck-0660-poster.jpg" };
+const truckVideo0669 = { url: "/videos/paint-orange-truck-0669.mp4" };
+const truckPoster0669 = { url: "/images/paint-orange-truck-0669-poster.jpg" };
+const truckVideo0670 = { url: "/videos/paint-orange-truck-0670.mp4" };
+const truckPoster0670 = { url: "/images/paint-orange-truck-0670-poster.jpg" };
+const whiteCadillacVideo = { url: "/videos/paint-white-cadillac-0125.mp4" };
+const whiteCadillacPoster = { url: "/images/paint-white-cadillac-0125-poster.jpg" };
+const paintVideo0391 = { url: "/videos/paint-cadillac-0391.mp4" };
+const paintPoster0391 = { url: "/images/paint-cadillac-0391-poster.jpg" };
+const paintVideo0395 = { url: "/videos/paint-cadillac-0395.mp4" };
+const paintPoster0395 = { url: "/images/paint-cadillac-0395-poster.jpg" };
 
 export const Route = createFileRoute("/paint-correction")({
   head: () => ({

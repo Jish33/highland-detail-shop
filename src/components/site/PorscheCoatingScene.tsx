@@ -5,11 +5,12 @@ import { Bloom, EffectComposer, ToneMapping, Vignette } from "@react-three/postp
 import { ToneMappingMode } from "postprocessing";
 import * as THREE from "three";
 import { acceleratedRaycast, computeBoundsTree } from "three-mesh-bvh";
-import woodAsset from "@/assets/photos/dark-gray-plank-floor.png.asset.json";
-import modelAsset from "@/assets/models/porsche-gt3rs-final.glb.asset.json";
 import { coatingTiming } from "@/lib/coating-timing";
 import { RAIN_FALL_SECONDS, waterCycle } from "@/lib/coating-water";
 import { CoatingGarageBackdrop, CoatingGarageLights } from "./CoatingGarageBackdrop";
+
+const woodAsset = { url: "/images/dark-gray-plank-floor.png" };
+const modelAsset = { url: "/models/porsche-gt3rs-final.glb" };
 
 export interface PorscheCoatingSceneProps { playing: boolean; seek: { seconds: number; revision: number }; onReady: () => void; onStage: (stage: number) => void }
 

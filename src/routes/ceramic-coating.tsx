@@ -9,16 +9,17 @@ import { Photo } from "@/components/site/Photo";
 import { Container, SectionHeading } from "@/components/site/Section";
 import { Button } from "@/components/ui/button";
 import type { PhotoName } from "@/lib/photos";
-import truckVideo from "@/assets/photos/gmc-truck-blurred-plates.mp4.asset.json";
-import truckPoster from "@/assets/photos/gmc-truck-blurred-poster.jpg.asset.json";
-import cadillacVideo from "@/assets/photos/cadillac-finish.mp4.asset.json";
-import cadillacPoster from "@/assets/photos/cadillac-poster.jpg.asset.json";
-import kiaVideo from "@/assets/photos/kia-finish.mp4.asset.json";
-import kiaPoster from "@/assets/photos/kia-poster.jpg.asset.json";
-import toyotaVideo from "@/assets/photos/toyota-gr-corolla-finish.mp4.asset.json";
-import toyotaPoster from "@/assets/photos/toyota-gr-corolla-poster.jpg.asset.json";
-import gmcAt4Video from "@/assets/photos/ceramic-gmc-at4-silent.mp4.asset.json";
-import gmcAt4Poster from "@/assets/photos/ceramic-gmc-at4-poster.jpg.asset.json";
+
+const truckVideo = { url: "/videos/gmc-truck-blurred-plates.mp4" };
+const truckPoster = { url: "/images/gmc-truck-blurred-poster.jpg" };
+const cadillacVideo = { url: "/videos/cadillac-finish.mp4" };
+const cadillacPoster = { url: "/images/cadillac-poster.jpg" };
+const kiaVideo = { url: "/videos/kia-finish.mp4" };
+const kiaPoster = { url: "/images/kia-poster.jpg" };
+const toyotaVideo = { url: "/videos/toyota-gr-corolla-finish.mp4" };
+const toyotaPoster = { url: "/images/toyota-gr-corolla-poster.jpg" };
+const gmcAt4Video = { url: "/videos/ceramic-gmc-at4-silent.mp4" };
+const gmcAt4Poster = { url: "/images/ceramic-gmc-at4-poster.jpg" };
 
 export const Route = createFileRoute("/ceramic-coating")({
   head: () => ({
