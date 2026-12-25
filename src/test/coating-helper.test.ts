@@ -1,11 +1,12 @@
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import { chatRequestSchema, enquirySchema, type CoatingHelperEvent } from "@/lib/coating-helper";
 
-const { gateway, insert, update, notify, eq } = vi.hoisted(() => ({
+const { gateway, insert, update, notify, sendEmail, eq } = vi.hoisted(() => ({
   gateway: vi.fn(),
   insert: vi.fn(),
   update: vi.fn(),
   notify: vi.fn(),
+  sendEmail: vi.fn(),
   eq: vi.fn(),
 }));
 vi.mock("@lovable.dev/ai-gateway", async (load) => ({
@@ -15,7 +16,7 @@ vi.mock("@lovable.dev/ai-gateway", async (load) => ({
 vi.mock("@/integrations/supabase/client.server", () => ({
   supabaseAdmin: { from: () => ({ insert, update }) },
 }));
-vi.mock("@lovable.dev/email-js", () => ({ notifyOwner: notify }));
+vi.mock("@lovable.dev/email-js", () => ({ notifyOwner: notify, sendLovableEmail: sendEmail }));
 import { answerCoatingQuestion } from "@/lib/coating-helper.server";
 import { submitCoatingEnquiry } from "@/lib/coating-enquiry.server";
 
@@ -32,9 +33,11 @@ const enquiry = {
 
 beforeEach(() => {
   vi.clearAllMocks();
+  vi.stubEnv("LOVABLE_API_KEY", "test-api-key");
   insert.mockResolvedValue({ error: null });
   eq.mockResolvedValue({ error: null });
   update.mockReturnValue({ eq });
+  sendEmail.mockResolvedValue({ success: true });
   notify.mockResolvedValue({ sent: true, id: "notification" });
 });
 
@@ -110,18 +113,30 @@ describe("Coating helper rules", () => {
     expect(events.some((event) => event.type === "done")).toBe(false);
     expect(gateway).toHaveBeenCalledTimes(1);
   });
-  it("stores the enquiry before notifying the owner with the visitor's reply address", async () => {
+  it("mails the enquiry to the shop's own inbox address", async () => {
     const result = await submitCoatingEnquiry(enquiry);
     expect(result).toEqual({ ok: true, notified: true });
     expect(insert.mock.invocationCallOrder[0]).toBeLessThan(
-      notify.mock.invocationCallOrder[0] ?? 0,
+      sendEmail.mock.invocationCallOrder[0] ?? 0,
     );
-    expect(notify.mock.calls[0]?.[0].replyTo).toBe(enquiry.email);
-    expect(notify.mock.calls[0]?.[1].idempotencyKey).toBe(
+    expect(sendEmail.mock.calls[0]?.[0].to).toBe("doug.chemtech@gmail.com");
+    expect(sendEmail.mock.calls[0]?.[0].reply_to).toBe(enquiry.email);
+    expect(sendEmail.mock.calls[0]?.[0].purpose).toBe("transactional");
+    expect(sendEmail.mock.calls[0]?.[0].idempotency_key).toBe(
       `coating-enquiry-${insert.mock.calls[0]?.[0].id}`,
     );
+    expect(notify).not.toHaveBeenCalled();
   });
-  it("keeps a saved enquiry when owner email is unavailable", async () => {
+  it("falls back to the owner notification when the inbox send is refused", async () => {
+    sendEmail.mockResolvedValue({ success: false });
+    expect(await submitCoatingEnquiry(enquiry)).toEqual({ ok: true, notified: true });
+    expect(notify.mock.calls[0]?.[0].replyTo).toBe(enquiry.email);
+    expect(notify.mock.calls[0]?.[1].idempotencyKey).toBe(
+      `coating-enquiry-owner-${insert.mock.calls[0]?.[0].id}`,
+    );
+  });
+  it("keeps a saved enquiry when neither email channel is available", async () => {
+    sendEmail.mockResolvedValue({ success: false });
     notify.mockResolvedValue({ sent: false, reason: "not_enabled", message: "Unavailable" });
     expect(await submitCoatingEnquiry(enquiry)).toEqual({ ok: true, notified: false });
     expect(insert).toHaveBeenCalledTimes(1);
@@ -132,11 +147,13 @@ describe("Coating helper rules", () => {
       notified: false,
     });
     expect(insert).toHaveBeenCalledTimes(1);
+    expect(sendEmail).not.toHaveBeenCalled();
     expect(notify).not.toHaveBeenCalled();
   });
   it("never notifies or reports success if saving fails", async () => {
     insert.mockResolvedValue({ error: { code: "TEST_FAILURE" } });
     expect(await submitCoatingEnquiry(enquiry)).toEqual({ ok: false, notified: false });
+    expect(sendEmail).not.toHaveBeenCalled();
     expect(notify).not.toHaveBeenCalled();
   });
 });
