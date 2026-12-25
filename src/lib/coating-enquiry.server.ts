@@ -72,26 +72,12 @@ export async function submitCoatingEnquiry(data: CoatingEnquiry): Promise<Coatin
   const subject = "New coating enquiry · The Detail Shop";
   const text = `Name: ${data.name}\nEmail: ${data.email}\nPhone: ${data.phone || "Not provided"}\nVehicle: ${data.vehicle}\n\nEnquiry:\n${data.message}\n\nVisitor-approved conversation:\n${conversation || "No chat shared"}\n\nThis is an enquiry, not a confirmed booking. Saved in Lovable Cloud: coating_enquiries.`;
 
-  let notified = await sendToEnquiryInbox({
+  const notified = await sendToEnquiryInbox({
     subject,
     text,
     replyTo: data.email,
     idempotencyKey: `coating-enquiry-${id}`,
   });
-
-  // Without a verified sender domain Lovable refuses a send to an outside address, so the
-  // enquiry still reaches the owner through Lovable's own notification channel.
-  if (!notified) {
-    const { notifyOwner } = await import("@lovable.dev/email-js");
-    const result = await notifyOwner(
-      { subject, text, replyTo: data.email },
-      {
-        apiKey: process.env["LOVABLE_API_KEY"],
-        idempotencyKey: `coating-enquiry-owner-${id}`,
-      },
-    );
-    notified = result.sent;
-  }
 
   if (notified) {
     const { error: updateError } = await supabaseAdmin
